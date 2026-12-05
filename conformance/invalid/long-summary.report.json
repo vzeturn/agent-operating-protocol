@@ -1,0 +1,55 @@
+{
+  "aop_version": "0.1",
+  "task_id": "repo-142.fix-null-total",
+  "status": "done",
+  "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "artifacts": [
+    {
+      "kind": "commit",
+      "ref": "9f2c1e7"
+    },
+    {
+      "kind": "file",
+      "ref": "src/invoice/total.ts"
+    },
+    {
+      "kind": "file",
+      "ref": "test/invoice-total.test.ts"
+    }
+  ],
+  "checks": [
+    {
+      "id": "unit",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 41000,
+      "evidence": "handle:run/7781/stdout"
+    },
+    {
+      "id": "types",
+      "passed": true,
+      "exit_code": 0,
+      "duration_ms": 52000
+    },
+    {
+      "id": "api",
+      "passed": true,
+      "duration_ms": 120
+    }
+  ],
+  "usage": {
+    "tokens_in": 182000,
+    "tokens_out": 6100,
+    "tokens_cached": 171000,
+    "context_bytes_initial": 6900,
+    "round_trips": 9,
+    "tool_calls": 23,
+    "guard_denials": 0,
+    "wall_ms": 640000,
+    "money": {
+      "amount_minor": 38,
+      "currency": "USD"
+    }
+  },
+  "constitution_sha256": "afadc71f1539926bd9f0d513326ba7e0f430a23f6a665a90145493529d8a1ff5"
+}

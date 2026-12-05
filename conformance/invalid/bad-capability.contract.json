@@ -1,0 +1,73 @@
+{
+  "aop_version": "0.1",
+  "task_id": "repo-142.fix-null-total",
+  "idempotency_key": "repo-142-fix-null-total-v1",
+  "goal": "Invoice totals are computed when an invoice line has no discount; today the total endpoint returns 500 for such invoices.",
+  "acceptance": [
+    {
+      "id": "unit",
+      "kind": "command",
+      "run": "npm test -- invoice-total",
+      "expect": {
+        "exit_code": 0
+      },
+      "timeout_ms": 300000
+    },
+    {
+      "id": "types",
+      "kind": "command",
+      "run": "npm run typecheck",
+      "expect": {
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "api",
+      "kind": "http",
+      "run": "GET http://localhost:8080/invoices/fixture-no-discount/total",
+      "expect": {
+        "status": 200,
+        "json_path": "$.total_minor",
+        "equals": 12500
+      }
+    }
+  ],
+  "budget": {
+    "tokens": 400000,
+    "output_tokens": 20000,
+    "wall_ms": 1800000,
+    "money": {
+      "amount_minor": 150,
+      "currency": "USD"
+    }
+  },
+  "authority": {
+    "capabilities": [
+      "do anything"
+    ],
+    "deny": [
+      "repo:push",
+      "deploy:*"
+    ],
+    "escalate_to": "maintainer"
+  },
+  "refs": [
+    {
+      "key": "repo.conventions",
+      "sha256": "d558f446ec87500da0e870f1f151ff649566834449e7d16bc9db70f1821f6b2f"
+    },
+    {
+      "key": "issue.142",
+      "uri": "tracker://issues/142",
+      "fields": [
+        "title",
+        "body",
+        "labels"
+      ]
+    }
+  ],
+  "priority": 3,
+  "max_queue_ms": 3600000,
+  "constitution_sha256": "afadc71f1539926bd9f0d513326ba7e0f430a23f6a665a90145493529d8a1ff5",
+  "report_schema": "urn:aop:schema:0.1:report"
+}

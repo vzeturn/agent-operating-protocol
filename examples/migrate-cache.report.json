@@ -1,0 +1,44 @@
+{
+  "aop_version": "0.1",
+  "task_id": "repo-143.migrate-cache",
+  "status": "budget_exceeded",
+  "summary": "Stopped at 96% of the token budget: 2 of 4 cache call sites migrated; remaining sites listed in the handle.",
+  "artifacts": [
+    {
+      "kind": "handle",
+      "ref": "handle:task/repo-143/remaining-sites"
+    }
+  ],
+  "checks": [
+    {
+      "id": "unit",
+      "passed": false,
+      "exit_code": 1,
+      "evidence": "handle:run/7790/stdout"
+    }
+  ],
+  "usage": {
+    "tokens_in": 384000,
+    "tokens_out": 9800,
+    "round_trips": 31,
+    "tool_calls": 64,
+    "guard_denials": 2,
+    "wall_ms": 1500000
+  },
+  "concerns": [
+    {
+      "code": "BUDGET_TOKENS",
+      "detail": "Remaining work estimated at 250k tokens.",
+      "severity": "block"
+    }
+  ],
+  "escalation": {
+    "to": "maintainer",
+    "question": "Raise the token budget or split the task?",
+    "options": [
+      "Split into two tasks (recommended)",
+      "Raise budget to 700k tokens"
+    ]
+  },
+  "constitution_sha256": "afadc71f1539926bd9f0d513326ba7e0f430a23f6a665a90145493529d8a1ff5"
+}
