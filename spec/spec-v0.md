@@ -1,4 +1,4 @@
-# Agent Operating Protocol (AOP) v0.1: normative specification
+# Agent Operating Protocol (AOP) v0.3: normative specification
 
 Status: draft 0.1.0. License: MIT. Editors: The AOP Authors.
 
@@ -55,6 +55,10 @@ Test: Report.`constitution_sha256` equals `sha256sum constitution.md` of the run
 **AOP-L0-5** Precedence MUST be: L1 guards, then the constitution, then the TaskContract, then repository guidance (nearest AGENTS.md), then memory.
 Rationale: an enforced rule cannot be argued away by text; a narrower scope wins over a broader one inside the same layer.
 Test: a contract instructing a guarded action is denied by the guard with the guard's rule_id.
+
+**AOP-L0-6** The constitution SHOULD state that done means every acceptance check ran and passed, that outside the contract's authority the agent escalates and does not guess, and that work is chosen by estimated value over cost.
+Rationale: these three invariants are decisions about intent that no guard can see.
+Test: spec/constitution.md contains rules 1, 3 and 10 of the reference text.
 
 ## 3. Prefix, round trips and output
 
@@ -128,25 +132,25 @@ Test: replaying the fixture set twice yields identical decisions; p95 latency fr
 
 ## 5. L2 TaskContract and Report
 
-**AOP-L2-1** Work delegated between agents MUST be expressed as a TaskContract valid against `schemas/task-contract.schema.json`.
-Rationale: a schema-valid contract cannot omit acceptance, budget or authority, the three fields whose absence causes rework.
+**AOP-L2-1** Work delegated between agents MUST be expressed as a TaskContract valid against `schemas/task-contract.schema.json`, which requires `goal`, `acceptance`, `budget`, `authority`, `value` and `stack`.
+Rationale: a schema-valid contract cannot omit the fields whose absence causes rework.
 Test: `node validate.mjs` validates every contract in the examples; a contract missing `acceptance` is rejected.
 
-**AOP-L2-2** `acceptance` MUST be a non-empty list of runnable checks (command, tool call or HTTP request with an expected result); prose acceptance criteria MUST NOT be used.
+**AOP-L2-2** `acceptance` MUST be a non-empty list of checks, each with `id`, `kind` (`test`, `live_call`, `metric` or `review`), `run`, `expect` and `verify`; prose-only acceptance criteria MUST NOT be used.
 Rationale: a check either passes or fails; prose invites disagreement and re-review.
-Test: every acceptance item has `run` and `expect`; the issuer re-runs them and gets the same outcome as the Report.
+Test: every acceptance item has all five fields; the issuer re-runs `run` and gets the same outcome as the Report.
 
-**AOP-L2-3** `budget` MUST state `tokens`, `wall_ms` and `money` (integer minor units plus ISO 4217 currency); the agent MUST stop and report `budget_exceeded` before exceeding any of them.
-Rationale: an unbounded task is the main source of runaway cost; integer money avoids rounding drift.
-Test: a fixture task with `tokens: 1` ends with status `budget_exceeded` and usage.tokens_in + tokens_out not above the budget by more than one round trip.
+**AOP-L2-3** `budget` MUST state at least one of `tokens`, `wall` (seconds), `wall_ms` or `money`; the agent MUST stop and report `budget_exceeded` before exceeding any stated limit.
+Rationale: an unbounded task is the main source of runaway cost.
+Test: a fixture task with `tokens: 1` ends with status `budget_exceeded`; a contract with an empty `budget` is rejected.
 
-**AOP-L2-4** `authority` MUST list the capabilities granted (`<scope>:<action>`), MAY list explicit denials and irreversible actions allowed by name, and MUST name the role to escalate to.
+**AOP-L2-4** `authority` MUST state, as text or a list of text, what the agent may change; anything outside it requires escalation, not a guess.
 Rationale: authority that is data can be compiled into guards for the task's lifetime (§4).
-Test: a call outside `authority.capabilities` during the task is denied by a guard citing the contract.
+Test: a call outside the stated authority during the task is denied by a guard citing the contract; an empty `authority` is rejected.
 
-**AOP-L2-5** `refs` MUST point to facts or documents by key and SHA-256; a contract MUST NOT inline a document longer than 1024 bytes.
+**AOP-L2-5** `refs` MUST be a list of paths or URLs to documents; a contract MUST NOT inline a document longer than 1024 bytes.
 Rationale: references cost bytes only when read; inlined copies go stale and are paid for on every turn.
-Test: no string field of an example contract exceeds 1024 bytes except `goal` (<= 2000 bytes).
+Test: no string field of an example contract exceeds 1024 bytes except `goal`.
 
 **AOP-L2-6** Results MUST be returned as a Report valid against `schemas/report.schema.json`, with a `summary` of at most 280 characters and every acceptance check's outcome.
 Rationale: a structured report is machine-merged; long prose is re-read by every consumer.
@@ -156,9 +160,25 @@ Test: `node validate.mjs` validates every report example; a report with a 281-ch
 Rationale: the metrics of §9 are aggregated from reports, never estimated.
 Test: schema requires `usage`; the aggregate of fixture reports equals the metrics endpoint.
 
-**AOP-L2-8** Contracts SHOULD carry an `idempotency_key`; a repeated submission with the same key MUST return the existing task instead of a new one.
+**AOP-L2-8** Task submissions SHOULD carry an idempotency key supplied by the caller outside the contract body; a repeated submission with the same key MUST return the existing task instead of a new one.
 Rationale: retries after a timeout must not duplicate work.
 Test: submitting a contract twice yields one task id.
+
+**AOP-L2-9** Every acceptance check MUST name its verifier as `verify: {tool}`; when the named tool is not yet sufficient, `verify` MUST also carry `tool_gap: {request_upgrade}` naming the tracker item that requests the upgrade.
+Rationale: a check nobody can run is a claim; naming the tool, or the request to build it, makes the gap visible and a missing verifier gets built, not waived.
+Test: a contract whose `verify` lacks `tool`, or whose `tool_gap` lacks `request_upgrade`, is rejected.
+
+**AOP-L2-10** A Report MUST NOT use status `done` unless every acceptance criterion has an `evidence` item `{criterion, kind, ref, result}` with `kind` one of `live_call`, `screenshot`, `test`, `log` or `metric`, a `ref` to the full output and the measured `result`.
+Rationale: claims are not evidence; a reference plus a measured result lets any consumer re-check without trusting the summary.
+Test: a Report with status `done` and a criterion id absent from `evidence` is rejected by the issuer's acceptance step; an evidence item with an unknown `kind` or no `ref` is rejected by the schema.
+
+**AOP-L2-11** A criterion that could not be proven as contracted MUST be listed in `exceptions` as `{criterion, why, substitute_evidence, risk, follow_up}` with `risk` either `low` or `high`; it MUST NOT be hidden by omission.
+Rationale: exceptions are the only part of a report a reviewer must read; keeping them structured keeps review short.
+Test: a fixture run that cannot run a check produces an `exceptions` item naming the criterion; `risk: medium` is rejected.
+
+**AOP-L2-12** A contract MUST carry `value` (`{metric, estimate, unit}`) and `stack` (`{language, scope, exception?}`) and MAY carry `reuse` (a list of existing code scanned first); when `stack.scope` is `new` or `rewrite`, `reuse` MUST be non-empty, and new work in a language other than `go` or `rust` MUST carry `stack.exception` (`browser_ui`, `mobile_app`, `existing_module` or `measured_rewrite`). A scheduler SHOULD order work by value over cost.
+Rationale: value makes the gain explicit so small gains are dropped; the reuse and language rules prevent duplicate code and stack sprawl.
+Test: a `new` scope without `reuse`, and a new TypeScript task without `exception`, are each rejected.
 
 ## 6. L3 Context on demand
 
@@ -272,4 +292,4 @@ Test: a denied fixture call made from sandboxed code returns the same denial as 
 
 ## 11. Versioning
 
-Semantic versioning of this document and the schemas. A schema change that rejects previously valid documents is a major version. `aop_version` in every contract and report names the minor version used ("0.1").
+Semantic versioning of this document and the schemas. A schema change that rejects previously valid documents is a major version. `aop_version` in every report names the minor version used ("0.3").

@@ -1,0 +1,56 @@
+{
+  "goal": "Invoice totals are computed when an invoice line has no discount; today the total endpoint returns 500 for such invoices.",
+  "acceptance": [
+    {
+      "id": "A1",
+      "kind": "test",
+      "run": "npm test -- invoice-total",
+      "expect": "exit 0",
+      "verify": {
+        "tool": "npm"
+      }
+    },
+    {
+      "id": "A2",
+      "kind": "live_call",
+      "run": "GET http://localhost:8080/invoices/fixture-no-discount/total",
+      "expect": {
+        "status": 200,
+        "json_path": "$.total_minor",
+        "equals": 12500
+      },
+      "verify": {
+        "tool": "curl"
+      }
+    },
+    {
+      "id": "A3",
+      "kind": "metric",
+      "run": "npm run typecheck",
+      "expect": "0 errors",
+      "verify": {
+        "tool": "tsc"
+      }
+    }
+  ],
+  "budget": {},
+  "authority": [
+    "edit files in own worktree",
+    "commit locally; no push, no deploy"
+  ],
+  "refs": [
+    "docs/conventions.md"
+  ],
+  "reuse": [
+    "src/invoice/total.ts"
+  ],
+  "value": {
+    "metric": "failing invoice totals",
+    "estimate": 1,
+    "unit": "count"
+  },
+  "stack": {
+    "language": "typescript",
+    "scope": "existing_module"
+  }
+}

@@ -1,6 +1,6 @@
 # AOP conformance
 
-A system conforms to AOP v0.1 at a level when every MUST requirement of the level passes its **Test** line in spec/spec-v0.md. Levels are cumulative.
+A system conforms to AOP v0.3 at a level when every MUST requirement of the level passes its **Test** line in spec/spec-v0.md. Levels are cumulative.
 
 | Level | Requirements | Adds |
 |---|---|---|
@@ -42,7 +42,7 @@ Failed and abandoned tasks count in the numerators and not in the denominators: 
 Ratchet file (one per system, committed):
 
 ```json
-{ "aop_version": "0.1", "reference_set": "sha256:<digest of the task set>", "tolerance": 0.05,
+{ "aop_version": "0.3", "reference_set": "sha256:<digest of the task set>", "tolerance": 0.05,
   "baseline": { "tokens_per_accepted": 0, "round_trips_per_accepted": 0, "rejection_rate": 0, "wall_ms_p95": 0, "prefix_bytes": 0 } }
 ```
 

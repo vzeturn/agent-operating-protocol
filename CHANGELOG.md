@@ -2,6 +2,17 @@
 
 All notable changes follow Semantic Versioning.
 
+## 0.3.0 (2026-12-17)
+
+- L0 constitution replaced by the v0.3 text (10 rules, 865 bytes, limit unchanged at 1024): done means every acceptance check ran and passed, a missing verifier is built and never waived, a guard denial is data, and work is picked by estimated value over cost. New requirement AOP-L0-6.
+- TaskContract schema aligned with the reference implementation: required `goal`, `acceptance`, `budget`, `authority`, `value` `{metric, estimate, unit}` and `stack` `{language, scope, exception?}` (`language` is one of 13 values, including `javascript`, `csharp`, `sql`, `java` and `shell`; example `examples/dedup-export.contract.json`); optional `refs` and `reuse`; `budget` needs at least one of `tokens`, `wall`, `wall_ms`, `money`; each acceptance check requires `verify` `{tool}` with optional `tool_gap` `{request_upgrade}`; reuse and language-exception rules for new work. `aop_version`, `task_id` and the capability lists are removed from the contract. New requirements AOP-L2-9 and AOP-L2-12.
+- Report: new `evidence` `{criterion, kind, ref, result}` and `exceptions` `{criterion, why, substitute_evidence, risk, follow_up}`; `done` requires evidence for every criterion. New requirements AOP-L2-10 and AOP-L2-11.
+- Schema ids move to 0.3; the negative conformance examples are rebuilt so each fails for one named reason. 56 numbered requirements.
+
+## 0.2.0 (2026-12-17)
+
+- Version number reserved for the intermediate revision of the reference constitution and schemas; it was not published separately. All changes between 0.1.0 and 0.3.0 are listed under 0.3.0.
+
 ## 0.1.0 (2026-12-05)
 
 - First public draft of the Agent Operating Protocol: L0 constitution (754 bytes), L1 policy as code, L2 TaskContract and Report, L3 context on demand, prefix and round-trip budgets, admission-control scheduler, single-source facts, mandatory metrics with ratchet and efficient-profile targets; 51 numbered requirements.

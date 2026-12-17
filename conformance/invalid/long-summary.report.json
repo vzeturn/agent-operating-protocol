@@ -1,5 +1,5 @@
 {
-  "aop_version": "0.1",
+  "aop_version": "0.3",
   "task_id": "repo-142.fix-null-total",
   "status": "done",
   "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -51,5 +51,5 @@
       "currency": "USD"
     }
   },
-  "constitution_sha256": "afadc71f1539926bd9f0d513326ba7e0f430a23f6a665a90145493529d8a1ff5"
+  "constitution_sha256": "76c65e735c38b9c8a20dfe4a0b276ffbc9c34369a1c7c1fd371f7fa66b7e302a"
 }

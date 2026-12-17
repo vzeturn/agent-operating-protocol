@@ -1,4 +1,4 @@
-# Agent Operating Protocol (AOP) v0.1
+# Agent Operating Protocol (AOP) v0.3
 
 A vendor-neutral operating standard for systems of LLM agents: how instructions, policy, delegated work and context are layered so that agents are correct by construction and spend the fewest tokens and round trips per accepted task.
 
@@ -17,7 +17,7 @@ Plus: prefix and round-trip budgets, an admission-control scheduler (queue, neve
 
 **Compatible with** AGENTS.md (the constitution can be the first section of AGENTS.md; nearest-file precedence is kept), MCP (guards in client or gateway, denials as `isError` tool results, projection as tool inputs, handles as resource links) and code-execution tool use ("code mode": generated typed APIs, results kept in the sandbox).
 
-**Files.** spec/spec-v0.md (normative, 51 numbered requirements, each with rationale and test) · spec/constitution.md (L0 text) · spec/tool-projection.md (L3 conventions) · conformance/ (levels, checklist, measurement, privacy scan, negative examples) · schemas/ (TaskContract, Report, Fact; JSON Schema 2020-12) · examples/ · validate.mjs.
+**Files.** spec/spec-v0.md (normative, 56 numbered requirements, each with rationale and test) · spec/constitution.md (L0 text) · spec/tool-projection.md (L3 conventions) · conformance/ (levels, checklist, measurement, privacy scan, negative examples) · schemas/ (TaskContract, Report, Fact; JSON Schema 2020-12) · examples/ · validate.mjs.
 
 **Check.** `npm install && npm test` (runs `node validate.mjs` with ajv; zod >= 4 also works).
 

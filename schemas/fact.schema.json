@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:aop:schema:0.1:fact",
+  "$id": "urn:aop:schema:0.3:fact",
   "title": "AOP Fact",
   "description": "A single-source, content-addressed, expiring statement. id = sha256 of the canonical JSON of the other fields.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "name": "agent-operating-protocol",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Agent Operating Protocol (AOP): an open standard for token-efficient, policy-as-code agent systems.",
   "license": "MIT",
   "type": "module",

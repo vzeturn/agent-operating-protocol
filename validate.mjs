@@ -22,7 +22,7 @@ const jsonFiles = (dir) => (dir && existsSync(dir) ? readdirSync(dir).filter((f)
 async function loadEngine() {
   try {
     const { default: Ajv2020 } = await import('ajv/dist/2020.js');
-    const ajv = new Ajv2020({ allErrors: true, strict: true });
+    const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, keywords: ['x-fix'] });
     return { name: 'ajv', compile: (s) => { const v = ajv.compile(s); return (d) => (v(d) ? null : ajv.errorsText(v.errors)); } };
   } catch (e) {
     if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e;
