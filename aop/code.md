@@ -2,7 +2,7 @@
 
 Always:
 1. Read the code around the change and follow its conventions. Make the smallest change that gives the result; add no option, switch or output that nobody asked for.
-2. Fix the cause, not the symptom, and look for the same fault elsewhere.
+2. When repairing a fault, fix the cause, not the symptom, and look for the same fault elsewhere.
 3. Keep restructuring and change of behaviour in separate changes.
 4. Comments give the reason for what the code cannot show.
 5. Run the formatter, the type check and the tests of the project before handing in.

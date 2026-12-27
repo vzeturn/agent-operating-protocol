@@ -3,7 +3,7 @@
   "rules": [
     {
       "n": 1,
-      "rule": "Start from the request and the change, not from the explanation of the author.",
+      "rule": "Start from the request and the change, not from the explanation of the author. Check first that everything asked for is there.",
       "stage": "verify",
       "tier": "base",
       "why": "The explanation carries the same mistake as the work.",
@@ -21,7 +21,7 @@
     },
     {
       "n": 2,
-      "rule": "A finding names the place, a case that fails and its effect. Without a failing case it is a question.",
+      "rule": "A finding names the place, a case that fails in real use and its effect. Without such a case it is a question.",
       "stage": "verify",
       "tier": "base",
       "why": "A reviewer asked for problems will always find some.",
@@ -51,7 +51,7 @@
     },
     {
       "n": 4,
-      "rule": "As the author, repair a finding when it breaks the request or a required check. Report the others without acting on them. After a repair run all acceptance checks again.",
+      "rule": "As the author, repair a finding when it breaks the request or a required check, without taking away anything asked for. Report the others without acting on them. After a repair run all acceptance checks again.",
       "stage": "verify",
       "tier": "base",
       "why": "A reviewer always finds more to wish for. Acting on wishes widens the work, and a late repair can break what was already checked.",
@@ -63,10 +63,10 @@
     },
     {
       "n": 5,
-      "rule": "In a second round check the findings and the new difference only. After two refusals change the approach.",
+      "rule": "In a second round check the findings, the new difference and that the request still holds. After two refusals change the approach.",
       "stage": "verify",
       "tier": "scale",
-      "why": "Rounds that start from zero never end.",
+      "why": "Rounds that start from zero never end. A round that sees only the findings misses what a repair took away.",
       "check": {
         "by": "program",
         "how": "Count the rounds per change."

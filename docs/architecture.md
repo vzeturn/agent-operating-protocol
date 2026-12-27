@@ -26,7 +26,7 @@ Arrows down mean: the lower layer may give a value that the upper layer names, o
 
 ## Layers
 
-| Layer | One job | Owner | Loaded | Limit in tokens |
+| Layer | One job | Owner | Loaded | Guide value in tokens |
 |---|---|---|---|---|
 | Core | Behaviour that holds in every task, and the index of modules | Maintainers of the protocol | Always | 500 with the index |
 | Module | Judgement one discipline needs | Maintainers of the protocol | When its trigger in the index is met | 600 each |
@@ -106,24 +106,26 @@ A remark, a fault or a wish is sorted first. The first row that fits decides.
 | A value is wrong | Change the value in the profile |
 | True for one repository | That repository's file |
 | A fact or the state of something | The system that records it |
-| A gap in the general standard | Redesign the module as a whole within its limit, through review and a new version |
+| A gap in the general standard | Redesign the module as a whole, with its guide value in view, through review and a new version |
 
 Nothing is appended. Dates, quotations, names and incidents stay out of rule text: git and the changelog hold the history.
 
-**Removal test.** A rule stays only while taking it out makes the result of the task set worse. The benchmark is made for this test; it has not been done yet, and [rationale.md](rationale.md) says so.
+**Removal test.** A rule stays only while taking it out makes the result of the task set worse. The [benchmark](../benchmark/README.md) is made for this test. So far it was done for four rules or modules on one task, to find the cause of a failure, and not yet for the whole set.
 
-## Token cost is a design limit
+## Tokens are weighed against what they buy
 
 Loaded text is byte-stable: no date, counter or state in it, so a prompt cache holds. How many modules a change loads is up to the agent. In seven [runs of the benchmark](../benchmark/README.md) on small tasks it opened one to five, so with the core about 750 to 2,000 tokens in all.
 
-The same text is longer for one tokenizer than for another. The limits hold on the tokenizer that gives the most. We measured two on 2026-12-27: Claude (Sonnet 5.6 and Opus 5.6, equal) counts 1.3 to 1.47 times as many as o200k. Claude's tokenizer has no offline program, so the validator counts with o200k, multiplies by 1.47 and compares that with the limit. The core is 499 tokens on Claude.
+The question for each rule, module and extra step is what it prevents or improves, and whether that is worth its cost. A clear rule that is longer beats a short one that is misread. So the sizes in the table above are guide values: above them the validator warns. It refuses a text above twice its value, because growth like that is a pasted document that crowds out the task. Both numbers are judgement.
+
+The same text is longer for one tokenizer than for another. The guide values are meant for the tokenizer that gives the most. We measured two on 2026-12-27: Claude (Sonnet 5.6 and Opus 5.6, equal) counts 1.3 to 1.47 times as many as o200k. Claude's tokenizer has no offline program, so the validator counts with o200k, multiplies by 1.47 and compares that with the guide value. The core is at 574 by that count.
 
 How we count on Claude: the same call twice, without tools and settings, once with one short sentence and once with the sentence and the text. The difference of the input tokens that the call reports, cached ones included, is the size of the text.
 
- The measure is net: tokens per accepted task with the protocol minus tokens without it, beside accepted tasks and faults let through. A version that costs more than it saves is not released as an improvement.
+Cost and benefit are reported side by side: money for each accepted task, share accepted, false claims and faults let through, with the rules and without them. A version is called better only when the benchmark shows it.
 
 ## What the validator enforces
 
-Limits per layer with a real tokenizer; unique ids; every field present; every cell filled or explained; no near-duplicate rules; a quote for every source, and the `beyond` field only where there is one; no date, quotation, vendor or model name, path or address in rule text; generated files equal to the registry; examples that fit the schemas and faulty ones that are refused; working links between the pages; one version number everywhere. `npm run faults` plants one fault for each of these checks in a copy of the repository and fails when one is not caught.
+The size of each layer with a real tokenizer: a warning above the guide value, a refusal above twice as much; unique ids; every field present; every cell filled or explained; no near-duplicate rules; a quote for every source, and the `beyond` field only where there is one; no date, quotation, vendor or model name, path or address in rule text; generated files equal to the registry; examples that fit the schemas and faulty ones that are refused; working links between the pages; one version number everywhere. `npm run faults` plants one fault for each of these checks in a copy of the repository and fails when one is not caught.
 
 It cannot tell whether a rule is right: that is for a reader and the benchmark.

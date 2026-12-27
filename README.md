@@ -2,7 +2,7 @@
 
 Working rules for AI agents that build and run software. For any model, any tool and any team.
 
-An agent loads one short text, the core (under 500 tokens). It holds nine rules and a list of thirteen modules. The agent reads a module only when the work calls for it: `test` before testing, `data` before touching stored data, and so on.
+An agent loads one short text, the core (fewer than 600 tokens). It holds nine rules and a list of thirteen modules. The agent reads a module only when the work calls for it: `test` before testing, `data` before touching stored data, and so on.
 
 Each rule has a reason, a way to check it, and a link to its source, or the honest note "judgement". See [why each rule is here](docs/rationale.md).
 
@@ -101,6 +101,6 @@ You can repeat this with [the shop](examples/README.md). A [brief](examples/invo
 
 ## Check this repository
 
-`npm install && npm test` needs Node 20 or later. `npm run sources` opens the sources and looks for each quote. The tests check the form of each rule, the token limits, the coverage, the examples and that one version stands everywhere.
+`npm install && npm test` needs Node 20 or later. `npm run sources` opens the sources and looks for each quote. The tests check the form of each rule, the size of the texts, the coverage, the examples and that one version stands everywhere.
 
 License: MIT.

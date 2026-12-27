@@ -16,7 +16,7 @@ Each requirement of 0.3 was judged by one question: is there a published source 
 
 | Requirement | Content | Verdict | Reason | Now |
 |---|---|---|---|---|
-| AOP-L0-1 | Constitution at most 1024 bytes | rewrite | The model pays for tokens, not bytes. Limit is now 500 tokens with the index, checked with a tokenizer. The number is judgement. | validator |
+| AOP-L0-1 | Constitution at most 1024 bytes | rewrite | The model pays for tokens, not bytes. The guide value is now 500 tokens with the index, counted with a tokenizer: a warning above it, a refusal above twice as much. The numbers are judgement. | validator |
 | AOP-L0-2 | Only what no guard can decide | keep | A program is more reliable and costs no tokens ([Claude Code](https://code.claude.com/docs/en/best-practices.md)). | architecture, learn-2 |
 | AOP-L0-3 | No names, hosts, paths | rewrite | A rule about our text, not for agents: a check does it. | validator |
 | AOP-L0-4 | Hash of the constitution in each report | remove | Heavy for every report. The report names the version instead. | report schema |

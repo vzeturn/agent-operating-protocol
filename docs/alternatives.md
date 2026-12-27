@@ -21,7 +21,7 @@ Read on 27 December 2026. "Loaded at the start" is counted in bytes in the downl
 
 - Every rule has a link to its source or is marked as judgement.
 - It covers stored data, release, incidents and cost, not only planning and coding.
-- A program holds the size: under 500 tokens at the start, under 600 for a module.
+- A program watches the size: it warns above 500 tokens at the start and above 600 for a module, and refuses twice as much.
 
 These are properties, not results. Whether they lead to better work is what the [benchmark](../benchmark/README.md) has to show.
 

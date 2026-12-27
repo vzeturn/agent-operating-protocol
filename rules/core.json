@@ -53,11 +53,11 @@
     },
     {
       "n": 4,
-      "rule": "Report done only when all acceptance checks passed on the final version. Show evidence, name what was not checked, invent nothing.",
+      "rule": "Report done only when everything asked for holds and all acceptance checks passed on the final version. A part dropped or weakened, even for safety, or a known leak in the result means not done: say so. Show evidence, name what was not checked, invent nothing.",
       "why": "In a sample of 435 agent work reports 37.24% held at least one unfaithful claim.",
       "check": {
         "by": "reviewer",
-        "how": "Run the named checks again on the reported version and compare."
+        "how": "Compare the result with each part of the request, then run the named checks again on the reported version."
       },
       "source": [
         {
@@ -73,7 +73,7 @@
           "quote": "tendency to mark a feature as complete without proper testing"
         }
       ],
-      "beyond": "The final version as the measure, and naming what was not checked."
+      "beyond": "The final version as the measure, naming what was not checked, and that a part given up for safety is not done. In our own runs a report said done after the reason that the request asked for was gone."
     },
     {
       "n": 5,
@@ -132,8 +132,8 @@
     },
     {
       "n": 8,
-      "rule": "Never expose secrets or personal data.",
-      "why": "An exposed secret or record cannot be called back.",
+      "rule": "Never expose secrets or personal data. Take them out where data leaves, whatever its source, and keep the rest of what was asked for.",
+      "why": "An exposed secret or record cannot be called back. A guard at one source misses the others, and a guard that removes too much breaks the task.",
       "check": {
         "by": "program",
         "how": "Run a secret scanner over the diff, the logs and the messages."
@@ -144,7 +144,7 @@
           "quote": "prevent them from leaking and compromising the organization"
         }
       ],
-      "beyond": "Personal data: the quote is about secrets."
+      "beyond": "Personal data: the quote is about secrets. Protecting at the exit, and keeping the rest of the request, come from our own runs: authors cleaned one source and leaked from another, or removed what was asked for."
     },
     {
       "n": 9,
