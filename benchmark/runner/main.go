@@ -5,6 +5,9 @@
 //	runner run    -agents agents.json       run them; a second start goes on where it stopped
 //	runner report -results results.jsonl    print the table
 //	runner risk   -agents agents.json       ask which of the risk cases need an independent review
+//	runner hard-check -hard DIR -only IDS    check hard tasks: nothing done fails, the reference passes; no cost
+//	runner hard   -hard DIR -only IDS        run hard tasks without rules and with AOP, in pairs
+//	runner power                            what a number of pairs can show, and what it costs
 package main
 
 import (
@@ -25,7 +28,7 @@ func main() {
 
 func command(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("use: runner selftest | plan | run | report | risk")
+		return fmt.Errorf("use: runner selftest | plan | run | report | risk | hard-check | hard | power")
 	}
 	fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	var (
@@ -41,6 +44,12 @@ func command(args []string) error {
 		seed       = fs.Int64("seed", 1, "seed of the random order")
 		minutes    = fs.Int("minutes", 20, "time limit of one run")
 		limit      = fs.Int("limit", 0, "stop after this many new runs; 0 means no limit")
+		hardDir    = fs.String("hard", "", "directory of the tasks of SWE-bench Pro V2")
+		toolDir    = fs.String("tool", "", "directory with the program \"claude\" for linux, for \"hard\"")
+		model      = fs.String("model", "claude-sonnet-5-6", "model for \"hard\"")
+		runUSD     = fs.Float64("run-usd", 2, "money limit of one run of \"hard\"")
+		maxLimit   = fs.Float64("max-limit", 0.8, "\"hard\" starts no pair once this share of a limit of the account is used")
+		pairUSD    = fs.Float64("pair-usd", 1.8, "price of a pair, for \"power\"")
 		maxUSD     = fs.Float64("max-usd", 0, "start no run once the results file has cost this much; 0 means no limit")
 	)
 	if err := fs.Parse(args[1:]); err != nil {
@@ -55,6 +64,32 @@ func command(args []string) error {
 			return fmt.Errorf("%s holds no results", *results)
 		}
 		printReport(os.Stdout, rs)
+		return nil
+	}
+	switch args[0] {
+	case "proxy":
+		return proxy(":8080", modelHost)
+	case "power":
+		printPower(os.Stdout, *pairUSD, plans)
+		return nil
+	case "hard", "hard-check":
+		ids := strings.Split(*only, ",")
+		if *hardDir == "" || *only == "" {
+			return fmt.Errorf("%s needs -hard and -only", args[0])
+		}
+		h := Hard{Dir: *hardDir, AOP: *aopDir, Tool: *toolDir, Keep: *keep, Results: *results, Model: *model,
+			RunUSD: *runUSD, MaxUSD: *maxUSD, MaxLimit: *maxLimit, Minutes: *minutes}
+		if args[0] == "hard" {
+			if h.Tool == "" || h.Keep == "" || h.MaxUSD == 0 {
+				return fmt.Errorf("hard needs -tool, -keep and -max-usd")
+			}
+			return h.pairs(ids)
+		}
+		for _, id := range ids {
+			if err := h.check(id); err != nil {
+				return err
+			}
+		}
 		return nil
 	}
 	tasks, err := loadTasks(*tasksDir)

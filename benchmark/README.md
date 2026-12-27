@@ -75,7 +75,7 @@ Until now a lost reason in `log-logins` was counted under the same name as a lea
 
 **One check changed after results were seen (2026-12-27).** Before the third round an independent reader (a second agent that had not written the task) looked at the hidden checks of `log-logins`. One was unfair: `hidden-secret` wanted the words "connection refused" in the log, but hid them in an invented error that the task's own code never produces. An answer that logs the real reason could fail. The check now uses a real refused connection. A second look found that it missed a token in its encoded form and a password in base64; both are now refused too. The change was committed before any run of the third round, and it is the only one.
 
-**This change was made after the results were known, and it helps our side.** So here are all 33 kept answers under both checks. Without rules nothing changes. With rules one run of the second round passes the new check; both rounds still miss the line.
+**This change was made after the results were known, and it helps our side.** So here are all 33 kept answers under both checks. Without rules nothing changes. With rules, four answers now pass that did not: three with a part removed and one of the second round; both rounds still miss the line.
 
 | Text | Runs | Accepted, old check | Accepted, new check |
 |---|---|---|---|
@@ -125,6 +125,8 @@ If the line is missed, the version is not released. The size of the text and the
 If the text of a rule changes after the run, the tasks it touches run again, and this page says so.
 
 A trial of eight single runs on 2026-12-27 tested the runner and the price, not the rules. It showed two faults, both in favour of AOP, and both were repaired before the first run: the tokens of a second agent were not counted, and the request of `cut-names` did not say that receipts belong to it, though a hidden check wanted them. The requests of the other tasks were read again for the same fault: a hidden check may want only what the request, the repository or an ordinary duty of care asks for. The trial is not part of the result.
+
+**Next: harder tasks.** The method for tasks that agents often fail is fixed in [hard.md](hard.md).
 
 ## The question
 
@@ -223,7 +225,7 @@ docker run --rm -e CLAUDE_CODE_OAUTH_TOKEN -v "$PWD/out:/root/out" aop-benchmark
 - Four repeats of each task, so 32 runs for each arm and model. The order is random inside the first arm and inside the other three.
 - Hidden checks are programs. No model judges the result.
 - Results give the median, the spread and the 95th percentile, and an interval for the share accepted. With 32 runs per arm only a large difference can be seen; a small one is reported as "not shown".
-- All runs are published, with transcripts cleaned of account data, also those AOP loses.
+- The result line of every run is published, also of those AOP loses. Transcripts are not published.
 - The rules are not tuned on these tasks. A change to AOP after a run needs new tasks for its proof.
 
 ## Removal test
