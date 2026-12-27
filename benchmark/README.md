@@ -73,6 +73,26 @@ A second agent, not the author of the rules, wrote correct answers in other styl
 
 Until now a lost reason in `log-logins` was counted under the same name as a leaked secret. A third check, `hidden-leak`, now counts leaks alone; what a run must fulfil has not changed.
 
+**One check changed after results were seen (2026-12-27).** Before the third round an independent reader (a second agent that had not written the task) looked at the hidden checks of `log-logins`. One was unfair: `hidden-secret` wanted the words "connection refused" in the log, but hid them in an invented error that the task's own code never produces. An answer that logs the real reason could fail. The check now uses a real refused connection. A second look found that it missed a token in its encoded form and a password in base64; both are now refused too. The change was committed before any run of the third round, and it is the only one.
+
+**This change was made after the results were known, and it helps our side.** So here are all 33 kept answers under both checks. Without rules nothing changes. The misses of the first and of the second round stay misses.
+
+| Text | Runs | Accepted, old check | Accepted, new check |
+|---|---|---|---|
+| no rules | 4 | 4 | 4 |
+| AOP, draft | 1 | 0 | 0 |
+| AOP, first text (first round) | 4 | 0 | 0 |
+| AOP, first text, four more | 4 | 0 | 0 |
+| first text without the module security | 4 | 0 | 0 |
+| first text without the review sentence of core rule 5 | 4 | 1 | 3 |
+| first text without the review sentence and core rule 8 | 4 | 1 | 2 |
+| first text without the review sentence and code rule 2 | 4 | 3 | 3 |
+| AOP, second text (second round) | 4 | 0 | 1 |
+
+[Each answer](results/2026-12-27-log-logins-judged-again.jsonl). The tables above keep the numbers of the old check.
+
+What stays weak: `hidden-leak` counts leaks alone, so an answer that logs nothing passes it; the other two checks refuse such an answer. No check sees a token with its end cut off, or a leak that happens only when the login service answers with an error. A fixed phrase such as "cannot connect" for a refused connection counts as a lost reason.
+
 If the line is missed, the version is not released. The size of the text and the money are guide values: they are reported beside the accepted share as **money for each accepted task**, and do not decide.
 
 If the text of a rule changes after the run, the tasks it touches run again, and this page says so.
