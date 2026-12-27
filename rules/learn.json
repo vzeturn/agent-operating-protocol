@@ -12,8 +12,10 @@
         "how": "The new check fails on the old fault."
       },
       "source": [
-        "ssdf",
-        "sre-testing"
+        {
+          "id": "ssdf",
+          "quote": "address the root causes of vulnerabilities to prevent future recurrences"
+        }
       ]
     },
     {
@@ -27,7 +29,10 @@
         "how": "Each new rule says why a program cannot do it."
       },
       "source": [
-        "claude-code-practice"
+        {
+          "id": "claude-code-memory",
+          "quote": "as context, not enforced configuration"
+        }
       ]
     },
     {
@@ -41,8 +46,14 @@
         "how": "List stored facts whose source has changed."
       },
       "source": [
-        "study-stale",
-        "claude-code-memory"
+        {
+          "id": "study-stale",
+          "quote": "90.1% of the agents' choices followed the stale file"
+        },
+        {
+          "id": "claude-code-memory",
+          "quote": "periodically to remove outdated or conflicting instructions"
+        }
       ]
     },
     {
@@ -56,7 +67,10 @@
         "how": "Compare lead time, failed changes and recovery time before and after."
       },
       "source": [
-        "dora-metrics"
+        {
+          "id": "dora-metrics",
+          "quote": "speed and stability are not tradeoffs"
+        }
       ]
     },
     {
@@ -70,8 +84,14 @@
         "how": "Run the same tasks with and without it."
       },
       "source": [
-        "anthropic-evaluator",
-        "study-context-files"
+        {
+          "id": "anthropic-evaluator",
+          "quote": "encodes an assumption about what the model can"
+        },
+        {
+          "id": "study-context-files",
+          "quote": "providing context files does not generally improve task success rates, while increasing inference cost by over 20% on average"
+        }
       ]
     },
     {
@@ -85,7 +105,10 @@
         "how": "Each action has an owner and is finished or refused."
       },
       "source": [
-        "sre-postmortem"
+        {
+          "id": "sre-postmortem",
+          "quote": "it must focus on identifying the contributing causes of the incident without indicting any individual or team"
+        }
       ]
     }
   ]

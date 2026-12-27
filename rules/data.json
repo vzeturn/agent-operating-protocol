@@ -12,7 +12,10 @@
         "how": "Build the structure from the scripts and compare it with production."
       },
       "source": [
-        "dora-database"
+        {
+          "id": "dora-database",
+          "quote": "store their database changes as scripts in version control and manage these changes in the same way"
+        }
       ]
     },
     {
@@ -38,8 +41,10 @@
         "how": "Run the old version against the new structure."
       },
       "source": [
-        "fowler-parallel-change",
-        "dora-database"
+        {
+          "id": "fowler-parallel-change",
+          "quote": "breaking the change into three distinct phases: expand, migrate, and contract."
+        }
       ]
     },
     {
@@ -52,7 +57,12 @@
         "by": "program",
         "how": "Keep the measured time and locks of the rehearsal."
       },
-      "judgement": true
+      "source": [
+        {
+          "id": "dora-database",
+          "quote": "test every schema change against a production-like data set"
+        }
+      ]
     },
     {
       "n": 5,
@@ -65,7 +75,10 @@
         "how": "The restore has a time, a version and a count."
       },
       "source": [
-        "sre-data-integrity"
+        {
+          "id": "sre-data-integrity",
+          "quote": "Continuously test the recovery process as part of your normal operations"
+        }
       ]
     },
     {

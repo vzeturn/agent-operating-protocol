@@ -19,6 +19,11 @@
       "outcome": "pass",
       "seen": "total 125.00 for 5 x 25.00",
       "ref": "evidence/invoice.png"
+    },
+    {
+      "check": "A4",
+      "outcome": "pass",
+      "seen": "second agent tried 6 cases, among them discount 0, 100 % and a credit note; all totals right"
     }
   ],
   "not_checked": [],

@@ -11,10 +11,7 @@
         "by": "program",
         "how": "Compare the identity of the tested and the running artefact."
       },
-      "source": [
-        "sre-build",
-        "slsa-build"
-      ]
+      "judgement": true
     },
     {
       "n": 2,
@@ -27,8 +24,10 @@
         "how": "Measure the time from acceptance to use."
       },
       "source": [
-        "dora-small-batches",
-        "dora-2025"
+        {
+          "id": "dora-small-batches",
+          "quote": "It reduces the time it takes to get feedback on changes, making it easier to triage and remediate problems"
+        }
       ]
     },
     {
@@ -42,8 +41,14 @@
         "how": "The list of pre-approved procedures is written down."
       },
       "source": [
-        "change-types",
-        "dora-approval"
+        {
+          "id": "change-types",
+          "quote": "Standard Changes: Pre-authorized, low-risk Changes that follow a well-known procedure."
+        },
+        {
+          "id": "dora-approval",
+          "quote": "change approvals are best implemented through peer review during the development process, supplemented by automation"
+        }
       ]
     },
     {
@@ -69,8 +74,14 @@
         "how": "Each step was compared with its numbers."
       },
       "source": [
-        "sre-canary",
-        "owasp-agentic"
+        {
+          "id": "sre-canary",
+          "quote": "We define canarying as a partial and time-limited deployment of a change in a service and its evaluation."
+        },
+        {
+          "id": "sre-canary",
+          "quote": "In response, we should pause and roll back the deployment"
+        }
       ]
     },
     {
@@ -83,9 +94,7 @@
         "by": "program",
         "how": "The way back was run on a copy."
       },
-      "source": [
-        "sre-canary"
-      ]
+      "judgement": true
     }
   ]
 }

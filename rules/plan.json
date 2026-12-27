@@ -24,8 +24,10 @@
         "how": "At most one open part per agent at any time."
       },
       "source": [
-        "anthropic-progress",
-        "dora-small-batches"
+        {
+          "id": "anthropic-harness",
+          "quote": "make incremental progress towards its goal while also leaving the environment in a clean state"
+        }
       ]
     },
     {
@@ -39,8 +41,18 @@
         "how": "The plan says which parts run side by side and why."
       },
       "source": [
-        "study-single-agent",
-        "openai-agents"
+        {
+          "id": "study-single-agent",
+          "quote": "SAS match or beat every MAS across our benchmarks, usually at lower cost"
+        },
+        {
+          "id": "openai-agents",
+          "quote": "Our general recommendation is to maximize a single agent’s capabilities first."
+        },
+        {
+          "id": "anthropic-subagents",
+          "quote": "many dependencies between agents are not a good fit for multi-agent systems"
+        }
       ]
     },
     {
@@ -54,7 +66,10 @@
         "how": "Check the brief for the six parts before sending it."
       },
       "source": [
-        "anthropic-subagents"
+        {
+          "id": "anthropic-subagents",
+          "quote": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries."
+        }
       ]
     },
     {
@@ -80,7 +95,14 @@
         "how": "Reports hold these three parts and the evidence was opened."
       },
       "source": [
-        "study-reports"
+        {
+          "id": "anthropic-subagents",
+          "quote": "pass lightweight references back to the coordinator"
+        },
+        {
+          "id": "study-reports",
+          "quote": "37.24% contain at least one unfaithful claim"
+        }
       ]
     },
     {
@@ -106,7 +128,10 @@
         "how": "Start a new session from the files and see whether it continues correctly."
       },
       "source": [
-        "anthropic-progress"
+        {
+          "id": "anthropic-harness",
+          "quote": "commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file"
+        }
       ]
     },
     {
@@ -119,9 +144,7 @@
         "by": "reviewer",
         "how": "All three are written in the plan."
       },
-      "source": [
-        "sre-canary"
-      ]
+      "judgement": true
     }
   ]
 }

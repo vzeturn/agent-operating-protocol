@@ -12,7 +12,14 @@
         "how": "Send hostile input in a test and scan for joined queries."
       },
       "source": [
-        "owasp-injection"
+        {
+          "id": "owasp-injection",
+          "quote": "The best means to prevent injection requires keeping data separate from commands and queries"
+        },
+        {
+          "id": "owasp-injection",
+          "quote": "Use positive server-side input validation"
+        }
       ]
     },
     {
@@ -26,7 +33,14 @@
         "how": "Run a secret scanner on every change."
       },
       "source": [
-        "owasp-secrets"
+        {
+          "id": "owasp-secrets",
+          "quote": "prevent them from leaking and compromising the organization"
+        },
+        {
+          "id": "owasp-secrets",
+          "quote": "to limit the validity window of compromised secrets"
+        }
       ]
     },
     {
@@ -40,7 +54,10 @@
         "how": "Scan test data for real records."
       },
       "source": [
-        "dora-test-data"
+        {
+          "id": "dora-test-data",
+          "quote": "Copying production data introduces risk because it might contain sensitive information."
+        }
       ]
     },
     {
@@ -54,7 +71,14 @@
         "how": "The lock file is complete and the scan is clean."
       },
       "source": [
-        "owasp-supply"
+        {
+          "id": "owasp-supply",
+          "quote": "Only obtain components from official (trusted) sources over secure links."
+        },
+        {
+          "id": "owasp-supply",
+          "quote": "Monitor for libraries and components that are unmaintained"
+        }
       ]
     },
     {
@@ -68,7 +92,14 @@
         "how": "Each threat has a control and a test."
       },
       "source": [
-        "ssdf-design"
+        {
+          "id": "owasp-threat",
+          "quote": "What can go wrong? What are we going to do about it?"
+        },
+        {
+          "id": "ssdf",
+          "quote": "Use forms of risk modeling – such as threat modeling, attack modeling, or attack surface mapping"
+        }
       ]
     },
     {
@@ -82,9 +113,14 @@
         "how": "Try a forbidden action as each role."
       },
       "source": [
-        "owasp-access",
-        "owasp-llm06",
-        "owasp-secrets"
+        {
+          "id": "owasp-access",
+          "quote": "Except for public resources, deny by default."
+        },
+        {
+          "id": "owasp-llm06",
+          "quote": "Implement authorization in downstream systems rather than relying on an LLM to decide if an action is allowed or not."
+        }
       ]
     },
     {
@@ -98,8 +134,14 @@
         "how": "List the tools per agent and look for the three together."
       },
       "source": [
-        "owasp-llm01",
-        "owasp-agentic"
+        {
+          "id": "owasp-agentic",
+          "quote": "redirect an agent to exfiltrate sensitive data"
+        },
+        {
+          "id": "owasp-agentic",
+          "quote": "Enforce outbound allowlists"
+        }
       ]
     }
   ]

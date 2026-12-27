@@ -12,7 +12,14 @@
         "how": "No changed line is unrelated to the result."
       },
       "source": [
-        "google-small-changes"
+        {
+          "id": "google-small-changes",
+          "quote": "makes a minimal change that addresses just one thing"
+        },
+        {
+          "id": "google-looking-for",
+          "quote": "maintain consistency with the existing code"
+        }
       ]
     },
     {
@@ -26,7 +33,10 @@
         "how": "The report names the cause and the search for other cases."
       },
       "source": [
-        "ssdf"
+        {
+          "id": "ssdf",
+          "quote": "Review the software for similar vulnerabilities to eradicate a class of vulnerabilities"
+        }
       ]
     },
     {
@@ -40,7 +50,10 @@
         "how": "Each change is one or the other."
       },
       "source": [
-        "google-small-changes"
+        {
+          "id": "google-small-changes",
+          "quote": "It's usually best to do refactorings in a separate CL from feature changes or bug fixes."
+        }
       ]
     },
     {
@@ -53,7 +66,12 @@
         "by": "reviewer",
         "how": "Each new comment states a reason."
       },
-      "judgement": true
+      "source": [
+        {
+          "id": "google-looking-for",
+          "quote": "explain why some code exists"
+        }
+      ]
     },
     {
       "n": 5,
@@ -66,7 +84,10 @@
         "how": "The project check command passes on the submitted version."
       },
       "source": [
-        "claude-code-practice"
+        {
+          "id": "dora-ci",
+          "quote": "automated tests is run both before and after the merge"
+        }
       ]
     },
     {
@@ -80,8 +101,14 @@
         "how": "Measure the age of open branches."
       },
       "source": [
-        "dora-trunk",
-        "fowler-toggles"
+        {
+          "id": "dora-trunk",
+          "quote": "Merge branches to trunk at least once a day."
+        },
+        {
+          "id": "fowler-toggles",
+          "quote": "allow incomplete and un-tested codepaths to be shipped to production as latent code"
+        }
       ]
     },
     {
@@ -95,7 +122,10 @@
         "how": "Turn the switch off in a test and see the old behaviour."
       },
       "source": [
-        "fowler-toggles"
+        {
+          "id": "fowler-toggles",
+          "quote": "disable or degrade that feature quickly in production"
+        }
       ]
     }
   ]

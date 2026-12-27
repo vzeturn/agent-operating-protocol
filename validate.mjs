@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Checks this repository, and with --write regenerates what is generated. Zero network.
+// Checks this repository, and with --write regenerates what is generated. No network, except with --online.
 //   node validate.mjs           exit 0 = all pass
+//   node validate.mjs --online  also open every source and look for the quotes in it
 //   node validate.mjs --write   write aop/*.md, docs/coverage.md and docs/rationale.md from rules/, then check
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -69,7 +70,7 @@ ${STAGES.map(row).join('\n')}
 }
 function renderRationale() {
   const line = (r) => {
-    const src = (r.source ?? []).map((s) => `[${sources[s]?.title}](${sources[s]?.url})`).join('; ');
+    const src = (r.source ?? []).map((s) => `[${sources[s.id]?.title}](${sources[s.id]?.url}): "${s.quote}"`).join('<br>');
     return `| ${r.id} | ${r.why} | ${r.check.by}: ${r.check.how} | ${src || 'judgement'} |`;
   };
   const block = (g) =>
@@ -114,11 +115,11 @@ for (const r of all) {
     ok(r.tier in TIERS, `${r.id}: unknown tier ${r.tier}`);
   }
   ok(r.source?.length || r.judgement === true, `${r.id}: give a source or "judgement": true`);
-  for (const s of r.source ?? []) ok(sources[s], `${r.id}: unknown source ${s}`);
+  for (const s of r.source ?? []) ok(sources[s.id] && s.quote, `${r.id}: each source needs a known id and the quote that supports this rule`);
 }
-const used = new Set(all.flatMap((r) => r.source ?? []));
+const used = new Set(all.flatMap((r) => (r.source ?? []).map((s) => s.id)));
 for (const [id, s] of Object.entries(sources)) {
-  ok(s.title && /^https:\/\//.test(s.url) && s.quote, `source ${id} needs title, https url and quote`);
+  ok(s.title && /^https:\/\//.test(s.url), `source ${id} needs title and https url`);
   ok(used.has(id), `source ${id} supports no rule: remove it`);
 }
 
@@ -199,6 +200,25 @@ const mdFiles = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'benchmark/READ
   ...readdirSync(at('docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)];
 for (const p of mdFiles) for (const [, href] of read(p).matchAll(/\]\((?!https?:|#)([^)#]+)[^)]*\)/g)) {
   ok(existsSync(join(dirname(at(p)), href)), `${p} links to ${href}, which does not exist`);
+}
+
+// ---------- quotes, only with --online ----------
+if (process.argv.includes('--online')) {
+  const entity = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", '#x27': "'" };
+  const plain = (s) => s
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&(#?\w+);/g, (m, e) => entity[e.toLowerCase()] ?? (/^#\d+$/.test(e) ? String.fromCodePoint(+e.slice(1)) : ' '))
+    .toLowerCase().replace(/[^\p{L}\p{N}%]+/gu, '');
+  await Promise.all(Object.entries(sources).map(async ([id, s]) => {
+    const quotes = all.flatMap((r) => (r.source ?? []).filter((x) => x.id === id).map((x) => [r.id, x.quote]));
+    try {
+      const res = await fetch(s.url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; quote-check)' }, signal: AbortSignal.timeout(60000) });
+      if (!res.ok) throw new Error(`answered ${res.status}`);
+      if (/pdf|octet/.test(res.headers.get('content-type') ?? '')) throw new Error('is a PDF');
+      const page = plain(await res.text());
+      for (const [rule, q] of quotes) ok(page.includes(plain(q)), `${rule}: quote not found in ${s.url}`);
+    } catch (e) { console.log(`not checked: ${id} (${quotes.map(([r]) => r).join(', ')}): ${e.message}`); }
+  }));
 }
 
 if (failures.length) {

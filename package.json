@@ -7,7 +7,8 @@
   "private": true,
   "scripts": {
     "build": "node validate.mjs --write",
-    "test": "node validate.mjs"
+    "test": "node validate.mjs",
+    "sources": "node validate.mjs --online"
   },
   "devDependencies": {
     "ajv": "8.17.1",

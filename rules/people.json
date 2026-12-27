@@ -1,5 +1,5 @@
 {
-  "trigger": "anything a person will read or use",
+  "trigger": "a page, screen, message or document made for people",
   "rules": [
     {
       "n": 1,
@@ -11,9 +11,7 @@
         "by": "reviewer",
         "how": "A reader can say after one reading what to do."
       },
-      "source": [
-        "plain"
-      ]
+      "judgement": true
     },
     {
       "n": 2,
@@ -26,7 +24,14 @@
         "how": "Somebody from outside the team explains the text back."
       },
       "source": [
-        "nielsen"
+        {
+          "id": "nielsen",
+          "quote": "Use words, phrases, and concepts familiar to the user, rather than internal jargon."
+        },
+        {
+          "id": "plain",
+          "quote": "It is communication your audience can understand the first time they encounter it."
+        }
       ]
     },
     {
@@ -40,7 +45,10 @@
         "how": "A picture or a test exists of each state."
       },
       "source": [
-        "nng-empty"
+        {
+          "id": "nng-empty",
+          "quote": "the user cannot know whether there truly are no details to display, whether an error has occurred"
+        }
       ]
     },
     {
@@ -54,7 +62,10 @@
         "how": "Each message has the three parts."
       },
       "source": [
-        "nielsen"
+        {
+          "id": "nielsen",
+          "quote": "precisely indicate the problem, and constructively suggest a solution"
+        }
       ]
     },
     {
@@ -80,7 +91,10 @@
         "how": "Run an accessibility checker, then try the keyboard by hand."
       },
       "source": [
-        "wcag"
+        {
+          "id": "wcag",
+          "quote": "All functionality of the content is operable through a keyboard interface"
+        }
       ]
     },
     {
@@ -94,7 +108,10 @@
         "how": "New components have a reason."
       },
       "source": [
-        "nielsen"
+        {
+          "id": "nielsen",
+          "quote": "Users should not have to wonder whether different words, situations, or actions mean the same thing."
+        }
       ]
     },
     {
@@ -108,7 +125,10 @@
         "how": "Try the costly action by mistake."
       },
       "source": [
-        "nielsen"
+        {
+          "id": "nielsen",
+          "quote": "present users with a confirmation option before they commit to the action"
+        }
       ]
     }
   ]

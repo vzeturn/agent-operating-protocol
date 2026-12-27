@@ -12,7 +12,10 @@
         "how": "Compare use with the limit."
       },
       "source": [
-        "openai-limits"
+        {
+          "id": "openai-agents",
+          "quote": "Set limits on agent retries or actions."
+        }
       ]
     },
     {
@@ -25,7 +28,12 @@
         "by": "reviewer",
         "how": "A repeated mechanical step is a script."
       },
-      "judgement": true
+      "source": [
+        {
+          "id": "openai-agents",
+          "quote": "replacing larger models with smaller ones where possible"
+        }
+      ]
     },
     {
       "n": 3,
@@ -50,7 +58,10 @@
         "how": "Read the share of cached tokens in the usage report."
       },
       "source": [
-        "prompt-caching"
+        {
+          "id": "prompt-caching",
+          "quote": "Place static content (tool definitions, system instructions, context, examples) at the beginning of your prompt."
+        }
       ]
     },
     {
@@ -64,7 +75,10 @@
         "how": "Raw values of all runs are kept."
       },
       "source": [
-        "sre-slo"
+        {
+          "id": "sre-slo",
+          "quote": "A simple average can obscure these tail latencies"
+        }
       ]
     },
     {

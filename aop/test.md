@@ -11,4 +11,4 @@ With several parts or agents:
 6. Run the tests of the changed part and its callers while working, the whole suite once on the final version. After a failure rerun what failed.
 
 When a fault is costly or cannot be undone:
-7. Prove that the tests catch the fault they are for: put the fault in and see them fail.
+7. Where a fault would be costly, put that fault into the code and see the tests fail.

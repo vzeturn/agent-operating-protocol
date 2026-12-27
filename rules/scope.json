@@ -3,7 +3,7 @@
   "rules": [
     {
       "n": 1,
-      "rule": "Write the result and the checks that prove it before building. Each check ends in pass or fail; include the cases that must fail.",
+      "rule": "Write the result and the checks that prove it before building. Each check ends in pass or fail. Include wrong input and the limits of each value.",
       "stage": "define",
       "tier": "base",
       "why": "A result nobody can check cannot be accepted or refused.",
@@ -12,8 +12,14 @@
         "how": "The checks existed before the first change and each has a pass or fail outcome."
       },
       "source": [
-        "asvs",
-        "claude-code-practice"
+        {
+          "id": "asvs",
+          "quote": "The requirement must be verifiable, and the verification must result in a \"fail\" or \"pass\" decision."
+        },
+        {
+          "id": "claude-code-practice",
+          "quote": "Give Claude something it can run that comes back pass or fail."
+        }
       ]
     },
     {
@@ -51,7 +57,10 @@
         "how": "Every changed file serves the stated result."
       },
       "source": [
-        "google-small-changes"
+        {
+          "id": "google-small-changes",
+          "quote": "makes a minimal change that addresses just one thing"
+        }
       ]
     },
     {
@@ -65,8 +74,14 @@
         "how": "Each part can be accepted without the others."
       },
       "source": [
-        "dora-small-batches",
-        "invest"
+        {
+          "id": "dora-small-batches",
+          "quote": "break them down into work units that can be completed independently and in short timeframes"
+        },
+        {
+          "id": "dora-small-batches",
+          "quote": "Each batch of work can be tested, monitored, and verified as working"
+        }
       ]
     },
     {
@@ -80,7 +95,10 @@
         "how": "The worst effect and the way back are written before building."
       },
       "source": [
-        "change-types"
+        {
+          "id": "change-types",
+          "quote": "depending on the level of risk"
+        }
       ]
     }
   ]

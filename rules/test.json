@@ -24,8 +24,10 @@
         "how": "Undo the repair and see the test fail."
       },
       "source": [
-        "google-looking-for",
-        "sre-testing"
+        {
+          "id": "sre-testing",
+          "quote": "By documenting these bugs as tests at the system or integration level"
+        }
       ]
     },
     {
@@ -39,7 +41,10 @@
         "how": "List removed or relaxed checks in the diff."
       },
       "source": [
-        "anthropic-harness"
+        {
+          "id": "anthropic-harness",
+          "quote": "It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality."
+        }
       ]
     },
     {
@@ -53,7 +58,10 @@
         "how": "The evidence shows the real product, not only the test log."
       },
       "source": [
-        "anthropic-agents"
+        {
+          "id": "anthropic-harness",
+          "quote": "do all testing as a human user would"
+        }
       ]
     },
     {
@@ -67,7 +75,10 @@
         "how": "Repeat the suite on one version and compare."
       },
       "source": [
-        "dora-test-automation"
+        {
+          "id": "dora-test-automation",
+          "quote": "test failures should indicate a real defect. In particular, don't tolerate flaky tests."
+        }
       ]
     },
     {
@@ -80,13 +91,11 @@
         "by": "program",
         "how": "The final version has one complete run."
       },
-      "source": [
-        "dora-test-automation"
-      ]
+      "judgement": true
     },
     {
       "n": 7,
-      "rule": "Prove that the tests catch the fault they are for: put the fault in and see them fail.",
+      "rule": "Where a fault would be costly, put that fault into the code and see the tests fail.",
       "stage": "verify",
       "tier": "risk",
       "why": "A test that never failed has proved nothing.",
@@ -94,7 +103,12 @@
         "by": "program",
         "how": "Keep the output of the failing run."
       },
-      "judgement": true
+      "source": [
+        {
+          "id": "google-looking-for",
+          "quote": "Will the tests actually fail when the code is broken?"
+        }
+      ]
     }
   ]
 }

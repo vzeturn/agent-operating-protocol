@@ -12,7 +12,10 @@
         "how": "Each alert has an action; count the alerts without one."
       },
       "source": [
-        "sre-monitoring"
+        {
+          "id": "sre-monitoring",
+          "quote": "Every page should be actionable."
+        }
       ]
     },
     {
@@ -25,7 +28,12 @@
         "by": "program",
         "how": "Explain a planted failure from the logs alone."
       },
-      "judgement": true
+      "source": [
+        {
+          "id": "owasp-logging",
+          "quote": "The application logs must record \"when, where, who and what\" for each event."
+        }
+      ]
     },
     {
       "n": 3,
@@ -38,7 +46,10 @@
         "how": "Count repeated manual tasks."
       },
       "source": [
-        "sre-toil"
+        {
+          "id": "sre-toil",
+          "quote": "If you’re performing a task for the first time ever, or even the second time, this work is not toil."
+        }
       ]
     },
     {
@@ -52,7 +63,10 @@
         "how": "The record has one lead and times."
       },
       "source": [
-        "sre-incidents"
+        {
+          "id": "sre-incidents",
+          "quote": "The incident commander’s most important responsibility is to keep a living incident document."
+        }
       ]
     },
     {
@@ -66,7 +80,10 @@
         "how": "The time of restoring precedes the time of the final repair."
       },
       "source": [
-        "sre-troubleshooting"
+        {
+          "id": "sre-troubleshooting",
+          "quote": "Stopping the bleeding should be your first priority"
+        }
       ]
     },
     {
@@ -92,7 +109,10 @@
         "how": "Compare releases with the budget at that time."
       },
       "source": [
-        "sre-error-budget"
+        {
+          "id": "sre-error-budget",
+          "quote": "we will halt all changes and releases"
+        }
       ]
     }
   ]

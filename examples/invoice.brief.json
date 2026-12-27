@@ -16,6 +16,11 @@
       "id": "A3",
       "run": "open an invoice with one such line in the test system",
       "expect": "the total equals price times quantity"
+    },
+    {
+      "id": "A4",
+      "run": "a review by an agent that did not write the change",
+      "expect": "no case found that gives a wrong total"
     }
   ],
   "start": [

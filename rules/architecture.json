@@ -12,8 +12,14 @@
         "how": "Each new part names the check that fails without it."
       },
       "source": [
-        "sre-simplicity",
-        "anthropic-agents"
+        {
+          "id": "google-looking-for",
+          "quote": "not the problem that the developer speculates might need to be solved in the future"
+        },
+        {
+          "id": "anthropic-agents",
+          "quote": "we recommend finding the simplest solution possible, and only increasing complexity when needed."
+        }
       ]
     },
     {
@@ -39,7 +45,14 @@
         "how": "Each part has its own tests and can be released without the others."
       },
       "source": [
-        "dora-coupling"
+        {
+          "id": "dora-coupling",
+          "quote": "Teams deploy and release their product or service on demand, independently of the services it depends on"
+        },
+        {
+          "id": "dora-coupling",
+          "quote": "well-defined contracts between services"
+        }
       ]
     },
     {
@@ -53,7 +66,10 @@
         "how": "A changed boundary comes with a new note."
       },
       "source": [
-        "nygard-adr"
+        {
+          "id": "nygard-adr",
+          "quote": "we will keep the old one around, but mark it as superseded."
+        }
       ]
     },
     {
@@ -67,7 +83,10 @@
         "how": "Run the experiment again and compare with the number."
       },
       "source": [
-        "sre-slo"
+        {
+          "id": "sre-slo",
+          "quote": "carefully defined quantitative measure of some aspect of the level of service"
+        }
       ]
     },
     {
@@ -81,7 +100,10 @@
         "how": "Cut the connection and send the request twice in a test."
       },
       "source": [
-        "aws-retries"
+        {
+          "id": "aws-retries",
+          "quote": "designing APIs to be idempotent, meaning they can be safely retried"
+        }
       ]
     }
   ]

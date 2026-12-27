@@ -12,7 +12,10 @@
         "how": "The review names the request it was checked against."
       },
       "source": [
-        "anthropic-evaluator"
+        {
+          "id": "claude-code-practice",
+          "quote": "hasn't seen how the code was written"
+        }
       ]
     },
     {
@@ -25,9 +28,7 @@
         "by": "reviewer",
         "how": "Each finding can be reproduced from its text."
       },
-      "source": [
-        "claude-code-practice"
-      ]
+      "judgement": true
     },
     {
       "n": 3,
@@ -40,7 +41,10 @@
         "how": "No refusal rests on an optional point."
       },
       "source": [
-        "google-review-standard"
+        {
+          "id": "google-review-standard",
+          "quote": "favor approving a CL once it is in a state where it definitely improves the overall code health of the system"
+        }
       ]
     },
     {
@@ -66,9 +70,18 @@
         "how": "Author and reviewer are different agents or people."
       },
       "source": [
-        "study-self-correct",
-        "ssdf-review",
-        "dora-approval"
+        {
+          "id": "ssdf",
+          "quote": "a qualified person (or people) who were not involved with the design and/or 2) automated processes"
+        },
+        {
+          "id": "study-self-correct",
+          "quote": "LLMs struggle to self-correct their responses without external feedback"
+        },
+        {
+          "id": "anthropic-evaluator",
+          "quote": "agents reliably skew positive when grading their own work"
+        }
       ]
     },
     {
@@ -81,9 +94,7 @@
         "by": "program",
         "how": "Compare the version in the evidence with the version released."
       },
-      "source": [
-        "slsa-build"
-      ]
+      "judgement": true
     }
   ]
 }

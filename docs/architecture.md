@@ -64,7 +64,7 @@ What a program can decide is a hook, a schema or a validator, not text. It costs
 | stage, tier | Its cell in the coverage matrix; the tier is also the condition under which the rule applies |
 | why | The fault it prevents, in one sentence |
 | check | A program, a reader's question, or "judgement" said openly |
-| source | A page that was opened and supports it, or a measurement; else marked as judgement |
+| source | A page that was opened, with the exact words that support this rule, or a measurement; else marked as judgement |
 
 Rules live in `rules/*.json`. The text agents load is generated from them, so text and registry cannot drift apart.
 
@@ -77,7 +77,7 @@ Rules live in `rules/*.json`. The text agents load is generated from them, so te
 | Worker | How to do its part | Core, its brief, the modules the brief names |
 | Reviewer | Whether the evidence supports the claim | Core, the brief, the change, `review` |
 
-One agent may hold several roles in a small task. It never reviews its own work where a review is required.
+One agent may hold several roles in a small task. It never reviews its own work where a review is required; when there is no second agent or person, it says so and the principal decides.
 
 ## How a change comes in
 
@@ -97,8 +97,8 @@ Nothing is appended. Dates, quotations, names and incidents stay out of rule tex
 
 ## Token cost is a design limit
 
-Loaded text is byte-stable: no date, counter or state in it, so a prompt cache holds. A small task loads the core and nothing else. The measure is net: tokens per accepted task with the protocol minus tokens without it, beside accepted tasks and faults let through. A version that costs more than it saves is not released as an improvement.
+Loaded text is byte-stable: no date, counter or state in it, so a prompt cache holds. A small change loads the core and the one to three modules its work calls for, often about 1,000 tokens in all. The measure is net: tokens per accepted task with the protocol minus tokens without it, beside accepted tasks and faults let through. A version that costs more than it saves is not released as an improvement.
 
 ## What the validator enforces
 
-Limits per layer with a real tokenizer; unique ids; every field present; every cell filled or explained; no near-duplicate rules; no date, quotation, vendor or model name, path or address in rule text; generated files equal to the registry; examples that fit the schemas and faulty ones that are refused; working links between the pages; one version number everywhere. It cannot tell whether a rule is right: that is for a reader and the benchmark.
+Limits per layer with a real tokenizer; unique ids; every field present; every cell filled or explained; no near-duplicate rules; a quote for every source; no date, quotation, vendor or model name, path or address in rule text; generated files equal to the registry; examples that fit the schemas and faulty ones that are refused; working links between the pages; one version number everywhere. It cannot tell whether a rule is right: that is for a reader and the benchmark.
