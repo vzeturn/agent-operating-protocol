@@ -7,7 +7,7 @@ From 0.2612.1 on, a version is X.YYMM.Z: generation, year and month, count withi
 - The rules are rewritten for any team, model and tool. Names, stack lists and targets of a single organisation are gone.
 - New structure: a core with an index, thirteen modules read on demand, a profile for what is local. The set of layers and modules is closed.
 - Each rule has a reason, a check and a source with the words that support it, or is marked as judgement. `npm run sources` opens the sources and looks for those words. Text for agents is generated from `rules/`.
-- A benchmark with eight tasks and a runner is ready in `benchmark/`. A trial of eight runs tested the runner; there is no result yet.
+- A benchmark with eight tasks and a runner is ready in `benchmark/`. First result: one model passed 32 of 32 runs without any rules, so these tasks are too easy to compare the arms. No gain from the rules has been shown.
 - An installer in `install/` writes the rules into a project or a home directory, shows the change first with `--dry-run`, and can undo and remove it.
 - A small shop in `examples/shop` shows a profile, a project file and one repair from start to end.
 - Of the 56 requirements of 0.3, 20 are kept, 19 rewritten and 17 removed: [docs/migration.md](docs/migration.md).

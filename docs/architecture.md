@@ -110,7 +110,7 @@ A remark, a fault or a wish is sorted first. The first row that fits decides.
 
 Nothing is appended. Dates, quotations, names and incidents stay out of rule text: git and the changelog hold the history.
 
-**Removal test.** A rule stays only while taking it out makes the result of the task set worse. The benchmark runs this test; it has not run yet, and [rationale.md](rationale.md) says so.
+**Removal test.** A rule stays only while taking it out makes the result of the task set worse. The benchmark is made for this test; it has not been done yet, and [rationale.md](rationale.md) says so.
 
 ## Token cost is a design limit
 

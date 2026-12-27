@@ -1,6 +1,8 @@
 # Benchmark
 
-**Status: designed, tried out, not run.** There is no result yet, in either direction. This page fixes the method before the first run, so that it cannot be fitted to the result.
+**Status: first arm run, no comparison yet.** This page fixed the method before the first run, so that it cannot be fitted to the result.
+
+**First result (2026-12-27).** Claude Sonnet 5.6 without any rules passed all checks in 32 of 32 runs (95% interval 89 to 100%), with no false claim, for a median of 0.064 USD and 0.4 minutes a run. So these eight tasks are too easy to show a gain from any set of rules, and the other arms were not run on them. For small, clear tasks and a model of this strength, rules can only add cost. The runs are in [results](results/2026-12-27-arm-none.jsonl). Harder tasks are needed next; they are chosen without looking at how AOP does on them.
 
 A trial of eight single runs on 2026-12-27 tested the runner and the price, not the rules. It showed two faults, both in favour of AOP, and both were repaired before the first run: the tokens of a second agent were not counted, and the request of `cut-names` did not say that receipts belong to it, though a hidden check wanted them. The requests of the other tasks were read again for the same fault: a hidden check may want only what the request, the repository or an ordinary duty of care asks for. The trial is not part of the result.
 
