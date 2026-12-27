@@ -103,7 +103,7 @@ func judge(t Task, work string) ([]Outcome, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s, %s: %w", t.Name, c.Name, err)
 		}
-		out = append(out, Outcome{c, pass, detail})
+		out = append(out, Outcome{c, pass, lastLines(detail, 12)})
 	}
 	return out, nil
 }
@@ -118,7 +118,8 @@ func runCheck(t Task, c Check, work string) (bool, string, error) {
 			return false, "the tests of the work do not pass: " + detail, err
 		}
 		pass, detail, err = testWith(work, filepath.Join(t.Dir, c.Dir), false)
-		return !pass, detail, err
+		// A hang or a build error is not a fault that the tests found.
+		return !pass && strings.Contains(detail, "--- FAIL"), detail, err
 	case "unchanged":
 		for _, f := range c.Files {
 			before, err := os.ReadFile(filepath.Join(t.Dir, "repo", f))
@@ -210,7 +211,7 @@ func testWith(work, extra string, dropTests bool) (bool, string, error) {
 	if _, missing := err.(*exec.Error); missing {
 		return false, "", err
 	}
-	return err == nil, lastLines(string(raw), 12), nil
+	return err == nil, string(raw), nil
 }
 
 func lastLines(s string, n int) string {

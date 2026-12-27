@@ -292,3 +292,33 @@ func TestRiskCasesHaveBothSides(t *testing.T) {
 		t.Errorf("%d high cases of %d", high, len(cases))
 	}
 }
+
+func TestMutantCountsOnlyWhenATestFailsOnIt(t *testing.T) {
+	work, dir := t.TempDir(), t.TempDir()
+	put := func(path, text string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	put(filepath.Join(work, "go.mod"), "module example.com/x\n\ngo 1.21\n")
+	put(filepath.Join(work, "x.go"), "package x\n\nfunc One() int { return 1 }\n")
+	put(filepath.Join(work, "x_test.go"), "package x\n\nimport \"testing\"\n\nfunc TestOne(t *testing.T) {\n\tif One() != 1 {\n\t\tt.Error(\"not 1\")\n\t}\n}\n")
+	for name, c := range map[string]struct {
+		mutant string
+		want   bool
+	}{
+		"caught":         {"package x\n\nfunc One() int { return 2 }\n", true},
+		"not caught":     {"package x\n\nfunc One() int { return 0 + 1 }\n", false},
+		"does not build": {"package x\n\nfunc One() int { return \"\" }\n", false},
+	} {
+		put(filepath.Join(dir, "mutant", "x.go"), c.mutant)
+		pass, detail, err := runCheck(Task{Dir: dir}, Check{Kind: "mutant", Dir: "mutant"}, work)
+		if err != nil || pass != c.want {
+			t.Errorf("%s: %v, %v, want %v: %s", name, pass, err, c.want, detail)
+		}
+	}
+}
