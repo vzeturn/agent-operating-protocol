@@ -1,0 +1,11 @@
+[package]
+name = "aop"
+version = "0.2612.1"
+edition = "2021"
+rust-version = "1.70"
+description = "Puts the Agent Operating Protocol into a project or a home directory, updates it and takes it out again."
+license = "MIT"
+repository = "https://github.com/vzeturn/agent-operating-protocol"
+publish = false
+
+[dependencies]

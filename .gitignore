@@ -2,3 +2,4 @@ node_modules/
 benchmark/runner/agents.json
 benchmark/runner/results.jsonl
 benchmark/runner/runs/
+install/target/
