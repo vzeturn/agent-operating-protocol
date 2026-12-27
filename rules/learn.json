@@ -1,5 +1,5 @@
 {
-  "trigger": "repeated failures, rule changes",
+  "trigger": "failures, rules",
   "rules": [
     {
       "n": 1,

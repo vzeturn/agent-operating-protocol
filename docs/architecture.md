@@ -114,9 +114,11 @@ Nothing is appended. Dates, quotations, names and incidents stay out of rule tex
 
 ## Token cost is a design limit
 
-Loaded text is byte-stable: no date, counter or state in it, so a prompt cache holds. A small change loads the core and the one to three modules its work calls for: about 750 to 1,500 tokens in all.
+Loaded text is byte-stable: no date, counter or state in it, so a prompt cache holds. How many modules a change loads is up to the agent. In seven [runs of the benchmark](../benchmark/README.md) on small tasks it opened one to five, so with the core about 750 to 2,000 tokens in all.
 
-The same text is longer for one tokenizer than for another. The limits hold on the tokenizer that gives the most. We measured two on 2026-12-27: Claude (Sonnet 5.6 and Opus 5.6, equal) counts 1.37 to 1.45 times as many as o200k. Claude's tokenizer has no offline program, so the validator counts with o200k, multiplies by 1.45 and compares that with the limit. The core is 498 tokens on Claude.
+The same text is longer for one tokenizer than for another. The limits hold on the tokenizer that gives the most. We measured two on 2026-12-27: Claude (Sonnet 5.6 and Opus 5.6, equal) counts 1.3 to 1.47 times as many as o200k. Claude's tokenizer has no offline program, so the validator counts with o200k, multiplies by 1.47 and compares that with the limit. The core is 499 tokens on Claude.
+
+How we count on Claude: the same call twice, without tools and settings, once with one short sentence and once with the sentence and the text. The difference of the input tokens that the call reports, cached ones included, is the size of the text.
 
  The measure is net: tokens per accepted task with the protocol minus tokens without it, beside accepted tasks and faults let through. A version that costs more than it saves is not released as an improvement.
 

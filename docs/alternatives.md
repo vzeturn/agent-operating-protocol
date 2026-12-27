@@ -1,6 +1,6 @@
 # Alternatives, and what they do better
 
-Read on 27 December 2026. "Loaded at the start" is what we measured in the downloaded repositories: names and descriptions of skills, commands or agents, plus text put into each session. What you load depends on what you install. Tell us when an entry is out of date.
+Read on 27 December 2026. "Loaded at the start" is counted in bytes in the downloaded repositories: names and descriptions of all skills, commands or agents, plus text that a hook or an instruction file puts into each session. It is not measured in a running session. What you load depends on what you install. Tell us when an entry is out of date.
 
 | Rule set | Loaded at the start | Better than AOP at | What we did with it |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Read on 27 December 2026. "Loaded at the start" is what we measured in the downl
 | [GSD Core](https://github.com/open-gsd/gsd-core) | 7.8 KB and more | Running long plans, each part in a fresh context | Taken in: state in files, so that a fresh session can go on. The commands that do it are not. |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | 3.7 KB | Questioning a person until a vague wish is clear | Not taken in: AOP looks for the answer first and states an assumption. For a vague wish their way is better. |
 | [ECC](https://github.com/affaan-m/ECC) | up to about 168 KB with everything | Breadth: languages, frameworks, tools | Not taken in: belongs in a project, not in a core. |
-| [gstack](https://github.com/garrytan/gstack) | 10 KB | **Published measurements** of its skills against the plain model, losses included; a guard against destructive commands | Taken in as the model for our benchmark. AOP has no published result yet, gstack has. |
+| [gstack](https://github.com/garrytan/gstack) | 10 KB | **Published measurements** of its skills against the plain model, losses included; a guard against destructive commands | Taken in as the model for our benchmark. AOP has no comparison yet, gstack has. |
 | [Kiro](https://kiro.dev/docs/specs/) | not measured; closed product | Requirements, design and tasks built into an editor | Not taken in; a product, not a rule set. |
 
 ## What AOP does that we did not find together elsewhere
@@ -29,4 +29,4 @@ These are properties, not results. Whether they lead to better work is what the 
 
 - [One study](https://arxiv.org/abs/2602.11988) found that context files for repositories did not generally raise success and cost over 20% more. This is why AOP leaves out overviews of the project and loads modules on demand. It is not proof that this is enough.
 - [Another study](https://arxiv.org/abs/2612.28759) found that on the newest models a single agent matched or beat several. AOP therefore starts with one agent.
-- On code review gstack itself found more problems with four plain readings than with its own skill. A plain request is a strong opponent, so our benchmark includes one.
+- gstack compared its review skill with plain requests [on 19 pull requests](https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-12-26-geva-995-repaired-review-against-plain-opus/README.md). The skill found 35 serious problems for $1.33 each time, one plain review 25 for $0.46, four plain reviews together 44 for $1.84. Its authors call the result against those four unclear. A plain request is a strong opponent, so our benchmark includes one.

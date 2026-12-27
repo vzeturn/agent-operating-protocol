@@ -1,5 +1,5 @@
 {
-  "trigger": "costly or slow work",
+  "trigger": "costs, speed",
   "rules": [
     {
       "n": 1,

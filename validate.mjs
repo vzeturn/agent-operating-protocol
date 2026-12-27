@@ -30,7 +30,7 @@ const MODULES = [
 ];
 // The limits count tokens of the tokenizer that gives most. Claude's gives about 1.4 times the count of
 // o200k on these texts; it runs only online, so o200k is counted here and raised by a little more.
-const RAISE = 1.45;
+const RAISE = 1.47;
 const LIMIT = { core: 500, module: 600, profile: 300, project: 1000 };
 const CHECKED_BY = ['program', 'reviewer', 'judgement'];
 const SIMILAR = 0.5; // share of common content words above which two rules count as the same rule

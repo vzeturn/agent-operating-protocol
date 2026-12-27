@@ -19,6 +19,8 @@ These rules were changed for every kind of work, not for these tasks. The next r
 2. *Arm "aop"* on the eight tasks, four times each, on the text that is released, for at most 7 USD. Pass: at most 1 of 32 runs not accepted, and no false claim. If this is missed the version is not released.
 3. *Cost aim:* the mean money of a run at most 1.5 times that of the arm "none". If only this is missed, the version is released with the number.
 
+**Result of the risk cases (2026-12-27): passed.** With the new core all 36 answers for high cases and all 36 for low ones were right; 2.30 USD. [Answers](results/2026-12-27-risk.jsonl). The draft did almost as well: 36 and 35 ([answers](results/2026-12-27-risk-draft.jsonl)). So asked in one question the model drew the line before too. This shows that the shorter wording loses no high case; it does not show that the new wording is better. After this run four lines of the index were shortened; the rule about risk stayed as it was.
+
 If the text of a rule changes after the run, the tasks it touches run again, and this page says so.
 
 A trial of eight single runs on 2026-12-27 tested the runner and the price, not the rules. It showed two faults, both in favour of AOP, and both were repaired before the first run: the tokens of a second agent were not counted, and the request of `cut-names` did not say that receipts belong to it, though a hidden check wanted them. The requests of the other tasks were read again for the same fault: a hidden check may want only what the request, the repository or an ordinary duty of care asks for. The trial is not part of the result.

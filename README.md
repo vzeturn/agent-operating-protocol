@@ -19,6 +19,8 @@ cp -r aop-source/aop . &&
 rm -rf aop-source
 ```
 
+Has your project already a directory `aop/` of its own? Then use the [program](#update-remove-or-do-it-with-one-command) instead: it stops before it overwrites a file that is not from AOP.
+
 Tools that read [AGENTS.md](https://agents.md) pick it up in the next session. If your tool reads another file, such as `CLAUDE.md` for Claude Code, use that name instead, or put the line `@AGENTS.md` into that file.
 
 **Then add your profile**: what is true for your team only. Copy this below the line `<!-- aop:end -->`, change the values, and write "none, ask" where you have no command:
@@ -59,7 +61,9 @@ The program needs [Rust](https://www.rust-lang.org/tools/install) once, to be bu
 cargo install --git https://github.com/vzeturn/agent-operating-protocol --tag v0.2612.1 aop
 ```
 
-For all your projects at once, install into the directory your tool reads everywhere, and then not in the single projects too, or the text is loaded twice. For Claude Code: `aop install ~/.claude --file CLAUDE.md --everywhere`.
+For all your projects at once, install into the directory your tool reads everywhere, and then not in the single projects too, or the text is loaded twice. For Claude Code: `aop install ~/.claude --file CLAUDE.md --everywhere`. The directory must exist. Give `aop status`, `aop undo` and `aop remove` the same directory and options.
+
+Install and remove keep a copy of what they replaced in `.aop-backup/`. `undo` uses it and deletes it. After `remove` it stays, so that you can still undo; delete it when you no longer need that.
 
 To hear of a new version, choose Watch, Custom, Releases on the GitHub page. The [changelog](CHANGELOG.md) says what changed.
 
@@ -76,7 +80,7 @@ To hear of a new version, choose Watch, Custom, Releases on the GitHub page. The
 
 You write: "The invoice total is wrong when there is no discount."
 
-1. The agent reads `aop/scope.md`. It writes down the result and the checks that prove it, and sizes the work as small. Because an invoice is about money, an independent review is needed all the same.
+1. The agent reads `aop/scope.md`. It writes down the result and the checks that prove it, and sizes the work as small. A wrong total charges customers a wrong amount, so the risk is high and an independent review is needed all the same. For a new label on the same invoice it would not be.
 2. It reads `aop/code.md` and `aop/test.md`. It finds the cause, looks for the same fault elsewhere and finds it in the credit note. It adds a test that fails without the repair.
 3. A second agent that did not write the change reads `aop/review.md` and tries to break it.
 4. You get a short report: what is true now, what was seen for each check, and one open question about old invoices.

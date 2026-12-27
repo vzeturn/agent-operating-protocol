@@ -21,8 +21,8 @@ Read `aop/<name>.md` before:
 - security: input, access, secrets, dependencies
 - data: stored data
 - release: going live
-- operate: running systems
-- cost: costly or slow work
+- operate: production
+- cost: costs, speed
 - people: screens, texts
-- learn: repeated failures, rule changes
+- learn: failures, rules
 <!-- aop:end -->

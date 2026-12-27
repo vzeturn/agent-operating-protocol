@@ -1,5 +1,5 @@
 {
-  "trigger": "running systems",
+  "trigger": "production",
   "rules": [
     {
       "n": 1,
