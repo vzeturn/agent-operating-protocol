@@ -8,7 +8,7 @@ Always:
 When the work has several parts, people or agents:
 4. Before adding a dependency or an agent tool, check its source, its maintenance and what it may reach. Pin the version and scan it.
 
-When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
+When the risk is high (core rule 5):
 5. Before building, ask who could misuse this, how, and what stops them. Test each answer.
 6. Refuse by default and give each part the least access it needs, for the shortest time. The system enforces this, not the prompt.
 7. Never let one agent have private data, untrusted content and a way to send data out at the same time. Remove one, or put an approval before sending.

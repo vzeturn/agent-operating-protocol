@@ -9,5 +9,5 @@ When the work has several parts, people or agents:
 4. Change one part of the process at a time. Judge it by speed and stability together.
 5. Remove a rule or a control when the work is as good without it.
 
-When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
+When the risk is high (core rule 5):
 6. After a serious incident write what happened, why it was possible and who does what by when. Blame no person.

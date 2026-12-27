@@ -82,7 +82,8 @@
           "id": "sre-canary",
           "quote": "In response, we should pause and roll back the deployment"
         }
-      ]
+      ],
+      "beyond": "Fixing the numbers beforehand."
     },
     {
       "n": 6,

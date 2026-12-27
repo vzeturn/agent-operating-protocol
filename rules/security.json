@@ -1,5 +1,5 @@
 {
-  "trigger": "outside input, access, secrets, dependencies",
+  "trigger": "input, access, secrets, dependencies",
   "rules": [
     {
       "n": 1,
@@ -41,7 +41,8 @@
           "id": "owasp-secrets",
           "quote": "to limit the validity window of compromised secrets"
         }
-      ]
+      ],
+      "beyond": "The secret store, and prompts and messages as places where secrets leak."
     },
     {
       "n": 3,
@@ -102,7 +103,8 @@
           "id": "ssdf",
           "quote": "Use forms of risk modeling – such as threat modeling, attack modeling, or attack surface mapping"
         }
-      ]
+      ],
+      "beyond": "Testing each answer."
     },
     {
       "n": 6,
@@ -123,7 +125,8 @@
           "id": "owasp-llm06",
           "quote": "Implement authorization in downstream systems rather than relying on an LLM to decide if an action is allowed or not."
         }
-      ]
+      ],
+      "beyond": "The shortest time."
     },
     {
       "n": 7,

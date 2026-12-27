@@ -24,7 +24,7 @@ Each requirement of 0.3 was judged by one question: is there a published source 
 | AOP-L0-6 | Constitution mentions done, escalation, value | remove | A rule about rules; the sentences themselves are in the core. | core-2, core-4 |
 | AOP-P-1 | Prefix at most 16 KiB | remove | No source for the number. Each layer has its own limit now. | architecture |
 | AOP-P-2 | Index tools by name, load the rest on use | keep | Common practice of current tools ([Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md)); byte numbers removed. | runtime-6 |
-| AOP-P-3 | Prefix byte-stable | keep | Needed for prompt caching ([source](https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md)). | runtime-7, cost-4 |
+| AOP-P-3 | Prefix byte-stable | keep | Needed for prompt caching ([source](https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md)). | runtime-7, cost-6 |
 | AOP-P-4 | Worker starts without the history | rewrite | Shorter; the brief replaces the contract. | runtime-8, plan-4 |
 | AOP-R-1 | Independent calls in one round trip | remove | Current models and tools do it; no measured gain from the sentence. | none |
 | AOP-R-2 | Wait by event | rewrite | Kept as a rule for agents and a duty of the runtime. Judgement. | plan-7, runtime-9 |
@@ -62,7 +62,7 @@ Each requirement of 0.3 was judged by one question: is there a published source 
 | AOP-F-3 | Expired fact marked stale | keep | Agents follow stale files ([study](https://arxiv.org/abs/2610.30571)). | runtime-17, learn-3 |
 | AOP-F-4 | Deny a second owner | remove | Follows from one owner. | runtime-17 |
 | AOP-M-1 | Publish four metrics | rewrite | They moved into the benchmark, next to accepted results. | benchmark |
-| AOP-M-2 | Baseline and tolerance 5% | rewrite | No source for the 5%. Compare on the same tasks, with the spread. | cost-5, benchmark |
+| AOP-M-2 | Baseline and tolerance 5% | rewrite | No source for the 5%. Compare on the same tasks, with the spread. | cost-4, benchmark |
 | AOP-M-3 | Baselines only improve | remove | Punishes honest measuring. | none |
 | AOP-M-4 | Metrics from logs | keep | An agent cannot know its own use. | runtime-14 |
 | AOP-M-5 | Efficiency targets | remove | Derived from one deployment. | none |

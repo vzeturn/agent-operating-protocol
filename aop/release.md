@@ -9,5 +9,5 @@ Always:
 When the work has several parts, people or agents:
 5. Release in steps to a growing share of users. Fix beforehand the numbers that stop it and send it back.
 
-When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
+When the risk is high (core rule 5):
 6. Test the way back before going forward. If there is none, say so and get authority that names the risk.

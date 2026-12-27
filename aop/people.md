@@ -11,5 +11,5 @@ Always:
 When the work has several parts, people or agents:
 7. Use the components and patterns of the product. One action looks and is named the same everywhere.
 
-When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
+When the risk is high (core rule 5):
 8. Prevent a costly mistake: show the effect before it happens, offer undo, or ask to confirm.

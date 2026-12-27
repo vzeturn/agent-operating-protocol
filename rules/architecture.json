@@ -1,5 +1,5 @@
 {
-  "trigger": "new parts, dependencies, boundaries",
+  "trigger": "new parts, boundaries",
   "rules": [
     {
       "n": 1,

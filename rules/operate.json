@@ -16,7 +16,8 @@
           "id": "sre-monitoring",
           "quote": "Every page should be actionable."
         }
-      ]
+      ],
+      "beyond": "Alerting on what users notice."
     },
     {
       "n": 2,
@@ -33,7 +34,8 @@
           "id": "owasp-logging",
           "quote": "The application logs must record \"when, where, who and what\" for each event."
         }
-      ]
+      ],
+      "beyond": "The version and the result."
     },
     {
       "n": 3,
@@ -50,10 +52,23 @@
           "id": "sre-toil",
           "quote": "If you’re performing a task for the first time ever, or even the second time, this work is not toil."
         }
-      ]
+      ],
+      "beyond": "Turning the task into a program."
     },
     {
       "n": 4,
+      "rule": "Read production by default. To change it, make one change at a time, look at the effect and record it.",
+      "stage": "operate",
+      "tier": "base",
+      "why": "After two changes at once nobody knows which one worked.",
+      "check": {
+        "by": "program",
+        "how": "The log shows one change per observation."
+      },
+      "judgement": true
+    },
+    {
+      "n": 5,
       "rule": "One person or agent leads an incident and keeps one live record of what is known, done and next.",
       "stage": "operate",
       "tier": "scale",
@@ -70,7 +85,7 @@
       ]
     },
     {
-      "n": 5,
+      "n": 6,
       "rule": "In an incident restore the service first and look for the cause second. Keep the evidence.",
       "stage": "operate",
       "tier": "risk",
@@ -86,18 +101,6 @@
         }
       ],
       "beyond": "Keeping the evidence."
-    },
-    {
-      "n": 6,
-      "rule": "Read production by default. To change it, make one change at a time, look at the effect and record it.",
-      "stage": "operate",
-      "tier": "risk",
-      "why": "After two changes at once nobody knows which one worked.",
-      "check": {
-        "by": "program",
-        "how": "The log shows one change per observation."
-      },
-      "judgement": true
     },
     {
       "n": 7,

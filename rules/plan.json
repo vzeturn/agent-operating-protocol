@@ -15,7 +15,7 @@
     },
     {
       "n": 2,
-      "rule": "Finish and check one part before starting the next.",
+      "rule": "Each worker finishes and checks one part before starting the next.",
       "stage": "plan",
       "tier": "base",
       "why": "Half-finished parts hide which change broke the work.",

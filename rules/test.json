@@ -1,5 +1,5 @@
 {
-  "trigger": "writing or running tests",
+  "trigger": "testing",
   "rules": [
     {
       "n": 1,
@@ -46,7 +46,8 @@
           "id": "anthropic-harness",
           "quote": "It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality."
         }
-      ]
+      ],
+      "beyond": "Saying why when the test itself is wrong."
     },
     {
       "n": 4,

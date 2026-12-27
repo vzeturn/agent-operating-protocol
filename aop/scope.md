@@ -9,5 +9,5 @@ Always:
 When the work has several parts, people or agents:
 5. Cut the work into parts that each give a result somebody can use and check alone.
 
-When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
+When the risk is high (core rule 5):
 6. Name the worst effect on users, money or data, and whether going back undoes it. The answer sets the checks, whatever the size.

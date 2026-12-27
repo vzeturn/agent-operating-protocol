@@ -1,9 +1,9 @@
 {
-  "trigger": "changing code or configuration",
+  "trigger": "code, configuration",
   "rules": [
     {
       "n": 1,
-      "rule": "Read the code around the change and follow its conventions. Make the smallest change that gives the result.",
+      "rule": "Read the code around the change and follow its conventions. Make the smallest change that gives the result; add no option, switch or output that nobody asked for.",
       "stage": "build",
       "tier": "base",
       "why": "A small change that looks like its surroundings is quick to review.",
@@ -37,7 +37,8 @@
           "id": "ssdf",
           "quote": "Review the software for similar vulnerabilities to eradicate a class of vulnerabilities"
         }
-      ]
+      ],
+      "beyond": "Repairing the cause and not the symptom."
     },
     {
       "n": 3,
@@ -114,7 +115,7 @@
     },
     {
       "n": 7,
-      "rule": "Put risky new behaviour behind a switch that turns it off without a release.",
+      "rule": "Where a release would be too slow to stop a fault, put the new behaviour behind a switch that turns it off, and say so.",
       "stage": "build",
       "tier": "risk",
       "why": "Turning off is faster than building and releasing a repair.",
@@ -127,7 +128,8 @@
           "id": "fowler-toggles",
           "quote": "disable or degrade that feature quickly in production"
         }
-      ]
+      ],
+      "beyond": "Only where a release would be too slow, and saying that the switch is there."
     }
   ]
 }

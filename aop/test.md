@@ -10,5 +10,5 @@ Always:
 When the work has several parts, people or agents:
 6. Run the tests of the changed part and its callers while working, the whole suite once on the final version. After a failure rerun what failed.
 
-When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
+When the risk is high (core rule 5):
 7. Where a fault would be costly, put that fault into the code and see the tests fail.

@@ -1,5 +1,5 @@
 {
-  "trigger": "unclear, large or risky requests",
+  "trigger": "unclear or large requests",
   "rules": [
     {
       "n": 1,

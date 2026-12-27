@@ -1,5 +1,5 @@
 {
-  "trigger": "any review",
+  "trigger": "reviews, findings",
   "rules": [
     {
       "n": 1,
@@ -16,7 +16,8 @@
           "id": "claude-code-practice",
           "quote": "hasn't seen how the code was written"
         }
-      ]
+      ],
+      "beyond": "Starting from the request: the quote is about a reviewer who has not seen the work."
     },
     {
       "n": 2,
@@ -32,7 +33,7 @@
     },
     {
       "n": 3,
-      "rule": "Approve when the change meets the request and leaves the whole better. Mark wishes as optional.",
+      "rule": "Approve when the change meets the request and leaves the whole better. A wish beyond the request is optional and does not hold it up.",
       "stage": "verify",
       "tier": "base",
       "why": "Waiting for perfect work stops good work.",
@@ -45,10 +46,23 @@
           "id": "google-review-standard",
           "quote": "favor approving a CL once it is in a state where it definitely improves the overall code health of the system"
         }
-      ]
+      ],
+      "beyond": "Measuring by the request, and naming a wish as optional."
     },
     {
       "n": 4,
+      "rule": "As the author, repair a finding when it breaks the request or a required check. Report the others without acting on them. After a repair run all acceptance checks again.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "A reviewer always finds more to wish for. Acting on wishes widens the work, and a late repair can break what was already checked.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each repair names the request or the check it serves, and the checks ran after the last repair."
+      },
+      "judgement": true
+    },
+    {
+      "n": 5,
       "rule": "In a second round check the findings and the new difference only. After two refusals change the approach.",
       "stage": "verify",
       "tier": "scale",
@@ -60,7 +74,7 @@
       "judgement": true
     },
     {
-      "n": 5,
+      "n": 6,
       "rule": "The reviewer is not the author, is not guided by the author and tries to break the change with real cases.",
       "stage": "verify",
       "tier": "risk",
@@ -86,7 +100,7 @@
       "beyond": "Trying to break the change with real cases."
     },
     {
-      "n": 6,
+      "n": 7,
       "rule": "Evidence counts for the exact version it was made on. Any later change to that part needs it again.",
       "stage": "verify",
       "tier": "risk",

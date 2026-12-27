@@ -22,7 +22,7 @@ const STAGES = ['define', 'plan', 'design', 'build', 'verify', 'release', 'opera
 const TIERS = {
   base: 'Always',
   scale: 'When the work has several parts, people or agents',
-  risk: 'When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone',
+  risk: 'When the risk is high (core rule 5)',
 };
 const MODULES = [
   'scope', 'plan', 'architecture', 'code', 'test', 'review', 'security',

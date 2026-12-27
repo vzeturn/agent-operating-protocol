@@ -51,6 +51,36 @@
     },
     {
       "n": 4,
+      "rule": "Claim an improvement only with repeated runs under the same conditions. Give the middle value, the spread and the slow cases.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "One run shows chance, and an average hides the slow cases.",
+      "check": {
+        "by": "program",
+        "how": "Raw values of all runs are kept."
+      },
+      "source": [
+        {
+          "id": "sre-slo",
+          "quote": "A simple average can obscure these tail latencies"
+        }
+      ],
+      "beyond": "Repeated runs under the same conditions."
+    },
+    {
+      "n": 5,
+      "rule": "Compare cost per accepted result, with repairs and rework counted.",
+      "stage": "learn",
+      "tier": "base",
+      "why": "Cheap work that is refused is the most expensive.",
+      "check": {
+        "by": "program",
+        "how": "Divide the total use by the number of accepted results."
+      },
+      "judgement": true
+    },
+    {
+      "n": 6,
       "rule": "Keep the start of a prompt the same between calls, changing parts last. Put long output in a file and read the part you need.",
       "stage": "build",
       "tier": "scale",
@@ -66,36 +96,6 @@
         }
       ],
       "beyond": "Long output in a file."
-    },
-    {
-      "n": 5,
-      "rule": "Claim an improvement only with repeated runs under the same conditions. Give the middle value, the spread and the slow cases.",
-      "stage": "verify",
-      "tier": "risk",
-      "why": "One run shows chance, and an average hides the slow cases.",
-      "check": {
-        "by": "program",
-        "how": "Raw values of all runs are kept."
-      },
-      "source": [
-        {
-          "id": "sre-slo",
-          "quote": "A simple average can obscure these tail latencies"
-        }
-      ],
-      "beyond": "Repeated runs under the same conditions."
-    },
-    {
-      "n": 6,
-      "rule": "Compare cost per accepted result, with repairs and rework counted.",
-      "stage": "learn",
-      "tier": "risk",
-      "why": "Cheap work that is refused is the most expensive.",
-      "check": {
-        "by": "program",
-        "how": "Divide the total use by the number of accepted results."
-      },
-      "judgement": true
     }
   ]
 }

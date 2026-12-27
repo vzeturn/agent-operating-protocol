@@ -1,5 +1,5 @@
 {
-  "trigger": "writing text or screens",
+  "trigger": "screens, texts",
   "rules": [
     {
       "n": 1,
@@ -97,7 +97,8 @@
           "id": "wcag",
           "quote": "All functionality of the content is operable through a keyboard interface"
         }
-      ]
+      ],
+      "beyond": "Nothing beyond the standard: the quote shows one of its criteria, the keyboard; the others named here are criteria of the same standard."
     },
     {
       "n": 7,
@@ -114,7 +115,8 @@
           "id": "nielsen",
           "quote": "Users should not have to wonder whether different words, situations, or actions mean the same thing."
         }
-      ]
+      ],
+      "beyond": "Using the components of the product."
     },
     {
       "n": 8,
@@ -131,7 +133,8 @@
           "id": "nielsen",
           "quote": "present users with a confirmation option before they commit to the action"
         }
-      ]
+      ],
+      "beyond": "Showing the effect before it happens, and undo."
     }
   ]
 }

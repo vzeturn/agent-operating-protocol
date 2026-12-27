@@ -16,7 +16,8 @@
           "id": "ssdf",
           "quote": "address the root causes of vulnerabilities to prevent future recurrences"
         }
-      ]
+      ],
+      "beyond": "Choosing the cheapest check."
     },
     {
       "n": 2,
@@ -33,7 +34,8 @@
           "id": "claude-code-memory",
           "quote": "as context, not enforced configuration"
         }
-      ]
+      ],
+      "beyond": "The cost in tokens."
     },
     {
       "n": 3,
@@ -54,7 +56,8 @@
           "id": "claude-code-memory",
           "quote": "periodically to remove outdated or conflicting instructions"
         }
-      ]
+      ],
+      "beyond": "Storing only what the project does not hold, with its source."
     },
     {
       "n": 4,
@@ -93,7 +96,8 @@
           "id": "study-context-files",
           "quote": "providing context files does not generally improve task success rates, while increasing inference cost by over 20% on average"
         }
-      ]
+      ],
+      "beyond": "The test before removing: the work is as good without it."
     },
     {
       "n": 6,
@@ -110,7 +114,8 @@
           "id": "sre-postmortem",
           "quote": "it must focus on identifying the contributing causes of the incident without indicting any individual or team"
         }
-      ]
+      ],
+      "beyond": "Who does what by when."
     }
   ]
 }
