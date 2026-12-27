@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/vzeturn/agent-operating-protocol/v0.202612.1/schemas/report.schema.json",
+  "$id": "https://raw.githubusercontent.com/vzeturn/agent-operating-protocol/v0.2612.1/schemas/report.schema.json",
   "title": "AOP report",
   "description": "What a worker hands back. Same content as rule plan-6.",
   "type": "object",
@@ -16,7 +16,7 @@
   ],
   "properties": {
     "aop": {
-      "const": "0.202612.1",
+      "const": "0.2612.1",
       "description": "Version of the rules in force."
     },
     "status": {

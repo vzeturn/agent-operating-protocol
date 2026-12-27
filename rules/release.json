@@ -1,5 +1,5 @@
 {
-  "trigger": "putting a change into use",
+  "trigger": "going live",
   "rules": [
     {
       "n": 1,

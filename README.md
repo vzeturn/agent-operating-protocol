@@ -1,4 +1,4 @@
-# Agent Operating Protocol (AOP) 0.202612.1
+# Agent Operating Protocol (AOP) 0.2612.1
 
 Working rules for AI agents that build and run software. For any model, any tool and any team.
 
@@ -10,42 +10,67 @@ Each rule has a reason, a way to check it, and a link to its source, or the hone
 
 ## Start in five minutes
 
-In your project:
+In your project, with git and a shell:
 
 ```sh
-git clone --depth 1 https://github.com/vzeturn/agent-operating-protocol aop-source
-cp -r aop-source/aop .
-cat aop/AOP.md >> AGENTS.md
+git clone -q --depth 1 --branch v0.2612.1 https://github.com/vzeturn/agent-operating-protocol aop-source &&
+cp -r aop-source/aop . &&
+{ echo; cat aop/AOP.md; } >> AGENTS.md &&
 rm -rf aop-source
 ```
 
-Commit `aop/` and `AGENTS.md`, so that everybody on the team works with the same version. That is all. Tools that read [AGENTS.md](https://agents.md) pick it up in the next session. If your tool reads another file, such as `CLAUDE.md` or a rules directory, add the text to that file instead.
+Tools that read [AGENTS.md](https://agents.md) pick it up in the next session. If your tool reads another file, such as `CLAUDE.md` for Claude Code, use that name instead, or put the line `@AGENTS.md` into that file.
 
-**See that it works.** Start a new session and ask: "Which aop file do you read before you change the database, and what does it say about backups?" The agent should open `aop/data.md` and answer that a backup must be restored elsewhere and read before a step that cannot be undone.
-
-**Then add your profile**: what is true for your team only. Copy this below the AOP text, change the values, and write "none, ask" where you have no command:
+**Then add your profile**: what is true for your team only. Copy this below the line `<!-- aop:end -->`, change the values, and write "none, ask" where you have no command:
 
 ```markdown
 ## Our profile
 
-- Principal: product lead. Ask in the task tracker.
-- Agents may do alone: branches, commits, merges after review, release of small changes.
-- Ask first: new costs, deleting customer data, messages to customers, access rights.
+- Principal: Product lead; ask in the task tracker.
+- Agents may do alone: branches, commits, merges after review; release of small changes; test environments.
+- Ask first: new costs; deleting customer data; messages to customers; changes of access rights.
 - Commands: check `make check`, test `make test`, release `make release`, undo `make rollback`.
 - Always review independently: prices and taxes.
-- Limit for one task: 400,000 tokens.
+- Limits: 400,000 tokens per task, an update every 30 minutes.
+- Write to people in: English, short sentences.
+- Stricter here: No release on Friday after 15:00.
 ```
 
 Without a profile agents follow the core and ask before anything that cannot be undone, costs money or reaches outsiders. Programs can read the same profile [as JSON](examples/small-team.profile.json).
 
-**To update**, replace the directory `aop/` and the AOP text in `AGENTS.md`; your profile stays. **To remove it**, delete both.
+**Last, commit** `aop/` and `AGENTS.md`, so that everybody on the team works with the same version.
+
+**See that it works.** Ask in a new session: "Which file do you read before you change stored data?" The answer is `aop/data.md`.
+
+**Try it on a small project first**, with a planted fault and a check for the result: [the shop](examples/README.md).
+
+### Update, remove, or do it with one command
+
+| | By hand | With the program |
+|---|---|---|
+| Install | as above | `aop install --dry-run`, then `aop install` |
+| Update | Replace `aop/` and everything from `<!-- aop:begin -->` to `<!-- aop:end -->` | the same command from the new version |
+| Remove | Delete `aop/` and the lines from `<!-- aop:begin -->` to `<!-- aop:end -->`. Your profile is yours: delete it too if nothing else uses it | `aop remove` |
+| Take back the last step | your version control | `aop undo` |
+
+The program needs [Rust](https://www.rust-lang.org/tools/install) once, to be built. It works without network, shows with `--dry-run` what would change, and leaves your own text as it is:
+
+```sh
+cargo install --git https://github.com/vzeturn/agent-operating-protocol --tag v0.2612.1 aop
+```
+
+For all your projects at once, install into the directory your tool reads everywhere, and then not in the single projects too, or the text is loaded twice. For Claude Code: `aop install ~/.claude --file CLAUDE.md --everywhere`.
+
+To hear of a new version, choose Watch, Custom, Releases on the GitHub page. The [changelog](CHANGELOG.md) says what changed.
 
 ## Four words the rules use
 
 - **Principal**: the person or system the agent works for, often you.
 - **Brief**: the task as given to an agent: goal, checks, limits. Your message is one.
 - **Profile**: the values of your team, as above.
-- **Independent review**: a second agent in a fresh session, or a person, who did not write the change. It costs the tokens of that second session. If there is nobody, the agent says so and you decide.
+- **Independent review**: a second agent in a fresh session, or a person, who did not write the change. It costs the tokens of that second session. If there is nobody, the agent says so and you decide. If your tool cannot start a second agent, open a new session in the same project and write:
+
+  > Read `aop/AOP.md` and `aop/review.md`. Review the change on this branch against the request below. You did not write it. Try to break it with real cases, change nothing, and say accept or refuse with the evidence. Request: (paste your own first message)
 
 ## What changes: one example
 
@@ -56,7 +81,7 @@ You write: "The invoice total is wrong when there is no discount."
 3. A second agent that did not write the change reads `aop/review.md` and tries to break it.
 4. You get a short report: what is true now, what was seen for each check, and one open question about old invoices.
 
-The [brief](examples/invoice.brief.json) and the [report](examples/invoice.report.json) of this example are in the repository.
+You can repeat this with [the shop](examples/README.md). A [brief](examples/invoice.brief.json) and a [report](examples/invoice.report.json) of such a task show the forms for programs.
 
 ## Which part is for whom
 

@@ -1,5 +1,5 @@
 {
-  "trigger": "a page, screen, message or document made for people",
+  "trigger": "writing text or screens",
   "rules": [
     {
       "n": 1,
@@ -49,7 +49,8 @@
           "id": "nng-empty",
           "quote": "the user cannot know whether there truly are no details to display, whether an error has occurred"
         }
-      ]
+      ],
+      "beyond": "No connection, very long and very many."
     },
     {
       "n": 4,
@@ -66,7 +67,8 @@
           "id": "nielsen",
           "quote": "precisely indicate the problem, and constructively suggest a solution"
         }
-      ]
+      ],
+      "beyond": "What the error means for the work of the user."
     },
     {
       "n": 5,

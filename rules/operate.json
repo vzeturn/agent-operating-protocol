@@ -1,5 +1,5 @@
 {
-  "trigger": "running systems, alerts and incidents",
+  "trigger": "running systems",
   "rules": [
     {
       "n": 1,
@@ -84,7 +84,8 @@
           "id": "sre-troubleshooting",
           "quote": "Stopping the bleeding should be your first priority"
         }
-      ]
+      ],
+      "beyond": "Keeping the evidence."
     },
     {
       "n": 6,

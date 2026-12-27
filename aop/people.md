@@ -8,8 +8,8 @@ Always:
 5. Look at the result as shown on the screens people use, and go through the main task from start to end.
 6. Meet WCAG 2.2 level AA: keyboard, contrast, names, target size, zoom.
 
-With several parts or agents:
+When the work has several parts, people or agents:
 7. Use the components and patterns of the product. One action looks and is named the same everywhere.
 
-When a fault is costly or cannot be undone:
+When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
 8. Prevent a costly mistake: show the effect before it happens, offer undo, or ask to confirm.

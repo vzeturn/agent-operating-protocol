@@ -1,5 +1,5 @@
 {
-  "aop": "0.202612.1",
+  "aop": "0.2612.1",
   "status": "partial",
   "version": "commit 9be0d11",
   "result": "The new column is filled on the copy. Production is unchanged.",

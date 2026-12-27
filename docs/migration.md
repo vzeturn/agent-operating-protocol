@@ -1,8 +1,8 @@
-# Moving from 0.1 or 0.3 to 0.202612.1
+# Moving from 0.1 or 0.3 to 0.2612.1
 
 ## What to do
 
-1. Replace the constitution in your prompt or AGENTS.md with `aop/AOP.md` and copy the `aop/` directory.
+1. Take the old constitution out of your prompt or AGENTS.md. Then install the new text as the [README](../README.md) describes. It stands between `<!-- aop:begin -->` and `<!-- aop:end -->`, so a later version replaces only that part.
 2. Move your own names, commands, limits and language choices into one profile ([example](../examples/small-team.profile.json)).
 3. If you validate TaskContracts: `brief.schema.json` replaces `task-contract.schema.json`. `value`, `stack`, `reuse` and `verify` are gone, `budget` is now `limit`, `run` and `expect` stay.
 4. If you validate reports: `exceptions` is now `not_checked`; the hash of the constitution is now `aop`, the version.

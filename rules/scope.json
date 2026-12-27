@@ -1,5 +1,5 @@
 {
-  "trigger": "a request that is unclear, risky or larger than one small change",
+  "trigger": "unclear, large or risky requests",
   "rules": [
     {
       "n": 1,
@@ -20,7 +20,8 @@
           "id": "claude-code-practice",
           "quote": "Give Claude something it can run that comes back pass or fail."
         }
-      ]
+      ],
+      "beyond": "Wrong input and the limits of each value."
     },
     {
       "n": 2,
@@ -61,7 +62,8 @@
           "id": "google-small-changes",
           "quote": "makes a minimal change that addresses just one thing"
         }
-      ]
+      ],
+      "beyond": "The exception for what the result needs."
     },
     {
       "n": 5,
@@ -99,7 +101,8 @@
           "id": "change-types",
           "quote": "depending on the level of risk"
         }
-      ]
+      ],
+      "beyond": "Money and data as measures, and whether going back undoes the effect."
     }
   ]
 }

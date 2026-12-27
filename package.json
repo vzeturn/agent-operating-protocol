@@ -1,6 +1,6 @@
 {
   "name": "agent-operating-protocol",
-  "version": "0.202612.1",
+  "version": "0.2612.1",
   "description": "Agent Operating Protocol (AOP): a small, sourced and testable set of working rules for AI agents that build software.",
   "license": "MIT",
   "type": "module",
@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node validate.mjs --write",
     "test": "node validate.mjs",
+    "faults": "node validate.mjs --faults",
     "sources": "node validate.mjs --online"
   },
   "devDependencies": {

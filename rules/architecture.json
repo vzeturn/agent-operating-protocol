@@ -1,5 +1,5 @@
 {
-  "trigger": "a new part, a new dependency or a changed boundary",
+  "trigger": "new parts, dependencies, boundaries",
   "rules": [
     {
       "n": 1,
@@ -53,7 +53,8 @@
           "id": "dora-coupling",
           "quote": "well-defined contracts between services"
         }
-      ]
+      ],
+      "beyond": "Fixing the interface before both sides start."
     },
     {
       "n": 4,
@@ -70,7 +71,8 @@
           "id": "nygard-adr",
           "quote": "we will keep the old one around, but mark it as superseded."
         }
-      ]
+      ],
+      "beyond": "The refused options."
     },
     {
       "n": 5,
@@ -87,7 +89,8 @@
           "id": "sre-slo",
           "quote": "carefully defined quantitative measure of some aspect of the level of service"
         }
-      ]
+      ],
+      "beyond": "The experiment on the riskiest number."
     },
     {
       "n": 6,
@@ -104,7 +107,8 @@
           "id": "aws-retries",
           "quote": "designing APIs to be idempotent, meaning they can be safely retried"
         }
-      ]
+      ],
+      "beyond": "The quote covers the call that arrives twice, not the time limit and the pauses."
     }
   ]
 }

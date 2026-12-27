@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/vzeturn/agent-operating-protocol/v0.202612.1/schemas/profile.schema.json",
+  "$id": "https://raw.githubusercontent.com/vzeturn/agent-operating-protocol/v0.2612.1/schemas/profile.schema.json",
   "title": "AOP profile",
   "description": "What is true for one team in all its projects. A profile may be stricter than the core, never looser.",
   "type": "object",
@@ -13,7 +13,7 @@
   ],
   "properties": {
     "aop": {
-      "const": "0.202612.1"
+      "const": "0.2612.1"
     },
     "principal": {
       "type": "string",

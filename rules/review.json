@@ -1,5 +1,5 @@
 {
-  "trigger": "reviewing work, or handing it in for review",
+  "trigger": "any review",
   "rules": [
     {
       "n": 1,
@@ -71,8 +71,8 @@
       },
       "source": [
         {
-          "id": "ssdf",
-          "quote": "a qualified person (or people) who were not involved with the design and/or 2) automated processes"
+          "id": "claude-code-practice",
+          "quote": "hasn't seen how the code was written"
         },
         {
           "id": "study-self-correct",
@@ -82,7 +82,8 @@
           "id": "anthropic-evaluator",
           "quote": "agents reliably skew positive when grading their own work"
         }
-      ]
+      ],
+      "beyond": "Trying to break the change with real cases."
     },
     {
       "n": 6,

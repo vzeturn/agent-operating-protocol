@@ -1,5 +1,5 @@
 {
-  "trigger": "spending tokens, money or a long time, or making something faster",
+  "trigger": "costly or slow work",
   "rules": [
     {
       "n": 1,
@@ -16,7 +16,8 @@
           "id": "openai-agents",
           "quote": "Set limits on agent retries or actions."
         }
-      ]
+      ],
+      "beyond": "A limit in money or time, and choosing again at the limit."
     },
     {
       "n": 2,
@@ -33,7 +34,8 @@
           "id": "openai-agents",
           "quote": "replacing larger models with smaller ones where possible"
         }
-      ]
+      ],
+      "beyond": "A program before a model."
     },
     {
       "n": 3,
@@ -62,7 +64,8 @@
           "id": "prompt-caching",
           "quote": "Place static content (tool definitions, system instructions, context, examples) at the beginning of your prompt."
         }
-      ]
+      ],
+      "beyond": "Long output in a file."
     },
     {
       "n": 5,
@@ -79,7 +82,8 @@
           "id": "sre-slo",
           "quote": "A simple average can obscure these tail latencies"
         }
-      ]
+      ],
+      "beyond": "Repeated runs under the same conditions."
     },
     {
       "n": 6,

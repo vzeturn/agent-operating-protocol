@@ -1,5 +1,5 @@
 {
-  "trigger": "a repeated failure, a serious incident or a change of rules",
+  "trigger": "repeated failures, rule changes",
   "rules": [
     {
       "n": 1,
@@ -71,7 +71,8 @@
           "id": "dora-metrics",
           "quote": "speed and stability are not tradeoffs"
         }
-      ]
+      ],
+      "beyond": "Changing one part at a time."
     },
     {
       "n": 5,

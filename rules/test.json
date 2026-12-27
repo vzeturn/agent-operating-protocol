@@ -1,5 +1,5 @@
 {
-  "trigger": "choosing, writing or running tests",
+  "trigger": "writing or running tests",
   "rules": [
     {
       "n": 1,
@@ -28,7 +28,8 @@
           "id": "sre-testing",
           "quote": "By documenting these bugs as tests at the system or integration level"
         }
-      ]
+      ],
+      "beyond": "Seeing the new test fail without the repair."
     },
     {
       "n": 3,
@@ -108,7 +109,8 @@
           "id": "google-looking-for",
           "quote": "Will the tests actually fail when the code is broken?"
         }
-      ]
+      ],
+      "beyond": "Putting the fault in on purpose."
     }
   ]
 }

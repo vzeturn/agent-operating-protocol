@@ -7,8 +7,8 @@ Always:
 4. Comments give the reason for what the code cannot show.
 5. Run the formatter, the type check and the tests of the project before handing in.
 
-With several parts or agents:
+When the work has several parts, people or agents:
 6. Merge to the main line at least daily. Unfinished work goes in switched off.
 
-When a fault is costly or cannot be undone:
+When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
 7. Put risky new behaviour behind a switch that turns it off without a release.

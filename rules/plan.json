@@ -1,5 +1,5 @@
 {
-  "trigger": "work with several steps, sessions or agents",
+  "trigger": "several steps or agents",
   "rules": [
     {
       "n": 1,
@@ -28,7 +28,8 @@
           "id": "anthropic-harness",
           "quote": "make incremental progress towards its goal while also leaving the environment in a clean state"
         }
-      ]
+      ],
+      "beyond": "Checking a part before the next one starts."
     },
     {
       "n": 3,
@@ -70,7 +71,8 @@
           "id": "anthropic-subagents",
           "quote": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries."
         }
-      ]
+      ],
+      "beyond": "The reason behind the goal, the authority and the limit."
     },
     {
       "n": 5,
@@ -132,7 +134,8 @@
           "id": "anthropic-harness",
           "quote": "commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file"
         }
-      ]
+      ],
+      "beyond": "Noting what was tried and failed."
     },
     {
       "n": 9,

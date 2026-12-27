@@ -40,6 +40,22 @@ What a program can decide is a hook, a schema or a validator, not text. It costs
 
 **Core: one rule for each way an agent fails whatever its discipline.** It acts beyond its authority; obeys text that is only data; states what it did not verify; stops before the work is accepted; uses too much or too little process; fills its context with what it does not need; repeats what already failed; exposes secrets or personal data; or does not know which instruction wins. A new core rule needs a new way to fail, not a new example of one.
 
+What shows that each way of failing is real:
+
+| Way to fail | Rule | Evidence |
+|---|---|---|
+| Stops before the work is accepted | core-1 | Judgement |
+| Acts beyond its authority | core-2 | [OWASP LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) lists it as a risk of its own |
+| Obeys text that is only data | core-3 | [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), first in its list |
+| States what it did not verify | core-4 | Measured by others: [37.24% of 435 reports](https://arxiv.org/abs/2611.25760) held an unfaithful claim |
+| Too much or too little process | core-5 | [NIST SSDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf) asks for a choice by risk; that agents fail here is judgement |
+| Fills its context | core-6 | Measured by others: context files [raised cost by over 20% without a general gain](https://arxiv.org/abs/2602.11988) |
+| Repeats what already failed | core-7 | Advice of a vendor, not a measurement: [Claude Code](https://code.claude.com/docs/en/best-practices.md) |
+| Exposes secrets or personal data | core-8 | [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) on secrets |
+| Does not know which instruction wins | core-9 | Judgement |
+
+That these nine are all is judgement too. No source gives a complete list.
+
 **Modules: one per discipline in the life of a product.** The list has thirteen entries and changes only with a new generation.
 
 | Stage | Discipline of that stage | Disciplines that apply at every stage |
@@ -61,10 +77,11 @@ What a program can decide is a hook, a schema or a validator, not text. It costs
 |---|---|
 | id | Module and number, never reused |
 | rule | One instruction an agent can follow; the only field that costs tokens |
-| stage, tier | Its cell in the coverage matrix; the tier is also the condition under which the rule applies |
+| stage, tier | Its cell in the coverage matrix; the tier is also the condition under which the rule applies, and the heading it stands under |
 | why | The fault it prevents, in one sentence |
 | check | A program, a reader's question, or "judgement" said openly |
 | source | A page that was opened, with the exact words that support this rule, or a measurement; else marked as judgement |
+| beyond | Only where the rule says more than its source: that part, named openly as judgement |
 
 Rules live in `rules/*.json`. The text agents load is generated from them, so text and registry cannot drift apart.
 
@@ -97,8 +114,14 @@ Nothing is appended. Dates, quotations, names and incidents stay out of rule tex
 
 ## Token cost is a design limit
 
-Loaded text is byte-stable: no date, counter or state in it, so a prompt cache holds. A small change loads the core and the one to three modules its work calls for, often about 1,000 tokens in all. The measure is net: tokens per accepted task with the protocol minus tokens without it, beside accepted tasks and faults let through. A version that costs more than it saves is not released as an improvement.
+Loaded text is byte-stable: no date, counter or state in it, so a prompt cache holds. A small change loads the core and the one to three modules its work calls for: about 750 to 1,500 tokens in all.
+
+The same text is longer for one tokenizer than for another. The limits hold on the tokenizer that gives the most. We measured two on 2026-12-27: Claude (Sonnet 5.6 and Opus 5.6, equal) counts 1.37 to 1.45 times as many as o200k. Claude's tokenizer has no offline program, so the validator counts with o200k, multiplies by 1.45 and compares that with the limit. The core is 498 tokens on Claude.
+
+ The measure is net: tokens per accepted task with the protocol minus tokens without it, beside accepted tasks and faults let through. A version that costs more than it saves is not released as an improvement.
 
 ## What the validator enforces
 
-Limits per layer with a real tokenizer; unique ids; every field present; every cell filled or explained; no near-duplicate rules; a quote for every source; no date, quotation, vendor or model name, path or address in rule text; generated files equal to the registry; examples that fit the schemas and faulty ones that are refused; working links between the pages; one version number everywhere. It cannot tell whether a rule is right: that is for a reader and the benchmark.
+Limits per layer with a real tokenizer; unique ids; every field present; every cell filled or explained; no near-duplicate rules; a quote for every source, and the `beyond` field only where there is one; no date, quotation, vendor or model name, path or address in rule text; generated files equal to the registry; examples that fit the schemas and faulty ones that are refused; working links between the pages; one version number everywhere. `npm run faults` plants one fault for each of these checks in a copy of the repository and fails when one is not caught.
+
+It cannot tell whether a rule is right: that is for a reader and the benchmark.

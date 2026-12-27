@@ -6,8 +6,8 @@ Always:
 3. When the request can be read in two ways, look for the answer in the project first. Then take the most reasonable reading, state it and go on. Ask only when a wrong reading is costly.
 4. A new idea during the work is a new item, unless the result fails without it.
 
-With several parts or agents:
+When the work has several parts, people or agents:
 5. Cut the work into parts that each give a result somebody can use and check alone.
 
-When a fault is costly or cannot be undone:
+When it touches money, personal data, permissions, keys, stored data or a public interface, or cannot be undone:
 6. Name the worst effect on users, money or data, and whether going back undoes it. The answer sets the checks, whatever the size.

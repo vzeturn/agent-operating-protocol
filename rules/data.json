@@ -1,5 +1,5 @@
 {
-  "trigger": "stored data, its structure or its migration",
+  "trigger": "stored data",
   "rules": [
     {
       "n": 1,
@@ -62,7 +62,8 @@
           "id": "dora-database",
           "quote": "test every schema change against a production-like data set"
         }
-      ]
+      ],
+      "beyond": "Protecting the copy like the original, and measuring time and locks."
     },
     {
       "n": 5,
@@ -79,7 +80,8 @@
           "id": "sre-data-integrity",
           "quote": "Continuously test the recovery process as part of your normal operations"
         }
-      ]
+      ],
+      "beyond": "The source tests recovery all the time; doing it right before the step is our addition."
     },
     {
       "n": 6,

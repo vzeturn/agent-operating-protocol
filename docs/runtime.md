@@ -1,6 +1,6 @@
 # What the tools around the agent should do
 
-Version 0.202612.1
+Version 0.2612.1
 
 For people who build or configure the environment in which agents run. You do not need this page to use the rules; each point moves work from the model to a program. A program costs no tokens and cannot be talked round.
 

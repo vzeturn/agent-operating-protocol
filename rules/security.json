@@ -1,5 +1,5 @@
 {
-  "trigger": "input from outside, access, secrets, dependencies or agent tools",
+  "trigger": "outside input, access, secrets, dependencies",
   "rules": [
     {
       "n": 1,
@@ -45,7 +45,7 @@
     },
     {
       "n": 3,
-      "rule": "Use made-up data in tests and examples.",
+      "rule": "Use made-up data in tests and examples. Use masked real data only where made-up data cannot show the fault.",
       "stage": "build",
       "tier": "base",
       "why": "A copy of real data carries its risk to places with weaker protection.",
@@ -58,7 +58,8 @@
           "id": "dora-test-data",
           "quote": "Copying production data introduces risk because it might contain sensitive information."
         }
-      ]
+      ],
+      "beyond": "The source also accepts masked data; preferring made-up data is stricter."
     },
     {
       "n": 4,
@@ -79,7 +80,8 @@
           "id": "owasp-supply",
           "quote": "Monitor for libraries and components that are unmaintained"
         }
-      ]
+      ],
+      "beyond": "The same care for agent tools, and pinning the version."
     },
     {
       "n": 5,
@@ -142,7 +144,8 @@
           "id": "owasp-agentic",
           "quote": "Enforce outbound allowlists"
         }
-      ]
+      ],
+      "beyond": "An approval before sending as the other way out."
     }
   ]
 }

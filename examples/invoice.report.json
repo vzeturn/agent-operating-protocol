@@ -1,5 +1,5 @@
 {
-  "aop": "0.202612.1",
+  "aop": "0.2612.1",
   "status": "done",
   "version": "commit 4f2a9c1",
   "result": "A missing discount counts as zero. The same fault in the credit note is repaired too.",

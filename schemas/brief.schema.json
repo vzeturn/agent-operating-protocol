@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/vzeturn/agent-operating-protocol/v0.202612.1/schemas/brief.schema.json",
+  "$id": "https://raw.githubusercontent.com/vzeturn/agent-operating-protocol/v0.2612.1/schemas/brief.schema.json",
   "title": "AOP brief",
   "description": "Work given to an agent. Same content as rule plan-4.",
   "type": "object",

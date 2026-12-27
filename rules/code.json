@@ -88,7 +88,8 @@
           "id": "dora-ci",
           "quote": "automated tests is run both before and after the merge"
         }
-      ]
+      ],
+      "beyond": "The formatter and the type check."
     },
     {
       "n": 6,

@@ -1,16 +1,19 @@
 # Changelog
 
-From 0.202612.1 on, a version is generation.year-and-month.count. The generation goes to 1 when the benchmark has shown an effect.
+From 0.2612.1 on, a version is X.YYMM.Z: generation, year and month, count within the month. The generation goes to 1 when the benchmark has shown an effect.
 
-## 0.202612.1
+## 0.2612.1
 
 - The rules are rewritten for any team, model and tool. Names, stack lists and targets of a single organisation are gone.
 - New structure: a core with an index, thirteen modules read on demand, a profile for what is local. The set of layers and modules is closed.
 - Each rule has a reason, a check and a source with the words that support it, or is marked as judgement. `npm run sources` opens the sources and looks for those words. Text for agents is generated from `rules/`.
-- A benchmark with eight tasks and a runner is ready in `benchmark/`. It has not been run on a model yet.
+- A benchmark with eight tasks and a runner is ready in `benchmark/`. A trial of eight runs tested the runner; there is no result yet.
+- An installer in `install/` writes the rules into a project or a home directory, shows the change first with `--dry-run`, and can undo and remove it.
+- A small shop in `examples/shop` shows a profile, a project file and one repair from start to end.
 - Of the 56 requirements of 0.3, 20 are kept, 19 rewritten and 17 removed: [docs/migration.md](docs/migration.md).
 - Schemas: brief, report and profile replace task-contract, report and fact. Documents valid under 0.3 are not valid now.
-- The validator checks token limits, coverage, duplicates, neutral wording, links and one version everywhere.
+- The validator checks token limits, coverage, duplicates, neutral wording, links and one version everywhere. `npm run faults` plants a fault for each check and shows that it is caught.
+- The limits hold on the tokenizer that counts the most: the core is 498 tokens on Claude, about 345 on o200k.
 
 ## 0.3.0 (2026-12-17)
 
