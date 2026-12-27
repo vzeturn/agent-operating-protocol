@@ -21,7 +21,12 @@
     "undo": "make rollback"
   },
   "review": [
-    "prices and taxes"
+    "money",
+    "customer data",
+    "permissions",
+    "keys",
+    "migrations",
+    "irreversible work"
   ],
   "limits": {
     "tokens_per_task": 400000,

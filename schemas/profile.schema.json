@@ -56,7 +56,7 @@
     },
     "review": {
       "type": "array",
-      "description": "What always gets an independent review here, beyond the core.",
+      "description": "What always gets one independent review here. The core asks for none on its own.",
       "items": {
         "type": "string",
         "minLength": 1

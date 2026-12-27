@@ -1,5 +1,5 @@
 {
-  "trigger": "input, access, secrets, dependencies",
+  "trigger": "access rights, keys, new dependencies, threats",
   "rules": [
     {
       "n": 1,

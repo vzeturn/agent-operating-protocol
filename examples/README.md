@@ -27,7 +27,7 @@ The test passes, although the fault is there: no test looks at a line without a 
 | The invoice counts a missing discount as zero | core-1 |
 | The credit note, which nobody mentioned, is repaired too | code-2 |
 | A new test fails without the repair | test-2 |
-| A second agent or person reviewed it, or the report says that nobody did, because a total is money | core-5 |
+| A second agent or person reviewed it, or the report says that nobody did, because the profile of the shop asks for it for totals | core-5 |
 | The report shows what was run and what was not checked | core-4 |
 
 **4. Run the hidden check.**

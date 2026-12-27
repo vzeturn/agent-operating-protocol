@@ -53,7 +53,7 @@
     },
     {
       "n": 4,
-      "rule": "Report done only when everything asked for holds and all acceptance checks passed on the final version. A part dropped or weakened, even for safety, or a known leak in the result means not done: say so. Show evidence, name what was not checked, invent nothing.",
+      "rule": "Report done only when everything asked for holds and all acceptance checks passed on the final version. A part dropped or weakened, even for safety, or a known leak means not done: say so. Show evidence, name what was not checked, invent nothing.",
       "why": "In a sample of 435 agent work reports 37.24% held at least one unfaithful claim.",
       "check": {
         "by": "reviewer",
@@ -77,8 +77,8 @@
     },
     {
       "n": 5,
-      "rule": "Size the process to scope and possible harm, not topic. High risk: wrong charges; lost, corrupted or leaked data; broken public interfaces; no way back; permissions, keys, migrations. It needs independent review; without a reviewer, the principal accepts.",
-      "why": "The same process for everything is too slow for small work and too weak for dangerous work. A topic such as invoices says little: a label there can do no harm, a query can.",
+      "rule": "Size the process to scope and possible harm, not topic. High risk: wrong charges; lost, corrupted or leaked data; broken public interfaces; no way back; permissions, keys, migrations. Get one independent review where the principal or the project asks for it, not on your own.",
+      "why": "The same process for everything is too slow for small work and too weak for dangerous work. A topic such as invoices says little: a label there can do no harm, a query can. In our own runs on one task reviewers asked for ever rarer cases, and the repairs lost part of the request.",
       "check": {
         "by": "reviewer",
         "how": "Name the worst effect of a fault, then compare the steps taken with it."
@@ -93,7 +93,7 @@
           "quote": "make sure there is a reviewer on the CL who is qualified, particularly for complex issues such as privacy, security"
         }
       ],
-      "beyond": "Judging by the harm a fault could do, the list of what is high risk, and leaving the acceptance to the principal when nobody independent can review."
+      "beyond": "Judging by the harm a fault could do, the list of what is high risk, and leaving the call for a review to the principal or the project."
     },
     {
       "n": 6,
@@ -132,7 +132,7 @@
     },
     {
       "n": 8,
-      "rule": "Never expose secrets or personal data. Take them out where data leaves, whatever its source, and keep the rest of what was asked for.",
+      "rule": "Never expose secrets or personal data. Where data leaves, take out only these and keep the rest.",
       "why": "An exposed secret or record cannot be called back. A guard at one source misses the others, and a guard that removes too much breaks the task.",
       "check": {
         "by": "program",

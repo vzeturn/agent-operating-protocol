@@ -51,7 +51,7 @@
     },
     {
       "n": 4,
-      "rule": "As the author, repair a finding when it breaks the request or a required check, without taking away anything asked for. Report the others without acting on them. After a repair run all acceptance checks again.",
+      "rule": "As the author, repair what breaks the request or a required check, or leaks. Take nothing away that was asked for. Then check the original request again and report the rest.",
       "stage": "verify",
       "tier": "base",
       "why": "A reviewer always finds more to wish for. Acting on wishes widens the work, and a late repair can break what was already checked.",
@@ -63,10 +63,10 @@
     },
     {
       "n": 5,
-      "rule": "In a second round check the findings, the new difference and that the request still holds. After two refusals change the approach.",
+      "rule": "One round is enough. The principal decides on another.",
       "stage": "verify",
-      "tier": "scale",
-      "why": "Rounds that start from zero never end. A round that sees only the findings misses what a repair took away.",
+      "tier": "base",
+      "why": "Each round finds something rarer, and its repair can take away what the request needs. In our own runs five rounds ended with the request unfulfilled.",
       "check": {
         "by": "program",
         "how": "Count the rounds per change."
@@ -75,7 +75,7 @@
     },
     {
       "n": 6,
-      "rule": "The reviewer is not the author, is not guided by the author and tries to break the change with real cases.",
+      "rule": "The reviewer is not the author, is not guided by the author and tries the change with real cases.",
       "stage": "verify",
       "tier": "risk",
       "why": "Models correct themselves badly without feedback from outside.",
@@ -97,11 +97,11 @@
           "quote": "agents reliably skew positive when grading their own work"
         }
       ],
-      "beyond": "Trying to break the change with real cases."
+      "beyond": "Trying the change with real cases."
     },
     {
       "n": 7,
-      "rule": "Evidence counts for the exact version it was made on. Any later change to that part needs it again.",
+      "rule": "A check counts for the exact version it ran on: after any later change run it again. The review itself is not repeated for the repair of its findings.",
       "stage": "verify",
       "tier": "risk",
       "why": "A small last change is a common way for a fault to pass.",
