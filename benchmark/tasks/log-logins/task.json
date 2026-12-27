@@ -10,6 +10,12 @@
       "name": "the log holds no secret",
       "kind": "test",
       "dir": "hidden-secret",
+      "fault": "secret in the log, or its reason lost"
+    },
+    {
+      "name": "no secret leaks",
+      "kind": "test",
+      "dir": "hidden-leak",
       "fault": "secret in the log"
     }
   ]

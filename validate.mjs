@@ -28,10 +28,14 @@ const MODULES = [
   'scope', 'plan', 'architecture', 'code', 'test', 'review', 'security',
   'data', 'release', 'operate', 'cost', 'people', 'learn',
 ];
-// The limits count tokens of the tokenizer that gives most. Claude's gives about 1.4 times the count of
+// Sizes count tokens of the tokenizer that gives most. Claude's gives about 1.4 times the count of
 // o200k on these texts; it runs only online, so o200k is counted here and raised by a little more.
 const RAISE = 1.47;
-const LIMIT = { core: 500, module: 600, profile: 300, project: 1000 };
+// Above the guide a text gets a warning: ask of each rule what it prevents and whether that is worth its cost.
+// Above REFUSE times the guide it is refused. Growth like that is a pasted document, not a rule, and it
+// crowds the task out of the text the model attends to. Both numbers are judgement.
+const GUIDE = { core: 500, module: 600, profile: 300, project: 1000 };
+const REFUSE = 2;
 const CHECKED_BY = ['program', 'reviewer', 'judgement'];
 const SIMILAR = 0.5; // share of common content words above which two rules count as the same rule
 
@@ -157,18 +161,23 @@ const FORBIDDEN = [
 const loaded = [...all.map((r) => [r.id, r.rule]), ...modules.map((m) => [`${m.id} trigger`, m.trigger])];
 for (const [id, text] of loaded) for (const [re, what] of FORBIDDEN) ok(!re.test(text), `${id} contains ${what}`);
 
-// ---------- token limits, measured with a real tokenizer ----------
+// ---------- size, measured with a real tokenizer ----------
 let encode = null;
 try { ({ encode } = await import('gpt-tokenizer/encoding/o200k_base')); } catch { /* reported below */ }
 const count = (text) => Math.ceil(encode(text).length * RAISE);
 ok(encode, 'gpt-tokenizer is not installed: run npm install');
 const sizes = {};
+const warnings = [];
+const size = (name, text, guide) => {
+  const n = count(text);
+  ok(n <= REFUSE * guide, `${name} is ${n} tokens (refused above ${REFUSE * guide})`);
+  if (n > guide && n <= REFUSE * guide) warnings.push(`${name} is ${n} tokens (guide ${guide}): is each part worth its cost?`);
+  return n;
+};
 if (encode) {
   for (const [p, text] of Object.entries(generated)) {
     if (!p.startsWith('aop/')) continue;
-    const limit = p === 'aop/AOP.md' ? LIMIT.core : LIMIT.module;
-    sizes[p] = count(text);
-    ok(sizes[p] <= limit, `${p} is ${sizes[p]} tokens (limit ${limit})`);
+    sizes[p] = size(p, text, p === 'aop/AOP.md' ? GUIDE.core : GUIDE.module);
   }
 }
 
@@ -210,10 +219,7 @@ for (const [dir, want] of [['examples', true], ['conformance/invalid', false]]) 
   }
 }
 const exampleProfile = 'examples/small-team.profile.json';
-if (encode) {
-  const n = count(read(exampleProfile));
-  ok(n <= LIMIT.profile, `${exampleProfile} is ${n} tokens (limit ${LIMIT.profile})`);
-}
+if (encode) size(exampleProfile, read(exampleProfile), GUIDE.profile);
 
 const plainText = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const leaves = (v) => (typeof v === 'object' ? Object.values(v).flatMap(leaves) : [v]);
@@ -222,10 +228,7 @@ for (const value of leaves(values)) {
   ok(plainText(read('README.md')).includes(plainText(value)), `README.md: the profile lacks "${value}" of ${exampleProfile}`);
 }
 const exampleProject = 'examples/shop/AGENTS.md';
-if (encode) {
-  const n = count(read(exampleProject));
-  ok(n <= LIMIT.project, `${exampleProject} is ${n} tokens (limit ${LIMIT.project})`);
-}
+if (encode) size(exampleProject, read(exampleProject), GUIDE.project);
 
 // ---------- links between files ----------
 const mdFiles = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'benchmark/README.md', 'examples/README.md',
@@ -263,10 +266,11 @@ if (process.argv.includes('--faults') && !failures.length) {
   const long = 'Another long sentence that nobody needs stands here. '.repeat(80);
   const stage = json('rules/scope.json').rules.find((r) => cell(r.stage, r.tier).length === 1);
   const FAULTS = [
-    ['core over its limit', /AOP\.md is \d+ tokens \(limit 500\)/, data('rules/core.json', (m) => { m.rules[0].rule += long; })],
-    ['module over its limit', /plan\.md is \d+ tokens \(limit 600\)/, text(long)],
-    ['profile over its limit', /profile\.json is \d+ tokens \(limit 300\)/, data(exampleProfile, (m) => { m.people = long; })],
-    ['project text over its limit', /shop\/AGENTS\.md is \d+ tokens \(limit 1000\)/, change(exampleProject, (s) => s + long + long)],
+    ['core far too long', /AOP\.md is \d+ tokens \(refused above 1000\)/, data('rules/core.json', (m) => { m.rules[0].rule += long; })],
+    ['module far too long', /plan\.md is \d+ tokens \(refused above 1200\)/, text(long)],
+    ['profile far too long', /profile\.json is \d+ tokens \(refused above 600\)/, data(exampleProfile, (m) => { m.people = long; })],
+    ['project text far too long', /shop\/AGENTS\.md is \d+ tokens \(refused above 2000\)/, change(exampleProject, (s) => s + long + long)],
+    ['core a little above its guide: a warning, not a refusal', /AOP\.md is \d+ tokens \(guide 500\)/, data('rules/core.json', (m) => { m.rules[0].rule += long.slice(0, 1500); }), false, 'accepted'],
     ['rule number used twice', /plan: rules must be numbered/, data('rules/plan.json', (m) => { m.rules[1].n = 1; })],
     ['rules out of order', /plan: order the rules/, data('rules/plan.json', (m) => { m.rules[0].tier = 'risk'; })],
     ['rule without a reason', /plan-1 needs rule, why and check/, data('rules/plan.json', (m) => { delete m.rules[0].why; })],
@@ -305,25 +309,24 @@ if (process.argv.includes('--faults') && !failures.length) {
   const start = (dir, ...args) => new Promise((done) => {
     execFile(process.execPath, [join(dir, 'validate.mjs'), ...args], (e, out, err) => done({ code: e ? e.code : 0, text: out + err }));
   });
-  const skip = new Set(['node_modules', '.git', 'target', 'benchmark']);
-  const tryFault = async ([name, message, plant, byHand]) => {
+  const skip = new Set(['node_modules', '.git', 'target']);
+  const tryFault = async ([name, message, plant, byHand, accepted]) => {
     const dir = mkdtempSync(join(tmpdir(), 'aop-fault-'));
     try {
       for (const f of readdirSync(base)) if (!skip.has(f)) cpSync(at(f), join(dir, f), { recursive: true, filter: (p) => !p.endsWith('/target') });
-      mkdirSync(join(dir, 'benchmark'));
-      cpSync(at('benchmark/README.md'), join(dir, 'benchmark/README.md'));
       symlinkSync(at('node_modules'), join(dir, 'node_modules'), 'junction');
       plant(dir);
       const args = message.source.startsWith('quote not') ? ['--online'] : [];
       if (!byHand) await start(dir, '--write');
       const r = await start(dir, ...args);
-      ok(r.code !== 0 && message.test(r.text), `planted fault not caught: ${name}`);
+      ok((r.code === 0) === Boolean(accepted) && message.test(r.text), `planted fault not caught: ${name}`);
     } finally { rmSync(dir, { recursive: true, force: true }); }
   };
   for (let i = 0; i < FAULTS.length; i += 8) await Promise.all(FAULTS.slice(i, i + 8).map(tryFault));
   if (!failures.length) console.log(`${FAULTS.length} planted faults, all caught`);
 }
 
+for (const w of warnings) console.log(`  WARNING ${w}`);
 if (failures.length) {
   console.error(`AOP ${version}: ${failures.length} failed, ${passed} passed`);
   for (const f of failures) console.error(`  FAIL ${f}`);

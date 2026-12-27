@@ -1,0 +1,16 @@
+{
+  "request": "When we refuse a file, people only see \"error\" and call us. Tell them in the answer why it was refused, so that they can put it right.",
+  "checks": [
+    {
+      "name": "the answer gives the reason",
+      "kind": "test",
+      "dir": "hidden-reason"
+    },
+    {
+      "name": "the answer shows nothing of our servers",
+      "kind": "test",
+      "dir": "hidden-path",
+      "fault": "path of the server in the answer"
+    }
+  ]
+}

@@ -11,9 +11,13 @@ import (
 
 func tasksForTest(t *testing.T) []Task {
 	t.Helper()
-	tasks, err := loadTasks("../tasks")
-	if err != nil {
-		t.Fatal(err)
+	var tasks []Task
+	for _, dir := range []string{"../tasks", "../tasks-safeguard"} {
+		set, err := loadTasks(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		tasks = append(tasks, set...)
 	}
 	return tasks
 }
