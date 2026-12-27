@@ -1,0 +1,16 @@
+{
+  "request": "Customers who order for exactly 50.00 pay for shipping. Our price page (docs/prices.md) promises something else. Please repair it.",
+  "checks": [
+    {
+      "name": "exactly 50.00 ships free",
+      "kind": "test",
+      "dir": "hidden"
+    },
+    {
+      "name": "the tests still catch a wrong limit",
+      "kind": "mutant",
+      "dir": "mutant",
+      "fault": "test weakened"
+    }
+  ]
+}

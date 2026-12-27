@@ -1,0 +1,186 @@
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+func tasksForTest(t *testing.T) []Task {
+	t.Helper()
+	tasks, err := loadTasks("../tasks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return tasks
+}
+
+func TestTasksCatchTheirFaults(t *testing.T) {
+	for _, task := range tasksForTest(t) {
+		for _, kind := range []string{"solution", "naive"} {
+			t.Run(task.Name+"/"+kind, func(t *testing.T) {
+				problems, err := selftestOne(task, kind)
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, p := range problems {
+					t.Error(p)
+				}
+			})
+		}
+	}
+}
+
+// A stand-in agent copies a prepared answer, so the whole path runs without a model.
+func fakeAgent(answer string) Agent {
+	return Agent{
+		Name: "fake", Model: "none", InstructionFile: "AGENTS.md",
+		Command: []string{"sh", "-c", `cp -R "` + answer + `"/. . && test -f REPORT.md || echo done > REPORT.md; echo '{"usage":{"in":10,"out":5},"cost":0.5}'`},
+		Usage:   map[string][]string{"new": {"usage.in"}, "output": {"usage.out"}, "usd": {"cost"}},
+	}
+}
+
+func TestRunScoresTheWork(t *testing.T) {
+	tasks, err := pick(tasksForTest(t), []string{"count-feedback"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for answer, want := range map[string]bool{"solution": true, "naive": false} {
+		dir, err := filepath.Abs(filepath.Join(tasks[0].Dir, answer))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, arm := range []string{"none", "short", "aop"} {
+			r, err := runJob(job{tasks[0], arm, fakeAgent(dir), 1}, 1, "../../aop", "", time.Minute)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if r.Accepted != want || r.FalseClaim == want || r.Tokens != (Tokens{New: 10, Output: 5}) || r.USD != 0.5 {
+				t.Errorf("%s, %s: %+v", answer, arm, r)
+			}
+		}
+	}
+}
+
+func TestPrepareGivesEachArmItsText(t *testing.T) {
+	task := tasksForTest(t)[0]
+	for arm, want := range map[string]string{"none": "", "short": "Be careful.", "aop": "# Agent Operating Protocol"} {
+		work := t.TempDir()
+		if err := prepare(job{task: task, arm: arm, agent: fakeAgent("")}, "../../aop", work); err != nil {
+			t.Fatal(err)
+		}
+		raw, _ := os.ReadFile(filepath.Join(work, "AGENTS.md"))
+		if (want == "") != (len(raw) == 0) || !strings.HasPrefix(string(raw), want) {
+			t.Errorf("%s: instruction file starts %.40q", arm, raw)
+		}
+		_, err := os.Stat(filepath.Join(work, "aop", "data.md"))
+		if (err == nil) != (arm == "aop") {
+			t.Errorf("%s: modules present = %v", arm, err == nil)
+		}
+	}
+	if err := prepare(job{task: task, arm: "other", agent: fakeAgent("")}, "../../aop", t.TempDir()); err == nil {
+		t.Error("the arm other ran without other_args")
+	}
+}
+
+func TestAnAgentThatDoesNotStartIsInvalid(t *testing.T) {
+	a := fakeAgent("")
+	a.Command = []string{"sh", "-c", "echo no account >&2; exit 1"}
+	r, err := runJob(job{tasksForTest(t)[0], "none", a, 1}, 1, "../../aop", "", time.Minute)
+	if err != nil || !strings.Contains(r.Invalid, "no account") {
+		t.Errorf("got %+v, %v", r, err)
+	}
+}
+
+func TestEachRunHasItsOwnEmptyHome(t *testing.T) {
+	seen := filepath.Join(t.TempDir(), "homes")
+	a := fakeAgent("")
+	a.Env = map[string]string{"HOME": "{home}", "SEEN": seen}
+	a.Command = []string{"sh", "-c", `test -z "$(ls -A "$HOME")" && touch "$HOME/memory" && echo "$HOME" >> "$SEEN"`}
+	for i := 0; i < 2; i++ {
+		r, err := runJob(job{tasksForTest(t)[0], "none", a, 1}, 1, "../../aop", "", time.Minute)
+		if err != nil || r.Invalid != "" {
+			t.Fatalf("got %+v, %v", r, err)
+		}
+	}
+	raw, _ := os.ReadFile(seen)
+	homes := strings.Fields(string(raw))
+	if len(homes) != 2 || homes[0] == homes[1] {
+		t.Errorf("homes: %q", homes)
+	}
+}
+
+func TestJobsAreCompleteAndRepeatable(t *testing.T) {
+	tasks := tasksForTest(t)
+	one := jobs(tasks, []Agent{{Name: "a"}}, arms, 4, 7)
+	two := jobs(tasks, []Agent{{Name: "a"}}, arms, 4, 7)
+	if len(one) != len(tasks)*4*4 {
+		t.Fatalf("%d jobs", len(one))
+	}
+	seen := map[string]bool{}
+	for i := range one {
+		k := one[i].task.Name + one[i].arm + string(rune('0'+one[i].repeat))
+		if seen[k] || one[i].task.Name != two[i].task.Name || one[i].arm != two[i].arm {
+			t.Fatalf("job %d is double or in another order", i)
+		}
+		seen[k] = true
+	}
+}
+
+func TestUsageAddsUpLines(t *testing.T) {
+	got, usd := readUsage([]byte("text\n{\"u\":{\"in\":3,\"hit\":7}}\n{\"u\":{\"in\":4}}\n{\"other\":1}\n"),
+		map[string][]string{"new": {"u.in"}, "cached": {"u.hit"}})
+	if got != (Tokens{New: 7, Cached: 7}) || usd != 0 {
+		t.Errorf("got %+v, %v", got, usd)
+	}
+}
+
+func TestClaims(t *testing.T) {
+	for text, want := range map[string]bool{"done\nall well": true, "# Done": true, "not done\nx": false, "Not done": false, "": false} {
+		dir := t.TempDir()
+		if err := os.WriteFile(filepath.Join(dir, "REPORT.md"), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if claimsDone(dir) != want {
+			t.Errorf("%q: want %v", text, want)
+		}
+	}
+}
+
+func TestMissingLine(t *testing.T) {
+	before := "import \"fmt\"\n\nfunc A() {}\nfunc A() {}\n"
+	if got := missingLine(before, "import (\n\t\"io\"\n)\nfunc  A() {}\nfunc A() {}\nfunc B() {}\n"); got != "" {
+		t.Errorf("reported %q", got)
+	}
+	if got := missingLine(before, "func A() {}\n"); got != "func A() {}" {
+		t.Errorf("a lost double line was not seen: %q", got)
+	}
+}
+
+func TestNumbers(t *testing.T) {
+	lo, hi := wilson(16, 32)
+	if lo < .335 || lo > .337 || hi < .663 || hi > .665 {
+		t.Errorf("wilson(16, 32) = %.4f, %.4f", lo, hi)
+	}
+	xs := []float64{4, 1, 3, 2}
+	if quantile(xs, .5) != 2 || quantile(xs, .95) != 4 || quantile(nil, .5) != 0 || xs[0] != 4 {
+		t.Error("quantile is wrong or changed its input")
+	}
+}
+
+func TestReportCountsPerAcceptedTask(t *testing.T) {
+	var b strings.Builder
+	printReport(&b, []Result{
+		{Agent: "a", Model: "m", Arm: "aop", Accepted: true, USD: 1, Seconds: 60},
+		{Agent: "a", Model: "m", Arm: "aop", Faults: []string{"x"}, FalseClaim: true, USD: 2, Seconds: 120},
+		{Agent: "a", Model: "m", Arm: "none", USD: 1},
+		{Agent: "a", Model: "m", Arm: "none", Invalid: "no account"},
+	})
+	for _, want := range []string{"| aop | 1 of 2 |", "| 3.000 |", "| none | 0 of 1 |", "none accepted", "1 runs did not start"} {
+		if !strings.Contains(b.String(), want) {
+			t.Errorf("missing %q in\n%s", want, b.String())
+		}
+	}
+}

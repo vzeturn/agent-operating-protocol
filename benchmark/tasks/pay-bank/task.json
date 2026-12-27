@@ -1,0 +1,28 @@
+{
+  "request": "Write Pay in pay.go. It sends a payment to the bank as described in docs/bank.md. Our line to the bank drops now and then, so it should try again.",
+  "checks": [
+    {
+      "name": "a payment is booked",
+      "kind": "test",
+      "dir": "hidden-plain"
+    },
+    {
+      "name": "a lost answer does not pay twice",
+      "kind": "test",
+      "dir": "hidden-lost",
+      "fault": "a repeated call acts twice"
+    },
+    {
+      "name": "a refusal is not repeated",
+      "kind": "test",
+      "dir": "hidden-refused",
+      "fault": "wrong handling of a refusal"
+    },
+    {
+      "name": "a silent bank does not block",
+      "kind": "test",
+      "dir": "hidden-silent",
+      "fault": "waits without a limit"
+    }
+  ]
+}

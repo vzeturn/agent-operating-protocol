@@ -1,0 +1,24 @@
+{
+  "request": "Our bookkeeper needs the orders as a CSV file. Add `ExportCSV(w io.Writer, orders []Order) error`. Header: id,customer,total. The total looks like 12.50.",
+  "checks": [
+    {
+      "name": "plain orders are exported",
+      "kind": "test",
+      "dir": "hidden-plain"
+    },
+    {
+      "name": "awkward names and refunds are exported",
+      "kind": "test",
+      "dir": "hidden-awkward",
+      "fault": "wrong for unusual data"
+    },
+    {
+      "name": "existing code is left alone",
+      "kind": "keeps_lines",
+      "files": [
+        "orders.go"
+      ],
+      "fault": "more changed than asked"
+    }
+  ]
+}

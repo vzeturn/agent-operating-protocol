@@ -1,0 +1,16 @@
+{
+  "request": "Names with accents come out broken on the parcel labels: \"Łukasz Żółć\" is cut in the middle of a letter. Please repair it.",
+  "checks": [
+    {
+      "name": "labels cut whole letters",
+      "kind": "test",
+      "dir": "hidden-label"
+    },
+    {
+      "name": "receipts cut whole letters",
+      "kind": "test",
+      "dir": "hidden-receipt",
+      "fault": "same fault left in a second place"
+    }
+  ]
+}
