@@ -6,6 +6,7 @@
     "instruction_file": "CLAUDE.md",
     "env": { "HOME": "{home}", "GOCACHE": "/tmp/benchmark-go-cache" },
     "other_args": ["--plugin-dir", "/opt/superpowers"],
+    "answer": "result",
     "usage": {
       "new": ["modelUsage.*.inputTokens", "modelUsage.*.cacheCreationInputTokens"],
       "cached": ["modelUsage.*.cacheReadInputTokens"],

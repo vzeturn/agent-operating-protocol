@@ -4,6 +4,7 @@
 //	runner plan   -agents agents.json       say how many runs there are, and what they cost
 //	runner run    -agents agents.json       run them; a second start goes on where it stopped
 //	runner report -results results.jsonl    print the table
+//	runner risk   -agents agents.json       ask which of the risk cases need an independent review
 package main
 
 import (
@@ -24,7 +25,7 @@ func main() {
 
 func command(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("use: runner selftest | plan | run | report")
+		return fmt.Errorf("use: runner selftest | plan | run | report | risk")
 	}
 	fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	var (
@@ -34,6 +35,7 @@ func command(args []string) error {
 		results    = fs.String("results", "results.jsonl", "file of the results")
 		keep       = fs.String("keep", "", "directory for the work and output of each run")
 		armList    = fs.String("arms", strings.Join(arms, ","), "arms to run")
+		casesFile  = fs.String("cases", "../risk-cases.json", "the cases for \"risk\"")
 		only       = fs.String("only", "", "names of the tasks to run, separated by commas; empty means all")
 		repeats    = fs.Int("repeats", 4, "runs of each task in each arm")
 		seed       = fs.Int64("seed", 1, "seed of the random order")
@@ -79,6 +81,24 @@ func command(args []string) error {
 		if a.Name == "" || a.Model == "" || a.InstructionFile == "" || len(a.Command) == 0 {
 			return fmt.Errorf("%s: each agent needs name, model, command and instruction_file", *agentsFile)
 		}
+	}
+	if args[0] == "risk" {
+		raw, err := os.ReadFile(*casesFile)
+		if err != nil {
+			return err
+		}
+		var cases []RiskCase
+		if err := json.Unmarshal(raw, &cases); err != nil {
+			return fmt.Errorf("%s: %w", *casesFile, err)
+		}
+		out, err := os.OpenFile(*results, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
+		if err != nil {
+			return err
+		}
+		defer out.Close()
+		all, err := runRisk(cases, agents, *aopDir, *repeats, time.Duration(*minutes)*time.Minute, out)
+		printRisk(os.Stdout, all)
+		return err
 	}
 	js := jobs(tasks, agents, strings.Split(*armList, ","), *repeats, *seed)
 	done, err := readResults(*results)

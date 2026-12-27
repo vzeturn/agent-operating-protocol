@@ -153,11 +153,22 @@ func printReport(w io.Writer, rs []Result) {
 	fmt.Fprintf(w, "%d runs did not start and are left out.\n", invalid)
 }
 
+func meanUSD(rs []Result) float64 {
+	sum := 0.0
+	for _, r := range rs {
+		sum += r.USD
+	}
+	return sum / float64(len(rs))
+}
+
 // printGain says whether the rules under test gained anything. The rule was fixed before the first run.
 func printGain(w io.Writer, cell map[string][]Result) {
 	a := cell["aop"]
 	if len(a) == 0 {
 		return
+	}
+	if none := cell["none"]; len(none) > 0 && meanUSD(none) > 0 {
+		fmt.Fprintf(w, "Money for a run, aop against none: %.1f times (mean).\n", meanUSD(a)/meanUSD(none))
 	}
 	gain, compared := true, 0
 	for _, arm := range []string{"none", "short"} {

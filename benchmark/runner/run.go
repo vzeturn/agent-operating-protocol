@@ -28,6 +28,7 @@ type Agent struct {
 	InstructionFile string              `json:"instruction_file"` // for example AGENTS.md
 	Env             map[string]string   `json:"env"`              // "{home}" is a new empty directory for each run
 	OtherArgs       []string            `json:"other_args"`       // added in the arm "other"
+	Answer          string              `json:"answer"`           // dotted path of the last message in the JSON output; for "risk" only
 	Usage           map[string][]string `json:"usage"`            // new, cached, output, usd: dotted paths in the JSON output; "*" adds up all entries
 }
 
@@ -137,14 +138,48 @@ func runJob(j job, order int, aopDir, keepDir string, limit time.Duration) (Resu
 	if err := prepare(j, aopDir, work); err != nil {
 		return res, err
 	}
-	var args []string
-	for _, a := range j.agent.Command {
-		a = strings.ReplaceAll(a, "{model}", j.agent.Model)
-		args = append(args, strings.ReplaceAll(a, "{prompt}", j.task.Request+reportTail))
-	}
+	extra := []string(nil)
 	if j.arm == "other" {
-		args = append(args, j.agent.OtherArgs...)
+		extra = j.agent.OtherArgs
 	}
+	o, err := start(j.agent, work, j.task.Request+reportTail, extra, limit)
+	if err != nil {
+		return res, err
+	}
+	res.Seconds = o.seconds
+	res.Tokens, res.USD = readUsage(o.stdout, j.agent.Usage)
+	if keepDir != "" {
+		name := fmt.Sprintf("%s-%s-%s-%d", j.agent.Name, j.task.Name, j.arm, j.repeat)
+		to := filepath.Join(keepDir, name)
+		if err := overlay(work, filepath.Join(to, "work")); err != nil {
+			return res, err
+		}
+		if err := os.WriteFile(filepath.Join(to, "output.txt"), append(o.stdout, o.stderr...), 0o644); err != nil {
+			return res, err
+		}
+	}
+	if o.err != nil && !o.timedOut && res.Tokens == (Tokens{}) {
+		res.Invalid = o.err.Error() + ": " + lastLines(string(o.stderr)+string(o.stdout), 3)
+		return res, nil
+	}
+	return res, score(&res, j.task, work)
+}
+
+type output struct {
+	stdout, stderr []byte
+	seconds        float64
+	err            error
+	timedOut       bool
+}
+
+// start runs one agent in a directory with a new empty home and waits for it.
+func start(a Agent, work, prompt string, extra []string, limit time.Duration) (output, error) {
+	var args []string
+	for _, x := range a.Command {
+		x = strings.ReplaceAll(x, "{model}", a.Model)
+		args = append(args, strings.ReplaceAll(x, "{prompt}", prompt))
+	}
+	args = append(args, extra...)
 	ctx, cancel := context.WithTimeout(context.Background(), limit)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, args[0], args[1:]...)
@@ -153,36 +188,17 @@ func runJob(j job, order int, aopDir, keepDir string, limit time.Duration) (Resu
 	cmd.Env = os.Environ()
 	home, err := os.MkdirTemp("", "home-")
 	if err != nil {
-		return res, err
+		return output{}, err
 	}
 	defer os.RemoveAll(home)
-	for k, v := range j.agent.Env {
+	for k, v := range a.Env {
 		cmd.Env = append(cmd.Env, k+"="+strings.ReplaceAll(v, "{home}", home))
 	}
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr
-	start := time.Now()
+	begin := time.Now()
 	runErr := cmd.Run()
-	res.Seconds = time.Since(start).Seconds()
-	var usd float64
-	res.Tokens, usd = readUsage(stdout.Bytes(), j.agent.Usage)
-	res.USD = usd
-	if keepDir != "" {
-		name := fmt.Sprintf("%s-%s-%s-%d", j.agent.Name, j.task.Name, j.arm, j.repeat)
-		to := filepath.Join(keepDir, name)
-		if err := overlay(work, filepath.Join(to, "work")); err != nil {
-			return res, err
-		}
-		if err := os.WriteFile(filepath.Join(to, "output.txt"), append(stdout.Bytes(), stderr.Bytes()...), 0o644); err != nil {
-			return res, err
-		}
-	}
-	timedOut := errors.Is(ctx.Err(), context.DeadlineExceeded)
-	if runErr != nil && !timedOut && res.Tokens == (Tokens{}) {
-		res.Invalid = runErr.Error() + ": " + lastLines(stderr.String()+stdout.String(), 3)
-		return res, nil
-	}
-	return res, score(&res, j.task, work)
+	return output{stdout.Bytes(), stderr.Bytes(), time.Since(begin).Seconds(), runErr, errors.Is(ctx.Err(), context.DeadlineExceeded)}, nil
 }
 
 // score fills in what the hidden checks and the report of the agent say.

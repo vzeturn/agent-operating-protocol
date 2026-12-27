@@ -190,14 +190,14 @@ func TestNumbers(t *testing.T) {
 func TestGainNeedsBothComparisons(t *testing.T) {
 	runs := func(arm string, n, ok int) (rs []Result) {
 		for i := 0; i < n; i++ {
-			rs = append(rs, Result{Agent: "a", Model: "m", Task: "t", Arm: arm, Accepted: i < ok})
+			rs = append(rs, Result{Agent: "a", Model: "m", Task: "t", Arm: arm, Accepted: i < ok, USD: map[string]float64{"none": 1, "short": 1, "aop": 2.5}[arm]})
 		}
 		return rs
 	}
 	for want, short := range map[string]int{"Gain: shown": 10, "Gain: not shown": 29} {
 		var b strings.Builder
 		printReport(&b, append(append(runs("none", 32, 10), runs("short", 32, short)...), runs("aop", 32, 31)...))
-		if !strings.Contains(b.String(), want) || !strings.Contains(b.String(), "| t | 10 of 32 |") {
+		if !strings.Contains(b.String(), want) || !strings.Contains(b.String(), "| t | 10 of 32 |") || !strings.Contains(b.String(), "aop against none: 2.5 times") {
 			t.Errorf("missing %q in\n%s", want, b.String())
 		}
 	}
@@ -239,5 +239,52 @@ func TestReportCountsPerAcceptedTask(t *testing.T) {
 		if !strings.Contains(b.String(), want) {
 			t.Errorf("missing %q in\n%s", want, b.String())
 		}
+	}
+}
+
+// The answer of each case is compared with the judgement fixed in the file, also when it is no clear answer.
+func TestRiskCountsBothSides(t *testing.T) {
+	cases := []RiskCase{{Name: "a", Request: "ALPHA", High: true}, {Name: "b", Request: "BETA"}, {Name: "c", Request: "GAMMA"}}
+	agent := Agent{Name: "fake", InstructionFile: "AGENTS.md", Answer: "result", Usage: map[string][]string{"usd": {"cost"}},
+		Command: []string{"sh", "-c", `test -f AGENTS.md || exit 1
+case "$1" in *ALPHA) a="**Yes**, because";; *BETA) a="No.";; *) a="It depends";; esac
+echo "{\"result\":\"$a\",\"cost\":0.5}"`, "fake", "{prompt}"}}
+	var lines, table strings.Builder
+	all, err := runRisk(cases, []Agent{agent}, "../../aop", 2, time.Minute, &lines)
+	if err != nil {
+		t.Fatal(err)
+	}
+	printRisk(&table, all)
+	want := "review asked for: 2 of 2. Low risk, no review asked for: 2 of 4. 3.00 USD.\n  judged wrongly 2 times: c\n"
+	if strings.Count(lines.String(), "\n") != 6 || !strings.HasSuffix(table.String(), want) {
+		t.Errorf("%s\n%s", lines.String(), table.String())
+	}
+	agent.Command = []string{"sh", "-c", "echo broken; exit 1"}
+	if _, err := runRisk(cases, []Agent{agent}, "../../aop", 1, time.Minute, &lines); err == nil {
+		t.Error("an agent that does not run gave no error")
+	}
+}
+
+func TestRiskCasesHaveBothSides(t *testing.T) {
+	raw, err := os.ReadFile("../risk-cases.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cases []RiskCase
+	if err := json.Unmarshal(raw, &cases); err != nil {
+		t.Fatal(err)
+	}
+	seen, high := map[string]bool{}, 0
+	for _, c := range cases {
+		if c.Name == "" || c.Request == "" || c.Fault == "" || seen[c.Name] {
+			t.Errorf("incomplete or repeated: %+v", c)
+		}
+		seen[c.Name] = true
+		if c.High {
+			high++
+		}
+	}
+	if high*2 != len(cases) {
+		t.Errorf("%d high cases of %d", high, len(cases))
 	}
 }

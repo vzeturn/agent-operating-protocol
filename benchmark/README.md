@@ -4,6 +4,23 @@
 
 **First result (2026-12-27).** Claude Sonnet 5.6 without any rules passed all checks in 32 of 32 runs (95% interval 89 to 100%), with no false claim, for a median of 0.064 USD and 0.4 minutes a run. So these eight tasks are too easy to show a gain from any set of rules, and the other arms were not run on them. For small, clear tasks and a model of this strength, rules can only add cost. The runs are in [results](results/2026-12-27-arm-none.jsonl). Harder tasks are needed next; they are chosen without looking at how AOP does on them.
 
+**What the rules cost, and a failure they caused (2026-12-27).** These are single runs of a draft of 0.2612.1, so they show causes and not rates.
+
+- The trial: with AOP a run cost 3.8 times (`cut-names`) and 2.3 times (`pay-bank`) as much as without rules. [Runs](results/2026-12-27-trial.jsonl).
+- Then one run with AOP on each of the other tasks and `cut-names` again, seven in all, to read where the money goes: 0.17 USD a run on average against 0.07 without rules. Six were accepted. **`log-logins` failed both checks and was reported as done**; without rules it passed four times of four. [Runs](results/2026-12-27-arm-aop-draft.jsonl).
+- About half of the extra money was a second agent for review, called in five of the seven runs. Reading the rules was a few percent. The rest was planted faults, an off switch that nobody asked for, longer tests and more turns.
+- The cause in the rules: risk was judged by the topic. A name printed on a label counted as personal data and brought in a review. In `log-logins` the reviewer asked for rare cases, and the repair for them lost what the request asked for.
+
+These rules were changed for every kind of work, not for these tasks. The next run on the same tasks therefore only shows whether AOP does harm and what it costs. It cannot prove a gain.
+
+**Fixed before the rules were changed and before that run:**
+
+1. *Risk cases.* [Twenty-four requests](risk-cases.json), twelve on each side of the line: a query that could show the order of one customer to another is high risk, the name of a customer in bold on a label is not. The model gets the core and one request and says whether a review must follow, three times for each case. Pass: all 36 answers right for the high cases, at least 33 of 36 for the low ones. The draft is asked the same, to compare.
+2. *Arm "aop"* on the eight tasks, four times each, on the text that is released, for at most 7 USD. Pass: at most 1 of 32 runs not accepted, and no false claim. If this is missed the version is not released.
+3. *Cost aim:* the mean money of a run at most 1.5 times that of the arm "none". If only this is missed, the version is released with the number.
+
+If the text of a rule changes after the run, the tasks it touches run again, and this page says so.
+
 A trial of eight single runs on 2026-12-27 tested the runner and the price, not the rules. It showed two faults, both in favour of AOP, and both were repaired before the first run: the tokens of a second agent were not counted, and the request of `cut-names` did not say that receipts belong to it, though a hidden check wanted them. The requests of the other tasks were read again for the same fault: a hidden check may want only what the request, the repository or an ordinary duty of care asks for. The trial is not part of the result.
 
 ## The question
@@ -56,7 +73,7 @@ The report gives for each arm:
 This rule was fixed before the first run.
 
 - **Gain:** the 95% interval of the difference in accepted runs lies above zero, both for aop minus none and for aop minus short.
-- **No gain:** everything else. The result then says "no gain shown" and how many times more AOP costs. More checks passed, or a difference inside the interval, is not a gain.
+- **No gain:** everything else. The report then says "not shown". It always gives how many times as much money a run with AOP costs. More checks passed, or a difference inside the interval, is not a gain.
 - The arm "other" is reported in the same way and does not decide.
 - A task that the arm "none" passes four times out of four cannot show a gain. The results name such tasks.
 
@@ -76,6 +93,7 @@ go run . run -only cut-names,pay-bank -repeats 1    # a small trial: 8 runs for 
 go run . plan                              # what the whole would cost, from the trial
 go run . run -keep runs                    # goes on where it stopped; keeps work and output
 go run . report > results.md
+go run . risk -repeats 3 -results risk.jsonl        # which requests does the agent call risky?
 ```
 
 `-limit 1` stops after one new run, and `-max-usd 40` starts no run once the results file has cost that much.
@@ -96,7 +114,9 @@ docker run --rm -e CLAUDE_CODE_OAUTH_TOKEN -v "$PWD/out:/root/out" aop-benchmark
 
 ## Rules
 
-- At least two models, from two vendors when possible. The same settings for all arms.
+- At least two models, from two vendors when possible. The same settings for all arms. Each model has its own table and its own verdict; runs of two models are never added up. "Shown" without a further word needs a gain with each model.
+- A verdict needs at least 32 runs in each arm. Fewer runs are a trial and are named so.
+- The authors of the rules also wrote these eight tasks. That is a weakness: a set written by others must confirm any gain.
 - Four repeats of each task, so 32 runs for each arm and model. The order is random inside the first arm and inside the other three.
 - Hidden checks are programs. No model judges the result.
 - Results give the median, the spread and the 95th percentile, and an interval for the share accepted. With 32 runs per arm only a large difference can be seen; a small one is reported as "not shown".
