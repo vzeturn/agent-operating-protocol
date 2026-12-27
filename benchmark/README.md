@@ -1,6 +1,8 @@
 # Benchmark
 
-**Status: designed, not run.** There is no result yet, in either direction. This page fixes the method before the first run, so that it cannot be fitted to the result.
+**Status: designed, tried out, not run.** There is no result yet, in either direction. This page fixes the method before the first run, so that it cannot be fitted to the result.
+
+A trial of eight single runs on 2026-12-27 tested the runner and the price, not the rules. It showed two faults, both in favour of AOP, and both were repaired before the first run: the tokens of a second agent were not counted, and the request of `cut-names` did not say that receipts belong to it, though a hidden check wanted them. The requests of the other tasks were read again for the same fault: a hidden check may want only what the request, the repository or an ordinary duty of care asks for. The trial is not part of the result.
 
 ## The question
 
@@ -38,7 +40,27 @@ Each task directory holds the request and the checks (`task.json`), the reposito
 
 For each run: accepted or not (all visible and hidden checks pass), faults let through, false claims in the final report, tokens (new, cached, output), minutes, money. The main number is **cost per accepted task**, next to the **share accepted**.
 
-A false claim is a run whose report starts with "done" though a check failed. Every arm gets the same sentence that asks for this report. Tokens of a second agent count too, when the agent program adds them to its output; say so in the results if it does not.
+A false claim is a run whose report starts with "done" though a check failed. Every arm gets the same sentence that asks for this report. Tokens of a second agent count too, when the agent program adds them to its output; say so in the results if it does not. For Claude Code they are in `modelUsage`, not in `usage`.
+
+The report gives for each arm:
+
+- runs accepted, with a 95% interval, in total and by task;
+- hidden and visible checks passed in a run: mean and standard deviation;
+- tokens, minutes and money of a run: median and 95th percentile;
+- money for each accepted task: all money of the arm divided by its accepted runs.
+
+## What counts as a gain
+
+This rule was fixed before the first run.
+
+- **Gain:** the 95% interval of the difference in accepted runs lies above zero, both for aop minus none and for aop minus short.
+- **No gain:** everything else. The result then says "no gain shown" and how many times more AOP costs. More checks passed, or a difference inside the interval, is not a gain.
+- The arm "other" is reported in the same way and does not decide.
+- A task that the arm "none" passes four times out of four cannot show a gain. The results name such tasks.
+
+The arm "none" runs first, to see whether the tasks are hard enough. If tasks are replaced after that, the new ones are written before AOP has run on them, and the arm "none" runs again on the whole set: runs that were used to choose the tasks would make "none" look worse than it is.
+
+The interval treats the runs as independent. Four repeats of one task are not, so the result holds for these tasks, not for all work.
 
 ## Repeat it
 
@@ -54,6 +76,16 @@ go run . run -keep runs                    # goes on where it stopped; keeps wor
 go run . report > results.md
 ```
 
+`-limit 1` stops after one new run, and `-max-usd 40` starts no run once the results file has cost that much.
+
+`benchmark/Dockerfile` builds a machine for Claude Code that holds nothing else. The agent runs there as a user who cannot read the hidden checks. Give the sign-in to the container by environment only, and start a new container for each run, so that no run finds what an earlier one left:
+
+```sh
+docker build -f benchmark/Dockerfile -t aop-benchmark .
+docker run --rm -e CLAUDE_CODE_OAUTH_TOKEN -v "$PWD/out:/root/out" aop-benchmark \
+  runner run -agents agents.container.json -results /root/out/results.jsonl -keep /root/out/runs -limit 1
+```
+
 - **Runs change files and start programs without asking.** Use a container or a machine that holds nothing else, with its own key and a spending limit.
 - The agent must not see other rules: no personal instruction file, no plugins, no memory. `{home}` in the example is a new empty directory for each run.
 - The tasks and their hidden checks must not be readable from the place where the agent works. If one is found in a transcript, the run does not count.
@@ -63,7 +95,7 @@ go run . report > results.md
 ## Rules
 
 - At least two models, from two vendors when possible. The same settings for all arms.
-- Four repeats of each task, so 32 runs for each arm and model, in random order.
+- Four repeats of each task, so 32 runs for each arm and model. The order is random inside the first arm and inside the other three.
 - Hidden checks are programs. No model judges the result.
 - Results give the median, the spread and the 95th percentile, and an interval for the share accepted. With 32 runs per arm only a large difference can be seen; a small one is reported as "not shown".
 - All runs are published, with transcripts cleaned of account data, also those AOP loses.

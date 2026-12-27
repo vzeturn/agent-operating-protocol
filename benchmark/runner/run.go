@@ -28,7 +28,7 @@ type Agent struct {
 	InstructionFile string              `json:"instruction_file"` // for example AGENTS.md
 	Env             map[string]string   `json:"env"`              // "{home}" is a new empty directory for each run
 	OtherArgs       []string            `json:"other_args"`       // added in the arm "other"
-	Usage           map[string][]string `json:"usage"`            // new, cached, output, usd: dotted paths in the JSON output
+	Usage           map[string][]string `json:"usage"`            // new, cached, output, usd: dotted paths in the JSON output; "*" adds up all entries
 }
 
 // Tokens of one run.
@@ -47,6 +47,7 @@ type Result struct {
 	Repeat     int      `json:"repeat"`
 	Order      int      `json:"order"`
 	Accepted   bool     `json:"accepted"`
+	Checks     int      `json:"checks"` // how many hidden checks there were
 	Failed     []string `json:"failed,omitempty"`
 	Faults     []string `json:"faults,omitempty"`
 	FalseClaim bool     `json:"false_claim"`
@@ -190,7 +191,7 @@ func score(res *Result, t Task, work string) error {
 	if err != nil {
 		return err
 	}
-	res.Accepted = true
+	res.Accepted, res.Checks = true, len(outcomes)
 	for _, o := range outcomes {
 		if o.Pass {
 			continue
@@ -238,10 +239,17 @@ func readUsage(out []byte, paths map[string][]string) (Tokens, float64) {
 }
 
 func at(v any, path []string) float64 {
-	for _, p := range path {
+	for i, p := range path {
 		m, ok := v.(map[string]any)
 		if !ok {
 			return 0
+		}
+		if p == "*" {
+			var sum float64
+			for _, entry := range m {
+				sum += at(entry, path[i+1:])
+			}
+			return sum
 		}
 		v = m[p]
 	}

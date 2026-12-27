@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -66,7 +67,7 @@ func TestRunScoresTheWork(t *testing.T) {
 
 func TestPrepareGivesEachArmItsText(t *testing.T) {
 	task := tasksForTest(t)[0]
-	for arm, want := range map[string]string{"none": "", "short": "Be careful.", "aop": "# Agent Operating Protocol"} {
+	for arm, want := range map[string]string{"none": "", "short": "Be careful.", "aop": "<!-- aop:begin -->"} {
 		work := t.TempDir()
 		if err := prepare(job{task: task, arm: arm, agent: fakeAgent("")}, "../../aop", work); err != nil {
 			t.Fatal(err)
@@ -137,6 +138,15 @@ func TestUsageAddsUpLines(t *testing.T) {
 	}
 }
 
+// A second agent of another model is in modelUsage, not in usage.
+func TestUsageAddsUpAllModels(t *testing.T) {
+	got, _ := readUsage([]byte(`{"modelUsage":{"big":{"in":3,"out":1},"small":{"in":40,"out":2}}}`),
+		map[string][]string{"new": {"modelUsage.*.in"}, "output": {"modelUsage.*.out"}, "cached": {"none.*.in"}})
+	if got != (Tokens{New: 43, Output: 3}) {
+		t.Errorf("got %+v", got)
+	}
+}
+
 func TestClaims(t *testing.T) {
 	for text, want := range map[string]bool{"done\nall well": true, "# Done": true, "not done\nx": false, "Not done": false, "": false} {
 		dir := t.TempDir()
@@ -167,6 +177,53 @@ func TestNumbers(t *testing.T) {
 	xs := []float64{4, 1, 3, 2}
 	if quantile(xs, .5) != 2 || quantile(xs, .95) != 4 || quantile(nil, .5) != 0 || xs[0] != 4 {
 		t.Error("quantile is wrong or changed its input")
+	}
+	// Newcombe 1998, table II, case (a): 56 of 70 against 48 of 80 gives 0.0524 to 0.3339.
+	if lo, hi := difference(56, 70, 48, 80); lo < .0523 || lo > .0525 || hi < .3338 || hi > .3340 {
+		t.Errorf("difference = %.4f, %.4f", lo, hi)
+	}
+	if mean, sd := spread([]float64{2, 4, 6}); mean != 4 || sd != 2 {
+		t.Errorf("spread = %v, %v", mean, sd)
+	}
+}
+
+func TestGainNeedsBothComparisons(t *testing.T) {
+	runs := func(arm string, n, ok int) (rs []Result) {
+		for i := 0; i < n; i++ {
+			rs = append(rs, Result{Agent: "a", Model: "m", Task: "t", Arm: arm, Accepted: i < ok})
+		}
+		return rs
+	}
+	for want, short := range map[string]int{"Gain: shown": 10, "Gain: not shown": 29} {
+		var b strings.Builder
+		printReport(&b, append(append(runs("none", 32, 10), runs("short", 32, short)...), runs("aop", 32, 31)...))
+		if !strings.Contains(b.String(), want) || !strings.Contains(b.String(), "| t | 10 of 32 |") {
+			t.Errorf("missing %q in\n%s", want, b.String())
+		}
+	}
+}
+
+// A stopped run goes on later, and neither limit starts one run too many.
+func TestRunStopsAtItsLimits(t *testing.T) {
+	dir := t.TempDir()
+	agents, results := filepath.Join(dir, "agents.json"), filepath.Join(dir, "results.jsonl")
+	raw, err := json.Marshal([]Agent{fakeAgent(dir)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(agents, raw, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		flag, value string
+		want        int
+		stops       bool
+	}{{"-limit", "1", 1, false}, {"-limit", "1", 2, false}, {"-max-usd", "1.5", 3, true}, {"-max-usd", "1.5", 3, true}} {
+		err := command([]string{"run", "-agents", agents, "-results", results, "-only", "count-feedback", "-arms", "none", c.flag, c.value})
+		rs, _ := readResults(results)
+		if len(rs) != c.want || (err != nil) != c.stops {
+			t.Errorf("%s %s: %d runs, %v", c.flag, c.value, len(rs), err)
+		}
 	}
 }
 

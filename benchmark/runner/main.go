@@ -38,6 +38,8 @@ func command(args []string) error {
 		repeats    = fs.Int("repeats", 4, "runs of each task in each arm")
 		seed       = fs.Int64("seed", 1, "seed of the random order")
 		minutes    = fs.Int("minutes", 20, "time limit of one run")
+		limit      = fs.Int("limit", 0, "stop after this many new runs; 0 means no limit")
+		maxUSD     = fs.Float64("max-usd", 0, "start no run once the results file has cost this much; 0 means no limit")
 	)
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
@@ -102,7 +104,9 @@ func command(args []string) error {
 		return nil
 	case "run":
 		have := map[string]bool{}
+		started, spent := 0, 0.0
 		for _, r := range done {
+			spent += r.USD
 			if r.Invalid == "" {
 				have[r.key()] = true
 			}
@@ -117,10 +121,18 @@ func command(args []string) error {
 			if have[probe.key()] {
 				continue
 			}
+			if *limit > 0 && started >= *limit {
+				return nil
+			}
+			if *maxUSD > 0 && spent >= *maxUSD {
+				return fmt.Errorf("stopped at %.2f USD, the limit is %.2f", spent, *maxUSD)
+			}
+			started++
 			r, err := runJob(j, i+1, *aopDir, *keep, time.Duration(*minutes)*time.Minute)
 			if err != nil {
 				return err
 			}
+			spent += r.USD
 			if err := json.NewEncoder(out).Encode(r); err != nil {
 				return err
 			}
