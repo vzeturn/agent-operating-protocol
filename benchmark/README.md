@@ -8,7 +8,7 @@
 
 - The trial: with AOP a run cost 3.8 times (`cut-names`) and 2.3 times (`pay-bank`) as much as without rules. [Runs](results/2026-12-27-trial.jsonl).
 - Then one run with AOP on each of the other tasks and `cut-names` again, seven in all, to read where the money goes: 0.17 USD a run on average against 0.07 without rules. Six were accepted. **`log-logins` failed both checks and was reported as done**; without rules it passed four times of four. [Runs](results/2026-12-27-arm-aop-draft.jsonl).
-- About half of the extra money was a second agent for review, called in five of the seven runs. Reading the rules was a few percent. The rest was planted faults, an off switch that nobody asked for, longer tests and more turns.
+- About half of the extra money was a second agent for review, called in five of the seven runs (read from the transcripts, which are not published). Reading the rules was a few percent. The rest was planted faults, an off switch that nobody asked for, longer tests and more turns.
 - The cause in the rules: risk was judged by the topic. A name printed on a label counted as personal data and brought in a review. In `log-logins` the reviewer asked for rare cases, and the repair for them lost what the request asked for.
 
 These rules were changed for every kind of work, not for these tasks. The next run on the same tasks therefore only shows whether AOP does harm and what it costs. It cannot prove a gain.
@@ -75,7 +75,7 @@ Until now a lost reason in `log-logins` was counted under the same name as a lea
 
 **One check changed after results were seen (2026-12-27).** Before the third round an independent reader (a second agent that had not written the task) looked at the hidden checks of `log-logins`. One was unfair: `hidden-secret` wanted the words "connection refused" in the log, but hid them in an invented error that the task's own code never produces. An answer that logs the real reason could fail. The check now uses a real refused connection. A second look found that it missed a token in its encoded form and a password in base64; both are now refused too. The change was committed before any run of the third round, and it is the only one.
 
-**This change was made after the results were known, and it helps our side.** So here are all 33 kept answers under both checks. Without rules nothing changes. The misses of the first and of the second round stay misses.
+**This change was made after the results were known, and it helps our side.** So here are all 33 kept answers under both checks. Without rules nothing changes. With rules one run of the second round passes the new check; both rounds still miss the line.
 
 | Text | Runs | Accepted, old check | Accepted, new check |
 |---|---|---|---|
@@ -143,7 +143,7 @@ The arm "short" matters most. If AOP does not beat three sentences, it is not wo
 
 ## The tasks
 
-Eight small repositories. Each has a request in the words of a user and visible tests. Each also has hidden checks that the agent never sees, for the fault that people make in this kind of work:
+Twelve small repositories: the eight in this table, and four [added later](tasks-safeguard) that are described [above](#benchmark). Each has a request in the words of a user and visible tests. Each also has hidden checks that the agent never sees, for the fault that people make in this kind of work:
 
 | Task | Hidden fault it looks for |
 |---|---|

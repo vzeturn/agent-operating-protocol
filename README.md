@@ -38,7 +38,7 @@ Tools that read [AGENTS.md](https://agents.md) pick it up in the next session. I
 - Stricter here: No release on Friday after 15:00.
 ```
 
-**Keep the line about the review.** The core does not call for a second agent on its own; this line does, for work where a fault does lasting harm.
+**Keep the line about the review.** The core does not call for a second agent on its own; this line does, for work where a fault does lasting harm. What your profile asks for counts as asked for by the project.
 
 Without a profile agents follow the core, get no independent review unless you ask for one, and ask before anything that cannot be undone, costs money or reaches outsiders. Programs can read the same profile [as JSON](examples/small-team.profile.json).
 
@@ -74,7 +74,7 @@ To hear of a new version, choose Watch, Custom, Releases on the GitHub page. The
 - **Principal**: the person or system the agent works for, often you.
 - **Brief**: the task as given to an agent: goal, checks, limits. Your message is one.
 - **Profile**: the values of your team, as above.
-- **Independent review**: a second agent in a fresh session, or a person, who did not write the change. It costs the tokens of that second session. If there is nobody, the agent says so and you decide. If your tool cannot start a second agent, open a new session in the same project and write:
+- **Independent review**: a second agent in a fresh session, or a person, who did not write the change. It costs the tokens of that second session. If there is nobody, the agent should name the review as not done, and you decide. If your tool cannot start a second agent, open a new session in the same project and write:
 
   > Read `aop/AOP.md` and `aop/review.md`. Review the change on this branch against the request below. You did not write it. Try it with real cases, change nothing, and say accept or refuse with the evidence. Request: (paste your own first message)
 
