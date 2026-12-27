@@ -6,7 +6,7 @@ An agent loads one short text, the core (fewer than 600 tokens). It holds nine r
 
 Each rule has a reason, a way to check it, and a link to its source, or the honest note "judgement". See [why each rule is here](docs/rationale.md).
 
-**Status.** The rules come from published practice. We have not yet shown that agents work better with them; the [benchmark](benchmark/README.md) for that is open. Its first part says where they are not needed: on eight small, clear tasks one current model passed 32 of 32 runs without any rules. Harder tasks come next. Until a gain is shown, the version starts with 0.
+**Status.** The rules come from published practice. We have not yet shown that agents work better with them; the [benchmark](benchmark/README.md) for that is open. Its first part says where they are not needed: on eight small, clear tasks one current model passed 32 of 32 runs without any rules. With our rules, one of these tasks did worse: it passed 0 of 4 runs, also after a repair of the rules. Version 0.2612.1 is therefore not released. Until a gain is shown, the version starts with 0.
 
 ## Start in five minutes
 
