@@ -1,0 +1,127 @@
+{
+  "trigger": "work with several steps, sessions or agents",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Do the step that could prove the plan wrong first.",
+      "stage": "plan",
+      "tier": "base",
+      "why": "A wrong assumption is cheapest to find before anything rests on it.",
+      "check": {
+        "by": "reviewer",
+        "how": "The riskiest assumption is named and tested before dependent work starts."
+      },
+      "judgement": true
+    },
+    {
+      "n": 2,
+      "rule": "Finish and check one part before starting the next.",
+      "stage": "plan",
+      "tier": "base",
+      "why": "Half-finished parts hide which change broke the work.",
+      "check": {
+        "by": "program",
+        "how": "At most one open part per agent at any time."
+      },
+      "source": [
+        "anthropic-progress",
+        "dora-small-batches"
+      ]
+    },
+    {
+      "n": 3,
+      "rule": "Use one agent unless parts are independent and the gain exceeds the cost of coordination.",
+      "stage": "plan",
+      "tier": "scale",
+      "why": "On the newest models tested one agent matched or beat every multi-agent setup, usually at lower cost.",
+      "check": {
+        "by": "reviewer",
+        "how": "The plan says which parts run side by side and why."
+      },
+      "source": [
+        "study-single-agent",
+        "openai-agents"
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "A brief holds the goal and its reason, the acceptance checks, where to start, what is out of scope, the authority and a limit on time or tokens.",
+      "stage": "plan",
+      "tier": "scale",
+      "why": "A worker sees only its brief and fills a gap with a guess.",
+      "check": {
+        "by": "program",
+        "how": "Check the brief for the six parts before sending it."
+      },
+      "source": [
+        "anthropic-subagents"
+      ]
+    },
+    {
+      "n": 5,
+      "rule": "Give each file one owner at a time.",
+      "stage": "plan",
+      "tier": "scale",
+      "why": "Two agents writing one file undo the work of each other.",
+      "check": {
+        "by": "program",
+        "how": "Compare the file lists of open briefs."
+      },
+      "judgement": true
+    },
+    {
+      "n": 6,
+      "rule": "A worker returns the result, the evidence and what is still open, not its whole history. The coordinator checks the evidence before building on it.",
+      "stage": "plan",
+      "tier": "scale",
+      "why": "A full history fills the context of the coordinator.",
+      "check": {
+        "by": "reviewer",
+        "how": "Reports hold these three parts and the evidence was opened."
+      },
+      "source": [
+        "study-reports"
+      ]
+    },
+    {
+      "n": 7,
+      "rule": "Wait for an event, not by asking again and again.",
+      "stage": "plan",
+      "tier": "scale",
+      "why": "Every poll costs a full reading of the context.",
+      "check": {
+        "by": "program",
+        "how": "Count status calls that returned no change."
+      },
+      "judgement": true
+    },
+    {
+      "n": 8,
+      "rule": "Keep the state in files: what is done, what is next, what was tried and failed. A fresh session must be able to go on from them alone.",
+      "stage": "plan",
+      "tier": "scale",
+      "why": "A session ends or is shortened at any moment.",
+      "check": {
+        "by": "reviewer",
+        "how": "Start a new session from the files and see whether it continues correctly."
+      },
+      "source": [
+        "anthropic-progress"
+      ]
+    },
+    {
+      "n": 9,
+      "rule": "Before work starts, name who accepts it, the way back and the signal that stops it.",
+      "stage": "plan",
+      "tier": "risk",
+      "why": "During an incident there is no time to agree on these.",
+      "check": {
+        "by": "reviewer",
+        "how": "All three are written in the plan."
+      },
+      "source": [
+        "sre-canary"
+      ]
+    }
+  ]
+}

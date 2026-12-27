@@ -1,0 +1,89 @@
+{
+  "trigger": "reviewing work, or handing it in for review",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Start from the request and the change, not from the explanation of the author.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "The explanation carries the same mistake as the work.",
+      "check": {
+        "by": "reviewer",
+        "how": "The review names the request it was checked against."
+      },
+      "source": [
+        "anthropic-evaluator"
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "A finding names the place, a case that fails and its effect. Without a failing case it is a question.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "A reviewer asked for problems will always find some.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each finding can be reproduced from its text."
+      },
+      "source": [
+        "claude-code-practice"
+      ]
+    },
+    {
+      "n": 3,
+      "rule": "Approve when the change meets the request and leaves the whole better. Mark wishes as optional.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "Waiting for perfect work stops good work.",
+      "check": {
+        "by": "reviewer",
+        "how": "No refusal rests on an optional point."
+      },
+      "source": [
+        "google-review-standard"
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "In a second round check the findings and the new difference only. After two refusals change the approach.",
+      "stage": "verify",
+      "tier": "scale",
+      "why": "Rounds that start from zero never end.",
+      "check": {
+        "by": "program",
+        "how": "Count the rounds per change."
+      },
+      "judgement": true
+    },
+    {
+      "n": 5,
+      "rule": "The reviewer is not the author, is not guided by the author and tries to break the change with real cases.",
+      "stage": "verify",
+      "tier": "risk",
+      "why": "Models correct themselves badly without feedback from outside.",
+      "check": {
+        "by": "program",
+        "how": "Author and reviewer are different agents or people."
+      },
+      "source": [
+        "study-self-correct",
+        "ssdf-review",
+        "dora-approval"
+      ]
+    },
+    {
+      "n": 6,
+      "rule": "Evidence counts for the exact version it was made on. Any later change to that part needs it again.",
+      "stage": "verify",
+      "tier": "risk",
+      "why": "A small last change is a common way for a fault to pass.",
+      "check": {
+        "by": "program",
+        "how": "Compare the version in the evidence with the version released."
+      },
+      "source": [
+        "slsa-build"
+      ]
+    }
+  ]
+}

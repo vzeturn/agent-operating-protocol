@@ -1,0 +1,17 @@
+{
+  "goal": "The invoice total is correct when a line has no discount.",
+  "why": "Customers see a total of zero and call support.",
+  "acceptance": [],
+  "start": [
+    "src/invoice/total"
+  ],
+  "out_of_scope": [
+    "the layout of the invoice"
+  ],
+  "authority": [
+    "push a branch"
+  ],
+  "limit": {
+    "minutes": 30
+  }
+}

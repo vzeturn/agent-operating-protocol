@@ -1,0 +1,100 @@
+{
+  "trigger": "choosing, writing or running tests",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Take the expected result from the requirement, not from what the code does now.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "A test copied from the code confirms its faults.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each expected value can be traced to a requirement."
+      },
+      "judgement": true
+    },
+    {
+      "n": 2,
+      "rule": "A repair comes with a test that fails without it.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "Without such a test nothing shows that the repair works or stays.",
+      "check": {
+        "by": "program",
+        "how": "Undo the repair and see the test fail."
+      },
+      "source": [
+        "google-looking-for",
+        "sre-testing"
+      ]
+    },
+    {
+      "n": 3,
+      "rule": "Never weaken, skip or delete a test to make it pass. If the test is wrong, say why and correct it in the open.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "A weakened test reports success for a product that fails.",
+      "check": {
+        "by": "program",
+        "how": "List removed or relaxed checks in the diff."
+      },
+      "source": [
+        "anthropic-harness"
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "Use the result as its user does: call it, open it, run it.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "All parts can pass while the whole does not work.",
+      "check": {
+        "by": "reviewer",
+        "how": "The evidence shows the real product, not only the test log."
+      },
+      "source": [
+        "anthropic-agents"
+      ]
+    },
+    {
+      "n": 5,
+      "rule": "An unstable test, whose result changes while the code does not, is itself broken: repair it.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "People stop believing a suite that cries wolf.",
+      "check": {
+        "by": "program",
+        "how": "Repeat the suite on one version and compare."
+      },
+      "source": [
+        "dora-test-automation"
+      ]
+    },
+    {
+      "n": 6,
+      "rule": "Run the tests of the changed part and its callers while working, the whole suite once on the final version. After a failure rerun what failed.",
+      "stage": "verify",
+      "tier": "scale",
+      "why": "Fast feedback keeps the work moving; the final run covers what was not foreseen.",
+      "check": {
+        "by": "program",
+        "how": "The final version has one complete run."
+      },
+      "source": [
+        "dora-test-automation"
+      ]
+    },
+    {
+      "n": 7,
+      "rule": "Prove that the tests catch the fault they are for: put the fault in and see them fail.",
+      "stage": "verify",
+      "tier": "risk",
+      "why": "A test that never failed has proved nothing.",
+      "check": {
+        "by": "program",
+        "how": "Keep the output of the failing run."
+      },
+      "judgement": true
+    }
+  ]
+}

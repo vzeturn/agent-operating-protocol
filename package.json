@@ -1,15 +1,17 @@
 {
   "name": "agent-operating-protocol",
-  "version": "0.3.0",
-  "description": "Agent Operating Protocol (AOP): an open standard for token-efficient, policy-as-code agent systems.",
+  "version": "0.202612.1",
+  "description": "Agent Operating Protocol (AOP): a small, sourced and testable set of working rules for AI agents that build software.",
   "license": "MIT",
   "type": "module",
   "private": true,
   "scripts": {
+    "build": "node validate.mjs --write",
     "test": "node validate.mjs"
   },
   "devDependencies": {
-    "ajv": "8.17.1"
+    "ajv": "8.17.1",
+    "gpt-tokenizer": "4.1.2"
   },
   "engines": {
     "node": ">=20"

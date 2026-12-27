@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/vzeturn/agent-operating-protocol/v0.202612.1/schemas/brief.schema.json",
+  "title": "AOP brief",
+  "description": "Work given to an agent. Same content as rule plan-4.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "goal",
+    "acceptance",
+    "out_of_scope",
+    "authority",
+    "limit"
+  ],
+  "properties": {
+    "goal": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The result, in one or two sentences."
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The reason, so that the worker can decide in unforeseen cases."
+    },
+    "acceptance": {
+      "type": "array",
+      "description": "Checks that end in pass or fail.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "run",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Short name, for example A1."
+          },
+          "run": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The command or the action."
+          },
+          "expect": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What must be seen."
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "start": {
+      "type": "array",
+      "description": "Files, pages or commands to begin with.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "out_of_scope": {
+      "type": "array",
+      "description": "What not to change. An empty list means that nothing is excluded.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "authority": {
+      "type": "array",
+      "description": "What the worker may do beyond reading and editing its own copy. An empty list means nothing more.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "At least one limit.",
+      "properties": {
+        "tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "money": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Amount and currency."
+        }
+      }
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional. The same key never starts the work twice."
+    }
+  }
+}

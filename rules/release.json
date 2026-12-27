@@ -1,0 +1,91 @@
+{
+  "trigger": "putting a change into use",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Release what was tested: one artefact, built by the pipeline from the main line, with its version on it.",
+      "stage": "release",
+      "tier": "base",
+      "why": "A second build may differ from the tested one.",
+      "check": {
+        "by": "program",
+        "how": "Compare the identity of the tested and the running artefact."
+      },
+      "source": [
+        "sre-build",
+        "slsa-build"
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "Release small changes soon after they are accepted.",
+      "stage": "release",
+      "tier": "base",
+      "why": "With few changes in a release the faulty one is found quickly.",
+      "check": {
+        "by": "program",
+        "how": "Measure the time from acceptance to use."
+      },
+      "source": [
+        "dora-small-batches",
+        "dora-2025"
+      ]
+    },
+    {
+      "n": 3,
+      "rule": "A low-risk change by a known procedure needs no approval of its own. Judge the others by their risk, in the review.",
+      "stage": "release",
+      "tier": "base",
+      "why": "Approval by an outside board slows delivery.",
+      "check": {
+        "by": "judgement",
+        "how": "The list of pre-approved procedures is written down."
+      },
+      "source": [
+        "change-types",
+        "dora-approval"
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "After the release, read the running version and use the changed function once.",
+      "stage": "release",
+      "tier": "base",
+      "why": "A release can report success and change nothing.",
+      "check": {
+        "by": "program",
+        "how": "The evidence holds the version and the result of one real use."
+      },
+      "judgement": true
+    },
+    {
+      "n": 5,
+      "rule": "Release in steps to a growing share of users. Fix beforehand the numbers that stop it and send it back.",
+      "stage": "release",
+      "tier": "scale",
+      "why": "A fault then reaches few users, and nobody argues about the threshold during it.",
+      "check": {
+        "by": "program",
+        "how": "Each step was compared with its numbers."
+      },
+      "source": [
+        "sre-canary",
+        "owasp-agentic"
+      ]
+    },
+    {
+      "n": 6,
+      "rule": "Test the way back before going forward. If there is none, say so and get authority that names the risk.",
+      "stage": "release",
+      "tier": "risk",
+      "why": "A way back that was never tried often fails when needed.",
+      "check": {
+        "by": "program",
+        "how": "The way back was run on a copy."
+      },
+      "source": [
+        "sre-canary"
+      ]
+    }
+  ]
+}

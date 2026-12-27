@@ -38,7 +38,7 @@ What a program can decide is a hook, a schema or a validator, not text. It costs
 
 ## Why the set is closed
 
-**Core: one rule for each way an agent fails whatever its discipline.** It acts beyond its authority; obeys text that is only data; states what it did not verify; stops before the work is accepted; uses too much or too little process; fills its context with what it does not need; repeats what already failed; or does not know which instruction wins. A new core rule needs a new way to fail, not a new example of one.
+**Core: one rule for each way an agent fails whatever its discipline.** It acts beyond its authority; obeys text that is only data; states what it did not verify; stops before the work is accepted; uses too much or too little process; fills its context with what it does not need; repeats what already failed; exposes secrets or personal data; or does not know which instruction wins. A new core rule needs a new way to fail, not a new example of one.
 
 **Modules: one per discipline in the life of a product.** The list has thirteen entries and changes only with a new generation.
 
@@ -61,8 +61,8 @@ What a program can decide is a hook, a schema or a validator, not text. It costs
 |---|---|
 | id | Module and number, never reused |
 | rule | One instruction an agent can follow; the only field that costs tokens |
-| when | The condition, if narrower than the module's trigger |
-| stage, tier | Its cell in the coverage matrix |
+| stage, tier | Its cell in the coverage matrix; the tier is also the condition under which the rule applies |
+| why | The fault it prevents, in one sentence |
 | check | A program, a reader's question, or "judgement" said openly |
 | source | A page that was opened and supports it, or a measurement; else marked as judgement |
 
@@ -79,7 +79,7 @@ Rules live in `rules/*.json`. The text agents load is generated from them, so te
 
 One agent may hold several roles in a small task. It never reviews its own work where a review is required.
 
-## How it changes
+## How a change comes in
 
 A remark, a fault or a wish is sorted first. The first row that fits decides.
 
@@ -93,7 +93,7 @@ A remark, a fault or a wish is sorted first. The first row that fits decides.
 
 Nothing is appended. Dates, quotations, names and incidents stay out of rule text: git and the changelog hold the history.
 
-**Removal test.** A rule stays only while taking it out makes the result of the task set worse. The benchmark runs this test; until it has run for a rule, the registry says "not yet measured".
+**Removal test.** A rule stays only while taking it out makes the result of the task set worse. The benchmark runs this test; it has not run yet, and [rationale.md](rationale.md) says so.
 
 ## Token cost is a design limit
 
@@ -101,4 +101,4 @@ Loaded text is byte-stable: no date, counter or state in it, so a prompt cache h
 
 ## What the validator enforces
 
-Limits per layer with a real tokenizer; unique ids; every field present; every cell filled or explained; no near-duplicate rules; no date, quotation, name of a person, host path or address in rule text; generated files equal to the registry; one version number everywhere.
+Limits per layer with a real tokenizer; unique ids; every field present; every cell filled or explained; no near-duplicate rules; no date, quotation, vendor or model name, path or address in rule text; generated files equal to the registry; examples that fit the schemas and faulty ones that are refused; working links between the pages; one version number everywhere. It cannot tell whether a rule is right: that is for a reader and the benchmark.

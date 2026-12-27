@@ -1,9 +1,0 @@
-{
-  "id": "d558f446ec87500da0e870f1f151ff649566834449e7d16bc9db70f1821f6b2f",
-  "key": "service.api.base_url",
-  "value": "https://api.example.com/v2",
-  "source": "service-registry",
-  "observed_at": "2026-12-01T00:00:00Z",
-  "expires_at": "2027-03-01T00:00:00Z",
-  "verify": "http GET https://api.example.com/v2/health"
-}

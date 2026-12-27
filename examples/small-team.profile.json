@@ -1,0 +1,34 @@
+{
+  "aop": "0.202612.1",
+  "principal": "Product lead; ask in the task tracker",
+  "authority": {
+    "alone": [
+      "branches, commits, merges after review",
+      "release of small changes",
+      "test environments"
+    ],
+    "ask": [
+      "new costs",
+      "deleting customer data",
+      "messages to customers",
+      "changes of access rights"
+    ]
+  },
+  "commands": {
+    "check": "make check",
+    "test": "make test",
+    "release": "make release",
+    "undo": "make rollback"
+  },
+  "review": [
+    "prices and taxes"
+  ],
+  "limits": {
+    "tokens_per_task": 400000,
+    "minutes_between_updates": 30
+  },
+  "people": "English, short sentences",
+  "stricter": [
+    "No release on Friday after 15:00"
+  ]
+}

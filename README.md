@@ -1,26 +1,56 @@
-# Agent Operating Protocol (AOP) v0.3
+# Agent Operating Protocol (AOP) 0.202612.1
 
-A vendor-neutral operating standard for systems of LLM agents: how instructions, policy, delegated work and context are layered so that agents are correct by construction and spend the fewest tokens and round trips per accepted task.
+Working rules for AI agents that build and run software. For any model, any tool and any team.
 
-**Why.** Measured on a real multi-agent deployment (7 days, 271,575 round trips): 67.8% of weighted cost was the always-loaded prefix replayed on every round trip, 18.6% output, 6.5% tool results carried in context, 3.3% rejected calls and retries. Rules written as prose and enforced after the call, whole records returned for one field, prose briefs and reports, and polling waits are the causes. AOP removes each by design.
+An agent loads one short text (under 500 tokens). It holds nine rules and a list of thirteen modules. The agent reads a module only when the work calls for it: `test` before testing, `data` before touching stored data, and so on.
 
-**Layers.**
+Each rule has a reason, a way to check it, and a link to its source, or the honest note "judgement". See [why each rule is here](docs/rationale.md).
 
-| | What | Rule of thumb |
-|---|---|---|
-| L0 | Constitution, <= 1024 bytes, always loaded | only what no guard can decide |
-| L1 | Policy as code: guards before every tool call | a rule a guard can decide never appears in a prompt |
-| L2 | TaskContract in, Report out (JSON Schema) | acceptance is runnable; budget and authority are data |
-| L3 | Context on demand: `fields`, `since`, handles, lazy typed tool APIs | nothing enters context before it is referenced |
+**Status.** The rules come from published practice. We have not yet shown that agents work better with them; the [benchmark](benchmark/README.md) for that is open and has not run yet. Until it has, this is generation 0.
 
-Plus: prefix and round-trip budgets, an admission-control scheduler (queue, never reject), single-source content-addressed facts with expiry, and four mandatory metrics with a ratchet.
+## Start in five minutes
 
-**Compatible with** AGENTS.md (the constitution can be the first section of AGENTS.md; nearest-file precedence is kept), MCP (guards in client or gateway, denials as `isError` tool results, projection as tool inputs, handles as resource links) and code-execution tool use ("code mode": generated typed APIs, results kept in the sandbox).
+In your project:
 
-**Files.** spec/spec-v0.md (normative, 56 numbered requirements, each with rationale and test) · spec/constitution.md (L0 text) · spec/tool-projection.md (L3 conventions) · conformance/ (levels, checklist, measurement, privacy scan, negative examples) · schemas/ (TaskContract, Report, Fact; JSON Schema 2020-12) · examples/ · validate.mjs.
+```sh
+git clone --depth 1 https://github.com/vzeturn/agent-operating-protocol /tmp/aop
+cp -r /tmp/aop/aop ./aop
+cat aop/AOP.md >> AGENTS.md
+```
 
-**Check.** `npm install && npm test` (runs `node validate.mjs` with ajv; zod >= 4 also works).
+That is all. Tools that read [AGENTS.md](https://agents.md) pick it up in the next session. If your tool reads another file, such as `CLAUDE.md` or a rules directory, add the text to that file instead.
 
-**Adopt in four steps.** 1) Put spec/constitution.md at the top of your AGENTS.md (or system prompt) and delete every prompt rule a guard can decide. 2) Move those rules into pre-call guards with allow/deny fixtures. 3) Delegate with TaskContracts and accept only Reports. 4) Add `fields`/`since`/handles to your read tools and publish the four metrics with a ratchet.
+**See that it works.** Start a new session and ask: "Which aop file do you read before you change the database, and what does it say about backups?" The agent should open `aop/data.md` and answer that a backup must be restored elsewhere and read before a step that cannot be undone.
+
+**Then add what is yours**, in the same file below the AOP text: what agents may do alone, what needs your yes, and the commands for check, test, release and undo. The [example profile](examples/small-team.profile.json) shows all of it on one page. Without a profile agents follow the core and ask before anything that cannot be undone, costs money or reaches outsiders.
+
+**To remove it**, delete the text and the directory.
+
+## What changes: one example
+
+You write: "The invoice total is wrong when there is no discount."
+
+1. The agent reads `aop/scope.md`. It writes down the result and three checks, and sizes the work as small. Because an invoice is about money, an independent review is needed all the same.
+2. It reads `aop/code.md` and `aop/test.md`. It finds the cause, looks for the same fault elsewhere and finds it in the credit note. It adds a test that fails without the repair.
+3. A second agent that did not write the change reads `aop/review.md` and tries to break it.
+4. You get a short report: what is true now, what was seen for each check, and one open question about old invoices.
+
+The [brief](examples/invoice.brief.json) and the [report](examples/invoice.report.json) of this example are in the repository.
+
+## Which part is for whom
+
+| You want to | Read |
+|---|---|
+| use the rules | `aop/AOP.md`, nothing else |
+| know why a rule exists | [docs/rationale.md](docs/rationale.md) |
+| see what is covered, by stage and risk | [docs/coverage.md](docs/coverage.md) |
+| build tools around agents | [docs/runtime.md](docs/runtime.md) |
+| compare with other rule sets | [docs/alternatives.md](docs/alternatives.md) |
+| understand or change the structure | [docs/architecture.md](docs/architecture.md), [CONTRIBUTING.md](CONTRIBUTING.md) |
+| come from 0.1 or 0.3 | [docs/migration.md](docs/migration.md) |
+
+## Check this repository
+
+`npm install && npm test` needs Node 20 or later. It checks the form of each rule, the token limits, the coverage, the examples and that one version stands everywhere.
 
 License: MIT.

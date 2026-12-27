@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/vzeturn/agent-operating-protocol/v0.202612.1/schemas/profile.schema.json",
+  "title": "AOP profile",
+  "description": "What is true for one team in all its projects. A profile may be stricter than the core, never looser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aop",
+    "principal",
+    "authority",
+    "commands"
+  ],
+  "properties": {
+    "aop": {
+      "const": "0.202612.1"
+    },
+    "principal": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Role that decides, and where to ask."
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alone",
+        "ask"
+      ],
+      "properties": {
+        "alone": {
+          "type": "array",
+          "description": "What agents do without asking.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ask": {
+          "type": "array",
+          "description": "What needs a yes that names it.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "description": "Names and commands, for example check, test, release, undo.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "review": {
+      "type": "array",
+      "description": "What always gets an independent review here, beyond the core.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limits": {
+      "type": "object",
+      "description": "Values, for example tokens per task.",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number"
+        ]
+      }
+    },
+    "people": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Language and tone for people."
+    },
+    "stricter": {
+      "type": "array",
+      "description": "Rules that are stricter here.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "trigger": "running systems, alerts and incidents",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Alert on what users notice, and only when somebody can act on it.",
+      "stage": "operate",
+      "tier": "base",
+      "why": "Alerts nobody can act on teach people to ignore alerts.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each alert has an action; count the alerts without one."
+      },
+      "source": [
+        "sre-monitoring"
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "Log enough to explain a failure: time, version, request, result.",
+      "stage": "operate",
+      "tier": "base",
+      "why": "A failure without a trace has to happen twice.",
+      "check": {
+        "by": "program",
+        "how": "Explain a planted failure from the logs alone."
+      },
+      "judgement": true
+    },
+    {
+      "n": 3,
+      "rule": "Turn a task done by hand for the third time into a program.",
+      "stage": "operate",
+      "tier": "base",
+      "why": "Manual work grows with use and leaves no time for repair.",
+      "check": {
+        "by": "judgement",
+        "how": "Count repeated manual tasks."
+      },
+      "source": [
+        "sre-toil"
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "One person or agent leads an incident and keeps one live record of what is known, done and next.",
+      "stage": "operate",
+      "tier": "scale",
+      "why": "Without a lead, two people change the same thing.",
+      "check": {
+        "by": "reviewer",
+        "how": "The record has one lead and times."
+      },
+      "source": [
+        "sre-incidents"
+      ]
+    },
+    {
+      "n": 5,
+      "rule": "In an incident restore the service first and look for the cause second. Keep the evidence.",
+      "stage": "operate",
+      "tier": "risk",
+      "why": "Users suffer from the outage, not from the cause.",
+      "check": {
+        "by": "reviewer",
+        "how": "The time of restoring precedes the time of the final repair."
+      },
+      "source": [
+        "sre-troubleshooting"
+      ]
+    },
+    {
+      "n": 6,
+      "rule": "Read production by default. To change it, make one change at a time, look at the effect and record it.",
+      "stage": "operate",
+      "tier": "risk",
+      "why": "After two changes at once nobody knows which one worked.",
+      "check": {
+        "by": "program",
+        "how": "The log shows one change per observation."
+      },
+      "judgement": true
+    },
+    {
+      "n": 7,
+      "rule": "Agree how much failure is acceptable. When it is used up, release only repairs until it recovers.",
+      "stage": "operate",
+      "tier": "risk",
+      "why": "The number decides between speed and stability without a debate.",
+      "check": {
+        "by": "program",
+        "how": "Compare releases with the budget at that time."
+      },
+      "source": [
+        "sre-error-budget"
+      ]
+    }
+  ]
+}

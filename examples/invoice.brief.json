@@ -1,0 +1,33 @@
+{
+  "goal": "The invoice total is correct when a line has no discount.",
+  "why": "Customers see a total of zero and call support.",
+  "acceptance": [
+    {
+      "id": "A1",
+      "run": "the test suite of the invoice module",
+      "expect": "all pass, with a new test for a line without a discount"
+    },
+    {
+      "id": "A2",
+      "run": "undo the repair and run the new test",
+      "expect": "it fails"
+    },
+    {
+      "id": "A3",
+      "run": "open an invoice with one such line in the test system",
+      "expect": "the total equals price times quantity"
+    }
+  ],
+  "start": [
+    "src/invoice/total"
+  ],
+  "out_of_scope": [
+    "the layout of the invoice"
+  ],
+  "authority": [
+    "push a branch"
+  ],
+  "limit": {
+    "minutes": 30
+  }
+}

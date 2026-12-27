@@ -1,0 +1,27 @@
+{
+  "aop": "0.202612.1",
+  "status": "partial",
+  "version": "commit 9be0d11",
+  "result": "The new column is filled on the copy. Production is unchanged.",
+  "evidence": [
+    {
+      "check": "A1",
+      "outcome": "pass",
+      "seen": "rehearsal on a copy: 2,100,000 rows in 4 minutes, no lock over 1 second"
+    },
+    {
+      "check": "A2",
+      "outcome": "fail",
+      "seen": "the sum differs by 3 rows"
+    }
+  ],
+  "not_checked": [
+    {
+      "check": "A3",
+      "why": "The release waits for A2. Risk: none, nothing was changed."
+    }
+  ],
+  "open": [
+    "Find the reason for the 3 rows."
+  ]
+}

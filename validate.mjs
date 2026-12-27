@@ -1,98 +1,210 @@
 #!/usr/bin/env node
-// AOP v0 conformance check for this document set (zero network, read-only).
-//   node validate.mjs [base-dir]
-// 1. every schemas/*.schema.json compiles; 2. examples/*.<kind>.json validate against schemas/<kind>.schema.json;
-// 3. every negative example (conformance/invalid or examples/invalid) is rejected; 4. constitution.md <= 1024 bytes;
-// 5. fact ids equal sha256 of the canonical JSON without id; 6. every spec requirement has Rationale and Test lines.
-// Engine: ajv (draft 2020-12) when installed, else zod >= 4 (z.fromJSONSchema). Exit 0 = all pass.
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+// Checks this repository, and with --write regenerates what is generated. Zero network.
+//   node validate.mjs           exit 0 = all pass
+//   node validate.mjs --write   write aop/*.md, docs/coverage.md and docs/rationale.md from rules/, then check
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const base = process.argv[2] ?? dirname(fileURLToPath(import.meta.url));
-const KINDS = { contract: 'task-contract', report: 'report', fact: 'fact' };
+const base = dirname(fileURLToPath(import.meta.url));
+const at = (p) => join(base, p);
+const read = (p) => readFileSync(at(p), 'utf8');
+const json = (p) => JSON.parse(read(p));
 const failures = [];
 let passed = 0;
-const ok = (cond, msg) => { if (cond) passed++; else failures.push(msg); };
-const first = (...paths) => paths.map((p) => join(base, p)).find((p) => existsSync(p));
-const readJson = (p) => JSON.parse(readFileSync(p, 'utf8'));
-const jsonFiles = (dir) => (dir && existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : []);
+const ok = (cond, msg) => (cond ? passed++ : failures.push(msg));
 
-async function loadEngine() {
-  try {
-    const { default: Ajv2020 } = await import('ajv/dist/2020.js');
-    const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false, keywords: ['x-fix'] });
-    return { name: 'ajv', compile: (s) => { const v = ajv.compile(s); return (d) => (v(d) ? null : ajv.errorsText(v.errors)); } };
-  } catch (e) {
-    if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e;
-  }
-  const { z } = await import('zod');
-  if (typeof z.fromJSONSchema !== 'function') throw new Error('zod >= 4 with fromJSONSchema, or ajv, is required');
-  return { name: 'zod', compile: (s) => { const t = z.fromJSONSchema(s); return (d) => { const r = t.safeParse(d); return r.success ? null : r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '); }; } };
+const STAGES = ['define', 'plan', 'design', 'build', 'verify', 'release', 'operate', 'learn'];
+const TIERS = {
+  base: 'Always',
+  scale: 'With several parts or agents',
+  risk: 'When a fault is costly or cannot be undone',
+};
+const MODULES = [
+  'scope', 'plan', 'architecture', 'code', 'test', 'review', 'security',
+  'data', 'release', 'operate', 'cost', 'people', 'learn',
+];
+const LIMIT = { core: 500, module: 600, profile: 300 };
+const CHECKED_BY = ['program', 'reviewer', 'judgement'];
+const SIMILAR = 0.5; // share of common content words above which two rules count as the same rule
+
+// ---------- registry ----------
+const version = json('package.json').version;
+const core = json('rules/core.json');
+const modules = MODULES.map((id) => ({ id, ...json(`rules/${id}.json`) }));
+const sources = json('rules/sources.json');
+const gaps = json('rules/gaps.json');
+const groups = [{ id: 'core', rules: core.rules }, ...modules];
+const all = groups.flatMap((g) => g.rules.map((r) => ({ ...r, id: `${g.id}-${r.n}`, group: g.id })));
+
+// ---------- rendering ----------
+function renderCore() {
+  const rules = core.rules.map((r) => `${r.n}. ${r.rule}`).join('\n');
+  const index = modules.map((m) => `- ${m.id}: ${m.trigger}`).join('\n');
+  return `# Agent Operating Protocol ${version}\n\n${rules}\n\n${core.index_intro}\n${index}\n`;
 }
-
-const canonical = (v) => Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
-  : v && typeof v === 'object' ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`
-  : JSON.stringify(v);
-export const factId = (fact) => { const { id: _id, ...rest } = fact; return createHash('sha256').update(canonical(rest)).digest('hex'); };
-
-const engine = await loadEngine();
-const schemaDir = join(base, 'schemas');
-const validators = {};
-for (const [suffix, name] of Object.entries(KINDS)) {
-  const p = join(schemaDir, `${name}.schema.json`);
-  ok(existsSync(p), `missing schema ${p}`);
-  if (existsSync(p)) validators[suffix] = engine.compile(readJson(p));
-}
-const kindOf = (f) => Object.keys(KINDS).find((k) => f.endsWith(`.${k}.json`));
-
-const exDir = join(base, 'examples');
-for (const f of jsonFiles(exDir)) {
-  const k = kindOf(f);
-  ok(k, `${f}: name must end in .contract.json, .report.json or .fact.json`);
-  if (!k) continue;
-  const doc = readJson(join(exDir, f));
-  const err = validators[k](doc);
-  ok(err === null, `examples/${f} should be valid: ${err}`);
-  if (k === 'fact') ok(doc.id === factId(doc), `examples/${f}: id ${doc.id} != sha256 ${factId(doc)}`);
-}
-const negDir = first('conformance/invalid', 'examples/invalid');
-const negatives = jsonFiles(negDir);
-ok(negatives.length > 0, 'no negative examples found');
-for (const f of negatives) {
-  const k = kindOf(f);
-  ok(k, `${f}: name must end in .contract.json, .report.json or .fact.json`);
-  if (k) ok(validators[k](readJson(join(negDir, f))) !== null, `${f} should be rejected but validated`);
-}
-
-const constitution = first('constitution.md', 'spec/constitution.md');
-ok(constitution, 'constitution.md not found');
-if (constitution) {
-  const size = readFileSync(constitution).length;
-  ok(size <= 1024, `constitution.md is ${size} bytes (limit 1024)`);
-}
-
-const spec = first('spec-v0.md', 'spec/spec-v0.md');
-ok(spec, 'spec-v0.md not found');
-if (spec) {
-  const lines = readFileSync(spec, 'utf8').split('\n');
-  const ids = new Set();
-  lines.forEach((l, i) => {
-    const m = l.match(/^\*\*(AOP-[A-Z0-9]+-\d+)\*\*/);
-    if (!m) return;
-    ok(!ids.has(m[1]), `${m[1]} defined twice`);
-    ids.add(m[1]);
-    const end = lines.findIndex((x, j) => j > i && /^(\*\*AOP-|## )/.test(x));
-    const body = lines.slice(i + 1, end === -1 ? undefined : end);
-    ok(body.some((x) => /^Rationale: \S/.test(x)) && body.some((x) => /^Test: \S/.test(x)), `${m[1]} needs Rationale and Test lines`);
+function renderModule(m) {
+  const parts = Object.entries(TIERS).map(([t, title]) => {
+    const rs = m.rules.filter((r) => r.tier === t);
+    return rs.length ? `${title}:\n${rs.map((r) => `${r.n}. ${r.rule}`).join('\n')}` : '';
   });
-  ok(ids.size >= 30, `only ${ids.size} requirements found`);
+  return `# ${m.id}\n\n${parts.filter(Boolean).join('\n\n')}\n`;
+}
+const cell = (s, t) => all.filter((r) => r.group !== 'core' && r.stage === s && r.tier === t);
+function renderCoverage() {
+  const row = (s) => {
+    const tds = Object.keys(TIERS).map(
+      (t) => cell(s, t).map((r) => r.id).join(', ') || `none: ${gaps[`${s}/${t}`]}`,
+    );
+    return `| ${s} | ${tds.join(' | ')} |`;
+  };
+  return `# Coverage
+
+Generated by \`npm run build\` from \`rules/\`. Each module rule stands in one cell: the stage where it acts, and what makes it apply. The core applies to every cell.
+
+| Stage | Any change | Several parts or agents | Costly or irreversible fault |
+|---|---|---|---|
+${STAGES.map(row).join('\n')}
+`;
+}
+function renderRationale() {
+  const line = (r) => {
+    const src = (r.source ?? []).map((s) => `[${sources[s]?.title}](${sources[s]?.url})`).join('; ');
+    return `| ${r.id} | ${r.why} | ${r.check.by}: ${r.check.how} | ${src || 'judgement'} |`;
+  };
+  const block = (g) =>
+    `## ${g.id}\n\n| Rule | Why | Check | Source |\n|---|---|---|---|\n${all.filter((r) => r.group === g.id).map(line).join('\n')}\n`;
+  return `# Why each rule is here
+
+Generated by \`npm run build\`. For people: agents never load this file. The wording of a rule stands only in \`aop/\`. "Judgement" as a source means that no published source or measurement supports the rule yet. No rule has passed the removal test yet; see [the benchmark](../benchmark/README.md).
+
+${groups.map(block).join('\n')}`;
+}
+const generated = {
+  'aop/AOP.md': renderCore(),
+  ...Object.fromEntries(modules.map((m) => [`aop/${m.id}.md`, renderModule(m)])),
+  'docs/coverage.md': renderCoverage(),
+  'docs/rationale.md': renderRationale(),
+};
+if (process.argv.includes('--write')) {
+  for (const [p, text] of Object.entries(generated)) {
+    mkdirSync(dirname(at(p)), { recursive: true });
+    writeFileSync(at(p), text);
+  }
+}
+for (const [p, text] of Object.entries(generated)) {
+  ok(existsSync(at(p)) && read(p) === text, `${p} differs from rules/: run npm run build`);
+}
+const expected = new Set([...MODULES.map((m) => `${m}.md`), 'AOP.md']);
+for (const f of readdirSync(at('aop'))) ok(expected.has(f), `aop/${f} is not one of the modules`);
+
+// ---------- one form ----------
+const known = new Set([...MODULES, 'core', 'sources', 'gaps'].map((x) => `${x}.json`));
+for (const f of readdirSync(at('rules'))) ok(known.has(f), `rules/${f}: the list of modules is closed`);
+for (const g of groups) {
+  ok(g.rules.every((r, i) => r.n === i + 1), `${g.id}: rules must be numbered 1, 2, 3 in order`);
+  const order = g.rules.map((r) => Object.keys(TIERS).indexOf(r.tier));
+  if (g.id !== 'core') ok(order.every((x, i) => !i || x >= order[i - 1]), `${g.id}: order the rules base, scale, risk`);
+}
+for (const r of all) {
+  ok(r.rule && r.why && r.check?.how, `${r.id} needs rule, why and check.how`);
+  ok(CHECKED_BY.includes(r.check?.by), `${r.id}: check.by must be one of ${CHECKED_BY.join(', ')}`);
+  if (r.group !== 'core') {
+    ok(STAGES.includes(r.stage), `${r.id}: unknown stage ${r.stage}`);
+    ok(r.tier in TIERS, `${r.id}: unknown tier ${r.tier}`);
+  }
+  ok(r.source?.length || r.judgement === true, `${r.id}: give a source or "judgement": true`);
+  for (const s of r.source ?? []) ok(sources[s], `${r.id}: unknown source ${s}`);
+}
+const used = new Set(all.flatMap((r) => r.source ?? []));
+for (const [id, s] of Object.entries(sources)) {
+  ok(s.title && /^https:\/\//.test(s.url) && s.quote, `source ${id} needs title, https url and quote`);
+  ok(used.has(id), `source ${id} supports no rule: remove it`);
+}
+
+// ---------- coverage ----------
+for (const s of STAGES) for (const t of Object.keys(TIERS)) {
+  const n = cell(s, t).length;
+  ok(n > 0 || gaps[`${s}/${t}`], `coverage: ${s}/${t} is empty; add a rule or a reason in rules/gaps.json`);
+  ok(!(n > 0 && gaps[`${s}/${t}`]), `coverage: ${s}/${t} is filled; remove its reason from rules/gaps.json`);
+}
+
+// ---------- no two rules saying the same ----------
+const STOP = new Set('about after also and any are before but can cannot does each else every for from has have into its more must not one only other out over same than that the their them then there they this those what when where which while who will with without you your'.split(' '));
+const words = (t) => new Set((t.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !STOP.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, '')));
+const bags = all.map((r) => [r.id, words(r.rule)]);
+bags.forEach(([a, x], i) => bags.slice(i + 1).forEach(([b, y]) => {
+  const common = [...x].filter((w) => y.has(w)).length;
+  const share = common / Math.min(x.size, y.size);
+  ok(share <= SIMILAR, `${a} and ${b} share ${Math.round(share * 100)}% of their words: merge them`);
+}));
+
+// ---------- neutral, undated text ----------
+const FORBIDDEN = [
+  [/\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/, 'a date'],
+  [/["\u201c\u201d]/, 'a quotation'],
+  [/\/(Users|home)\/|[A-Z]:\\\\|\b(\d{1,3}\.){3}\d{1,3}\b|[\w.+-]+@[\w-]+\.\w+/, 'a path, address or account'],
+  [/\b(claude|gpt|gemini|codex|copilot|cursor|openai|anthropic|google|typescript|python|rust|golang)\b/i, 'a vendor, model or language'],
+];
+const loaded = [...all.map((r) => [r.id, r.rule]), ...modules.map((m) => [`${m.id} trigger`, m.trigger])];
+for (const [id, text] of loaded) for (const [re, what] of FORBIDDEN) ok(!re.test(text), `${id} contains ${what}`);
+
+// ---------- token limits, measured with a real tokenizer ----------
+let encode = null;
+try { ({ encode } = await import('gpt-tokenizer/encoding/o200k_base')); } catch { /* reported below */ }
+ok(encode, 'gpt-tokenizer is not installed: run npm install');
+const sizes = {};
+if (encode) {
+  for (const [p, text] of Object.entries(generated)) {
+    if (!p.startsWith('aop/')) continue;
+    const limit = p === 'aop/AOP.md' ? LIMIT.core : LIMIT.module;
+    sizes[p] = encode(text).length;
+    ok(sizes[p] <= limit, `${p} is ${sizes[p]} tokens (limit ${limit})`);
+  }
+}
+
+// ---------- one version ----------
+const mentions = { 'README.md': /AOP\) (\S+)/, 'CHANGELOG.md': /^## (\S+)/m, 'docs/runtime.md': /^Version (\S+)/m };
+for (const [p, re] of Object.entries(mentions)) {
+  ok(read(p).match(re)?.[1] === version, `${p} names version ${read(p).match(re)?.[1]}, package.json ${version}`);
+}
+
+// ---------- schemas and examples ----------
+const { default: Ajv2020 } = await import('ajv/dist/2020.js');
+const ajv = new Ajv2020({ allErrors: true, strict: true, strictTypes: false, strictRequired: false });
+const validators = {};
+for (const f of readdirSync(at('schemas'))) {
+  const kind = f.replace('.schema.json', '');
+  const schema = json(`schemas/${f}`);
+  ok(schema.$id?.includes(`/v${version}/`), `schemas/${f}: $id must contain /v${version}/`);
+  try { validators[kind] = ajv.compile(schema); passed++; } catch (e) { failures.push(`schemas/${f}: ${e.message}`); }
+}
+for (const [dir, want] of [['examples', true], ['conformance/invalid', false]]) {
+  const files = readdirSync(at(dir)).filter((f) => f.endsWith('.json'));
+  ok(files.length > 0, `${dir} has no JSON files`);
+  for (const f of files) {
+    const v = validators[f.split('.').at(-2)];
+    if (!v) { failures.push(`${dir}/${f}: name must end in .<schema>.json`); continue; }
+    ok(v(json(`${dir}/${f}`)) === want, `${dir}/${f} should be ${want ? 'valid: ' + ajv.errorsText(v.errors) : 'rejected'}`);
+  }
+}
+const exampleProfile = 'examples/small-team.profile.json';
+if (encode) {
+  const n = encode(read(exampleProfile)).length;
+  ok(n <= LIMIT.profile, `${exampleProfile} is ${n} tokens (limit ${LIMIT.profile})`);
+}
+
+// ---------- links between files ----------
+const mdFiles = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'benchmark/README.md',
+  ...readdirSync(at('docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)];
+for (const p of mdFiles) for (const [, href] of read(p).matchAll(/\]\((?!https?:|#)([^)#]+)[^)]*\)/g)) {
+  ok(existsSync(join(dirname(at(p)), href)), `${p} links to ${href}, which does not exist`);
 }
 
 if (failures.length) {
-  console.error(`AOP validate (${engine.name}): ${failures.length} failed, ${passed} passed`);
+  console.error(`AOP ${version}: ${failures.length} failed, ${passed} passed`);
   for (const f of failures) console.error(`  FAIL ${f}`);
   process.exit(1);
 }
-console.log(`AOP validate (${engine.name}): ${passed} checks passed`);
+const mod = Object.entries(sizes).filter(([p]) => p !== 'aop/AOP.md').map(([, n]) => n);
+console.log(`AOP ${version}: ${passed} checks passed; always loaded ${sizes['aop/AOP.md']} tokens, modules ${Math.min(...mod)} to ${Math.max(...mod)}, ${all.length} rules`);

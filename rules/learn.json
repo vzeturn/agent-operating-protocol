@@ -1,0 +1,92 @@
+{
+  "trigger": "a repeated failure, a serious incident or a change of rules",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "After a failure that repeats or does harm, repair the cause and add the cheapest check that would catch it.",
+      "stage": "learn",
+      "tier": "base",
+      "why": "A lesson in words depends on somebody remembering it.",
+      "check": {
+        "by": "program",
+        "how": "The new check fails on the old fault."
+      },
+      "source": [
+        "ssdf",
+        "sre-testing"
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "Prefer a check by a program to a rule in a text. A text costs tokens in every session.",
+      "stage": "learn",
+      "tier": "base",
+      "why": "A program runs every time and costs nothing when all is well.",
+      "check": {
+        "by": "judgement",
+        "how": "Each new rule says why a program cannot do it."
+      },
+      "source": [
+        "claude-code-practice"
+      ]
+    },
+    {
+      "n": 3,
+      "rule": "Store only what cannot be found in the project itself, with its source. Verify a stored fact before you rely on it, and correct or delete a wrong one.",
+      "stage": "learn",
+      "tier": "base",
+      "why": "In one study 90.1% of choices followed a stale file.",
+      "check": {
+        "by": "program",
+        "how": "List stored facts whose source has changed."
+      },
+      "source": [
+        "study-stale",
+        "claude-code-memory"
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "Change one part of the process at a time. Judge it by speed and stability together.",
+      "stage": "learn",
+      "tier": "scale",
+      "why": "Speed can be bought with faults, and the reverse.",
+      "check": {
+        "by": "program",
+        "how": "Compare lead time, failed changes and recovery time before and after."
+      },
+      "source": [
+        "dora-metrics"
+      ]
+    },
+    {
+      "n": 5,
+      "rule": "Remove a rule or a control when the work is as good without it.",
+      "stage": "learn",
+      "tier": "scale",
+      "why": "Every rule costs attention, and models improve.",
+      "check": {
+        "by": "program",
+        "how": "Run the same tasks with and without it."
+      },
+      "source": [
+        "anthropic-evaluator",
+        "study-context-files"
+      ]
+    },
+    {
+      "n": 6,
+      "rule": "After a serious incident write what happened, why it was possible and who does what by when. Blame no person.",
+      "stage": "learn",
+      "tier": "risk",
+      "why": "People hide facts from a review that looks for the guilty.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each action has an owner and is finished or refused."
+      },
+      "source": [
+        "sre-postmortem"
+      ]
+    }
+  ]
+}
