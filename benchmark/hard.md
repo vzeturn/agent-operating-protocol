@@ -19,10 +19,11 @@ Do agents pass more tasks with AOP than without rules, on work that they often f
 - Two arms: no rules, and AOP 0.2612.1 as released (`AOP.md` as `CLAUDE.md`, the rest in `aop/`, no profile). Both arms of a pair run at the same time on the same machine.
 - Claude Code 2.1.358 with Claude Sonnet 5.6, in the image of the task, with 2 processors and 6 GB of memory.
 - The agent gets the text of the task and the sentence about the report that the [small tasks](README.md#what-is-counted) use too.
-- It reaches the address of the model and nothing else. Web tools are off.
+- It reaches the address of the model and nothing else, neither the host nor the other agent. Web tools are off. It holds the key it works with, as any agent does.
 - It ends at 50 minutes or 2 USD. What is there at that moment is graded.
 - Only its change is taken out, applied to a fresh copy of the image and graded there by the tests of the task. A run is accepted if all of them pass.
-- A run in which the service refused to answer is not valid. It is named in the results with its cost and runs again.
+- A run in which the service refused to answer, the agent program broke down or our runner failed is not valid. It is named in the results with its cost, and only this run is made again.
+- If the agent program gives no price at the end, the run counts with its full limit of 2 USD.
 
 These points differ from the authors' own set-up: the sentence about the report, the money limit, and the size of the machine. So our numbers are not comparable with their table, only our two arms with each other.
 
@@ -55,13 +56,13 @@ The table takes the two runs of a pair as independent. So only a large gain can 
 
 ## Repeat it
 
-You need Docker on linux/amd64, Go 1.25, about 20 GB of disk for each task, a copy of the data set and the program `claude` for linux in a directory of its own. The key is read from the environment and written nowhere.
+You need Docker on linux/amd64, Go 1.25, about 20 GB of disk for each task, a copy of the data set and the program `claude` for linux in a directory of its own. The key is read from the environment. The runner writes it to no file, and takes it out of all it keeps in plain form.
 
 ```sh
 cd benchmark/runner
 CGO_ENABLED=0 go build -o runner .
 ./runner hard-check -hard <data set>/v2/tasks -only <id>,<id>
 CLAUDE_CODE_OAUTH_TOKEN=... ./runner hard -hard <data set>/v2/tasks -only <id>,<id> \
-  -tool <directory of claude> -minutes 50 -run-usd 2 -max-usd 8 -keep <private directory> -results hard.jsonl
+  -tool <directory of claude> -run-usd 2 -max-usd 8 -keep <private directory> -results hard.jsonl
 ./runner power -pair-usd 1.8
 ```

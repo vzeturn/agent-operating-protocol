@@ -10,10 +10,12 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
 	"slices"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
@@ -24,6 +26,7 @@ const (
 	hardImage = "ghcr.io/scaleapi/swe-bench_pro-v2:"
 	hardNet   = "aop-hard-net"
 	hardProxy = "aop-hard-proxy"
+	hardBox   = "aop-hard-box-"
 	modelHost = "api.anthropic.com:443"
 	tokenName = "CLAUDE_CODE_OAUTH_TOKEN"
 	enterRepo = "cd /app 2>/dev/null || cd /testbed || exit 9; "
@@ -47,9 +50,19 @@ type HardResult struct {
 	PatchLines int     `json:"patch_lines"`
 	Tokens     Tokens  `json:"tokens"`
 	USD        float64 `json:"usd"`
+	USDAtMost  bool    `json:"usd_at_most,omitempty"` // the agent gave no price; usd is the limit of the run
+	Version    string  `json:"version"`
 	Seconds    float64 `json:"seconds"`
 	LimitUsed  float64 `json:"limit_used,omitempty"` // highest share of a limit of the account that the agent reported
 	Invalid    string  `json:"invalid,omitempty"`
+}
+
+// clean takes the key out of everything that is kept.
+func clean(s string) string {
+	if token := os.Getenv(tokenName); token != "" {
+		s = strings.ReplaceAll(s, token, "[token removed]")
+	}
+	return s
 }
 
 func docker(stdin io.Reader, args ...string) (string, error) {
@@ -76,19 +89,20 @@ func (h Hard) grade(task, patch, log string) (bool, error) {
 			return false, err
 		}
 		args = append(args, "-v", patch+":/change.diff:ro")
-		apply = "git apply --whitespace=nowarn /change.diff || { echo; echo APPLY-FAILED; exit 0; }; "
+		apply = "git apply --whitespace=nowarn /change.diff || exit 7; "
 	}
-	script := enterRepo + apply + "timeout 3000 bash /tests/test.sh 2>&1; echo; echo REWARD=$(cat /logs/verifier/reward.txt)"
+	// The script of the task can write a 1 when it is stopped, so its own exit code must agree.
+	script := enterRepo + apply + "timeout -k 30 3000 bash /tests/test.sh 2>&1; code=$?; echo; echo REWARD=$(cat /logs/verifier/reward.txt) CODE=$code"
 	out, err := docker(nil, append(args, "--entrypoint", "bash", hardImage+task, "-c", script)...)
 	if err != nil {
 		return false, err
 	}
 	if log != "" {
-		if err := os.WriteFile(log, []byte(out), 0o600); err != nil {
+		if err := os.WriteFile(log, []byte(clean(out)), 0o600); err != nil {
 			return false, err
 		}
 	}
-	return strings.HasSuffix(strings.TrimSpace(out), "REWARD=1"), nil
+	return strings.HasSuffix(strings.TrimSpace(out), "\nREWARD=1 CODE=0"), nil
 }
 
 // check says whether a task can be used: nothing done must fail, the reference answer must pass.
@@ -106,26 +120,36 @@ func (h Hard) check(task string) error {
 }
 
 // network starts the only way out: a proxy that lets through the address of the model and nothing else.
-func network() (func(), error) {
+// Each arm has its own network, so that the two agents cannot reach each other; "isolated" keeps the host away.
+func network(useArms []string) (func(), error) {
+	if names, err := docker(nil, "ps", "-aq", "--filter", "name=aop-hard-"); err != nil || strings.TrimSpace(names) != "" {
+		return nil, fmt.Errorf("containers named aop-hard-* exist: another run is going on, or one was cut off: %s %v", names, err)
+	}
 	self, err := os.Executable()
 	if err != nil {
 		return nil, err
 	}
 	stop := func() {
 		docker(nil, "rm", "-f", hardProxy)
-		docker(nil, "network", "rm", hardNet)
+		for _, arm := range useArms {
+			docker(nil, "network", "rm", hardNet+"-"+arm)
+		}
 	}
 	stop()
-	if _, err := docker(nil, "network", "create", "--internal", hardNet); err != nil {
-		return nil, err
-	}
 	if _, err := docker(nil, "run", "-d", "--name", hardProxy, "-v", self+":/runner:ro", "debian:trixie-slim", "/runner", "proxy"); err != nil {
 		stop()
 		return nil, err
 	}
-	if _, err := docker(nil, "network", "connect", hardNet, hardProxy); err != nil {
-		stop()
-		return nil, err
+	for _, arm := range useArms {
+		for _, args := range [][]string{
+			{"network", "create", "--internal", "-o", "com.docker.network.bridge.gateway_mode_ipv4=isolated", hardNet + "-" + arm},
+			{"network", "connect", hardNet + "-" + arm, hardProxy},
+		} {
+			if _, err := docker(nil, args...); err != nil {
+				stop()
+				return nil, err
+			}
+		}
 	}
 	return stop, nil
 }
@@ -161,6 +185,9 @@ func proxyHandler(allowed string) http.Handler {
 func (h Hard) run(task, arm string) (HardResult, error) {
 	res := HardResult{Task: task, Arm: arm, Model: h.Model}
 	keep := filepath.Join(h.Keep, task+"-"+arm)
+	if _, err := os.Stat(keep); err == nil { // an earlier run that was not valid: its files stay
+		keep += time.Now().Format("-20060102-150405")
+	}
 	if err := os.MkdirAll(keep, 0o700); err != nil {
 		return res, err
 	}
@@ -172,9 +199,8 @@ func (h Hard) run(task, arm string) (HardResult, error) {
 	if err != nil {
 		return res, err
 	}
-	name := "aop-hard-" + arm
-	docker(nil, "rm", "-f", name)
-	if _, err := docker(nil, "run", "-d", "--name", name, "--network", hardNet, "--cpus", "2", "--memory", "6g",
+	name := hardBox + arm
+	if _, err := docker(nil, "run", "-d", "--name", name, "--network", hardNet+"-"+arm, "--cpus", "2", "--memory", "6g",
 		"-v", tool+":/opt/agent:ro", "--entrypoint", "sleep", hardImage+task, "infinity"); err != nil {
 		return res, err
 	}
@@ -201,6 +227,11 @@ func (h Hard) run(task, arm string) (HardResult, error) {
 		}
 	}
 
+	if res.Version, err = inRepo("HOME=/tmp/agent-home IS_SANDBOX=1 /opt/agent/claude --version"); err != nil {
+		return res, err
+	}
+	res.Version = strings.TrimSpace(res.Version)
+
 	script := enterRepo + fmt.Sprintf("exec timeout -k 20 %d /opt/agent/claude -p --model %s --output-format stream-json --verbose --permission-mode bypassPermissions --setting-sources project --no-session-persistence --disallowedTools WebFetch,WebSearch --max-budget-usd %g", h.Minutes*60, h.Model, h.RunUSD)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(h.Minutes+2)*time.Minute)
 	defer cancel()
@@ -213,26 +244,31 @@ func (h Hard) run(task, arm string) (HardResult, error) {
 	begin := time.Now()
 	runErr := cmd.Run()
 	res.Seconds = time.Since(begin).Seconds()
-	raw := out.Bytes()
-	if token := os.Getenv(tokenName); token != "" {
-		raw = bytes.ReplaceAll(raw, []byte(token), []byte("[token removed]"))
-	}
+	raw := []byte(clean(out.String()))
 	if err := os.WriteFile(filepath.Join(keep, "output.jsonl"), raw, 0o600); err != nil {
 		return res, err
 	}
 	readHardOutput(raw, &res)
 	if res.End == "" {
 		res.End = "time"
+		if bytes.Contains(raw, []byte(`"type":"assistant"`)) {
+			res.USD, res.USDAtMost = h.RunUSD, true
+		}
 		if res.Seconds < float64(h.Minutes*60) {
 			res.End, res.Invalid = "", fmt.Sprintf("%v: %s", runErr, lastLines(string(raw), 3))
 			return res, nil
 		}
 	}
 
+	if res.Invalid != "" {
+		return res, nil
+	}
+
 	patch, err := inRepo("git diff --binary " + strings.TrimSpace(before) + " $(" + snapshot + ") -- . ':(exclude)aop' ':(exclude)CLAUDE.md' ':(exclude)REPORT.md'")
 	if err != nil {
 		return res, err
 	}
+	patch = clean(patch)
 	res.PatchLines = strings.Count(patch, "\n")
 	patchFile := ""
 	if patch != "" {
@@ -242,7 +278,7 @@ func (h Hard) run(task, arm string) (HardResult, error) {
 		}
 	}
 	report, _ := inRepo("cat REPORT.md")
-	if err := os.WriteFile(filepath.Join(keep, "REPORT.md"), []byte(report), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(keep, "REPORT.md"), []byte(clean(report)), 0o600); err != nil {
 		return res, err
 	}
 	if res.Accepted, err = h.grade(task, patchFile, filepath.Join(keep, "tests.log")); err != nil {
@@ -278,8 +314,9 @@ func readHardOutput(raw []byte, res *HardResult) {
 			"output": {"modelUsage.*.outputTokens"},
 			"usd":    {"total_cost_usd"},
 		})
-		if e.IsError && e.Subtype == "success" { // the service refused: a limit, a login, an overload
-			res.Invalid = e.Result
+		// The service refused (a limit, a login, an overload) or the agent broke down: that says nothing about the rules.
+		if e.IsError && (e.Subtype == "success" || e.Subtype == "error_during_execution") {
+			res.Invalid = e.Subtype + ": " + e.Result
 		}
 	}
 }
@@ -293,7 +330,8 @@ func (h Hard) pairs(tasks []string) error {
 	if err != nil {
 		return err
 	}
-	stop, err := network()
+	signal.Ignore(syscall.SIGPIPE, syscall.SIGHUP) // a lost terminal must not lose a paid result
+	stop, err := network([]string{"none", "aop"})
 	if err != nil {
 		return err
 	}
@@ -314,43 +352,54 @@ func (h Hard) pairs(tasks []string) error {
 			return nil
 		}
 		var wg sync.WaitGroup
-		results, errs := make([]HardResult, len(todo)), make([]error, len(todo))
-		for i, arm := range todo {
+		var mu sync.Mutex
+		var bad error
+		for _, arm := range todo {
 			wg.Add(1)
-			go func() { defer wg.Done(); results[i], errs[i] = h.run(task, arm) }()
+			go func() {
+				defer wg.Done()
+				r, err := h.run(task, arm)
+				if err != nil {
+					r.Invalid = err.Error()
+				}
+				if r.Invalid = clean(r.Invalid); len(r.Invalid) > 300 {
+					r.Invalid = strings.ToValidUTF8(r.Invalid[:300], "")
+				}
+				mu.Lock()
+				defer mu.Unlock()
+				spent, used = spent+r.USD, max(used, r.LimitUsed)
+				if r.Invalid != "" {
+					bad = fmt.Errorf("stopped, a run is not valid: %s", r.Invalid)
+				}
+				if err := appendHard(h.Results, r); err != nil {
+					bad = err
+				}
+			}()
 		}
 		wg.Wait()
-		bad := ""
-		for i, r := range results {
-			if errs[i] != nil {
-				r.Invalid = errs[i].Error()
-			}
-			line, err := json.Marshal(r)
-			if err != nil {
-				return err
-			}
-			f, err := os.OpenFile(h.Results, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
-			if err != nil {
-				return err
-			}
-			_, err = f.Write(append(line, '\n'))
-			if closeErr := f.Close(); err == nil {
-				err = closeErr
-			}
-			if err != nil {
-				return err
-			}
-			fmt.Println(string(line))
-			spent, used = spent+r.USD, max(used, r.LimitUsed)
-			if r.Invalid != "" {
-				bad = r.Invalid
-			}
-		}
-		if bad != "" {
-			return fmt.Errorf("stopped, a run is not valid: %s", bad)
+		if bad != nil {
+			return bad
 		}
 	}
 	return nil
+}
+
+// appendHard writes a result at the moment it is known.
+func appendHard(path string, r HardResult) error {
+	line, err := json.Marshal(r)
+	if err != nil {
+		return err
+	}
+	fmt.Println(string(line))
+	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	if err != nil {
+		return err
+	}
+	_, err = f.Write(append(line, '\n'))
+	if closeErr := f.Close(); err == nil {
+		err = closeErr
+	}
+	return err
 }
 
 func readHard(path string) (done []string, spent, used float64, err error) {
@@ -367,9 +416,12 @@ func readHard(path string) (done []string, spent, used float64, err error) {
 			return nil, 0, 0, fmt.Errorf("%s: %w", path, err)
 		}
 		spent += r.USD
+		if info, err := os.Stat(path); err == nil && time.Since(info.ModTime()) < 5*time.Hour { // the limit starts anew after 5 hours
+			used = max(used, r.LimitUsed)
+		}
 		if r.Invalid == "" {
 			done = append(done, r.Task+"|"+r.Arm)
 		}
 	}
-	return done, spent, 0, nil
+	return done, spent, used, nil
 }

@@ -42,7 +42,7 @@ func command(args []string) error {
 		only       = fs.String("only", "", "names of the tasks to run, separated by commas; empty means all")
 		repeats    = fs.Int("repeats", 4, "runs of each task in each arm")
 		seed       = fs.Int64("seed", 1, "seed of the random order")
-		minutes    = fs.Int("minutes", 20, "time limit of one run")
+		minutes    = fs.Int("minutes", 20, "time limit of one run; for \"hard\" 50 if not given")
 		limit      = fs.Int("limit", 0, "stop after this many new runs; 0 means no limit")
 		hardDir    = fs.String("hard", "", "directory of the tasks of SWE-bench Pro V2")
 		toolDir    = fs.String("tool", "", "directory with the program \"claude\" for linux, for \"hard\"")
@@ -78,7 +78,12 @@ func command(args []string) error {
 			return fmt.Errorf("%s needs -hard and -only", args[0])
 		}
 		h := Hard{Dir: *hardDir, AOP: *aopDir, Tool: *toolDir, Keep: *keep, Results: *results, Model: *model,
-			RunUSD: *runUSD, MaxUSD: *maxUSD, MaxLimit: *maxLimit, Minutes: *minutes}
+			RunUSD: *runUSD, MaxUSD: *maxUSD, MaxLimit: *maxLimit, Minutes: 50}
+		fs.Visit(func(f *flag.Flag) {
+			if f.Name == "minutes" {
+				h.Minutes = *minutes
+			}
+		})
 		if args[0] == "hard" {
 			if h.Tool == "" || h.Keep == "" || h.MaxUSD == 0 {
 				return fmt.Errorf("hard needs -tool, -keep and -max-usd")

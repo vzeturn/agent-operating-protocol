@@ -64,13 +64,25 @@ func TestReadHardOutput(t *testing.T) {
 	for _, c := range []struct{ line, end, invalid string }{
 		{`{"type":"result","subtype":"success","total_cost_usd":0.5,"modelUsage":{"m":{"inputTokens":3,"cacheCreationInputTokens":4,"cacheReadInputTokens":5,"outputTokens":6}}}`, "success", ""},
 		{`{"type":"result","subtype":"error_max_budget_usd","is_error":true,"total_cost_usd":0.5,"modelUsage":{"m":{"inputTokens":7,"cacheReadInputTokens":5,"outputTokens":6}}}`, "error_max_budget_usd", ""},
-		{`{"type":"result","subtype":"success","is_error":true,"result":"limit reached","total_cost_usd":0.5,"modelUsage":{"m":{"inputTokens":7,"cacheReadInputTokens":5,"outputTokens":6}}}`, "success", "limit reached"},
+		{`{"type":"result","subtype":"success","is_error":true,"result":"limit reached","total_cost_usd":0.5,"modelUsage":{"m":{"inputTokens":7,"cacheReadInputTokens":5,"outputTokens":6}}}`, "success", "success: limit reached"},
+		{`{"type":"result","subtype":"error_during_execution","is_error":true,"total_cost_usd":0.5,"modelUsage":{"m":{"inputTokens":7,"cacheReadInputTokens":5,"outputTokens":6}}}`, "error_during_execution", "error_during_execution: "},
 	} {
 		var r HardResult
 		readHardOutput([]byte(stream+c.line+"\n"), &r)
 		if r.End != c.end || r.Invalid != c.invalid || r.USD != 0.5 || r.LimitUsed != 0.42 || r.Tokens != (Tokens{7, 5, 6}) {
 			t.Errorf("%s: %+v", c.line, r)
 		}
+	}
+}
+
+func TestCleanTakesTheKeyOut(t *testing.T) {
+	t.Setenv(tokenName, "key-123")
+	if got := clean("a key-123 b key-123"); got != "a [token removed] b [token removed]" {
+		t.Error(got)
+	}
+	t.Setenv(tokenName, "")
+	if got := clean("abc"); got != "abc" {
+		t.Error(got)
 	}
 }
 
