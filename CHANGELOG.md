@@ -7,7 +7,7 @@ From 0.2612.1 on, a version is X.YYMM.Z: generation, year and month, count withi
 - The rules are rewritten for any team, model and tool. Names, stack lists and targets of a single organisation are gone.
 - New structure: a core with an index, thirteen modules read on demand, a profile for what is local. The set of layers and modules is closed.
 - Each rule has a reason, a check and a source with the words that support it, or is marked as judgement. `npm run sources` opens the sources and looks for those words. Text for agents is generated from `rules/`.
-- A benchmark with eight tasks and a runner is ready in `benchmark/`. First result: one model passed 32 of 32 runs without any rules, so these tasks are too easy to compare the arms. No gain from the rules has been shown.
+- A benchmark with twelve tasks and a runner is ready in `benchmark/`. One model passed 48 of 48 runs without any rules and 48 of 48 with these rules, for 27% more money. The tasks are too easy to show a gain, and no gain has been shown.
 - Risk is judged by the harm a fault could do, not by the topic. In a trial of a draft the topic made a name on a label "personal data"; the extra review then led to a wrong repair. A repair now follows only from the request, a required check or a leak, and the original request is checked again after it.
 - The core no longer calls for a second agent on its own. The principal or the profile asks for the independent review, and it is one round. The example profile names the work that always gets one: money, customer data, permissions, keys, migrations, irreversible work. **Keep that line when you write your profile.**
 - The first text with these rules did worse than no rules on one task: a safeguard took away what was asked for, or stood at one source while another leaked, and the report said done. Seven rules were rewritten for that: protect where data leaves, keep the rest of the request, and call nothing done that lost a part.
@@ -16,7 +16,7 @@ From 0.2612.1 on, a version is X.YYMM.Z: generation, year and month, count withi
 - Of the 56 requirements of 0.3, 20 are kept, 19 rewritten and 17 removed: [docs/migration.md](docs/migration.md).
 - Schemas: brief, report and profile replace task-contract, report and fact. Documents valid under 0.3 are not valid now.
 - The validator checks sizes, coverage, duplicates, neutral wording, links and one version everywhere. `npm run faults` plants a fault for each check and shows that it is caught.
-- The size of a text has a guide value (core 500 tokens, module 600). Above it the validator warns, above twice the value it refuses. It counts for the tokenizer that gives the most. The core is at 574 by that count.
+- The size of a text has a guide value (core 500 tokens, module 600). Above it the validator warns, above twice the value it refuses. It counts for the tokenizer that gives the most. The core is at 569 by that count.
 
 ## 0.3.0 (2026-12-17)
 

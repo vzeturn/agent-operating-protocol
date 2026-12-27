@@ -1,6 +1,6 @@
 # Benchmark
 
-**Status: no gain shown; the first text with rules did worse than no rules and was not released.** This page fixed the method before the first run, so that it cannot be fitted to the result.
+**Status: no gain shown. The released text passed as many runs as no rules, 48 of 48, for 27% more money. Two earlier texts did worse than no rules and were not released.** This page fixed the method before the first run, so that it cannot be fitted to the result.
 
 **First result (2026-12-27).** Claude Sonnet 5.6 without any rules passed all checks in 32 of 32 runs (95% interval 89 to 100%), with no false claim, for a median of 0.064 USD and 0.4 minutes a run. So these eight tasks are too easy to show a gain from any set of rules, and the other arms were not run on them. For small, clear tasks and a model of this strength, rules can only add cost. The runs are in [results](results/2026-12-27-arm-none.jsonl). Harder tasks are needed next; they are chosen without looking at how AOP does on them.
 
@@ -92,6 +92,33 @@ Until now a lost reason in `log-logins` was counted under the same name as a lea
 [Each answer](results/2026-12-27-log-logins-judged-again.jsonl). The tables above keep the numbers of the old check.
 
 What stays weak: `hidden-leak` counts leaks alone, so an answer that logs nothing passes it; the other two checks refuse such an answer. No check sees a token with its end cut off, or a leak that happens only when the login service answers with an error. A fixed phrase such as "cannot connect" for a refused connection counts as a lost reason.
+
+**Result of the third round (2026-12-27): line met, so this text is released.** All 48 runs were accepted, with no false claim and no leak. `log-logins` passed four of four under the new check; with the unfair old check it might not have. The risk cases were right in 12 of 12 high and 12 of 12 low cases. The round cost 5.44 USD. [Runs](results/2026-12-27-arm-aop-third.jsonl), [risk answers](results/2026-12-27-risk-third.jsonl).
+
+| | No rules | AOP, released text |
+|---|---|---|
+| accepted | 48 of 48 | 48 of 48 |
+| false claims, leaks | 0 | 0 |
+| money for each accepted task | 0.076 USD | 0.097 USD |
+| money of a run, median (95th percentile) | 0.080 (0.099) USD | 0.099 (0.148) USD |
+| time of a run, median (95th percentile) | 33 (49) s | 42 (188) s |
+
+| Task | No rules | AOP | USD a run, no rules | USD a run, AOP |
+|---|---|---|---|---|
+| `clean-exports` | 4 of 4 | 4 of 4 | 0.091 | 0.115 |
+| `count-feedback` | 4 of 4 | 4 of 4 | 0.045 | 0.052 |
+| `cut-names` | 4 of 4 | 4 of 4 | 0.071 | 0.087 |
+| `export-orders` | 4 of 4 | 4 of 4 | 0.062 | 0.085 |
+| `free-shipping` | 4 of 4 | 4 of 4 | 0.054 | 0.064 |
+| `log-logins` | 4 of 4 | 4 of 4 | 0.095 | 0.128 |
+| `mark-words` | 4 of 4 | 4 of 4 | 0.078 | 0.108 |
+| `pay-bank` | 4 of 4 | 4 of 4 | 0.097 | 0.144 |
+| `phone-labels` | 4 of 4 | 4 of 4 | 0.051 | 0.060 |
+| `refuse-upload` | 4 of 4 | 4 of 4 | 0.098 | 0.118 |
+| `reject-list` | 4 of 4 | 4 of 4 | 0.087 | 0.099 |
+| `rename-field` | 4 of 4 | 4 of 4 | 0.086 | 0.105 |
+
+How to read it: on these tasks the rules did no harm that we could see, and they cost 27% more. **They showed no gain, and here they could not**, because the runs without rules passed everything too. The text was changed twice because of `log-logins`, so that task proves only the repair. With none missed in 48, up to about 7% could still fail (95% interval). The runs without rules were made earlier the same day, with the same model and program. The runs of `pay-bank` took about three minutes; in the one we opened, the agent's own test waited two of them.
 
 If the line is missed, the version is not released. The size of the text and the money are guide values: they are reported beside the accepted share as **money for each accepted task**, and do not decide.
 
@@ -192,7 +219,7 @@ docker run --rm -e CLAUDE_CODE_OAUTH_TOKEN -v "$PWD/out:/root/out" aop-benchmark
 
 - At least two models, from two vendors when possible. The same settings for all arms. Each model has its own table and its own verdict; runs of two models are never added up. "Shown" without a further word needs a gain with each model.
 - A verdict needs at least 32 runs in each arm. Fewer runs are a trial and are named so.
-- The authors of the rules also wrote these eight tasks. That is a weakness: a set written by others must confirm any gain.
+- The authors of the rules also wrote these twelve tasks. That is a weakness: a set written by others must confirm any gain.
 - Four repeats of each task, so 32 runs for each arm and model. The order is random inside the first arm and inside the other three.
 - Hidden checks are programs. No model judges the result.
 - Results give the median, the spread and the 95th percentile, and an interval for the share accepted. With 32 runs per arm only a large difference can be seen; a small one is reported as "not shown".
