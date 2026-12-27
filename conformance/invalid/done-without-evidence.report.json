@@ -1,0 +1,14 @@
+{
+  "aop": "0.2612.1",
+  "status": "done",
+  "version": "commit 4f2a9c1",
+  "result": "A missing discount counts as zero. The same fault in the credit note is repaired too.",
+  "evidence": [],
+  "not_checked": [],
+  "assumptions": [
+    "An empty discount means none, as in the order form."
+  ],
+  "open": [
+    "Old invoices with a wrong total are not corrected; this needs a decision."
+  ]
+}

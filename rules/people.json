@@ -1,0 +1,140 @@
+{
+  "trigger": "screens, texts",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Name the reader and what they must decide or do. Put that first.",
+      "stage": "design",
+      "tier": "base",
+      "why": "Readers stop when they have what they need, or when they do not find it.",
+      "check": {
+        "by": "reviewer",
+        "how": "A reader can say after one reading what to do."
+      },
+      "judgement": true
+    },
+    {
+      "n": 2,
+      "rule": "Use the words of the reader. Leave out internal names, or explain them once.",
+      "stage": "design",
+      "tier": "base",
+      "why": "An unknown word stops the reader.",
+      "check": {
+        "by": "reviewer",
+        "how": "Somebody from outside the team explains the text back."
+      },
+      "source": [
+        {
+          "id": "nielsen",
+          "quote": "Use words, phrases, and concepts familiar to the user, rather than internal jargon."
+        },
+        {
+          "id": "plain",
+          "quote": "It is communication your audience can understand the first time they encounter it."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "rule": "Design every state: empty, loading, error, no connection, very long and very many.",
+      "stage": "build",
+      "tier": "base",
+      "why": "People meet these states and the designer does not.",
+      "check": {
+        "by": "program",
+        "how": "A picture or a test exists of each state."
+      },
+      "source": [
+        {
+          "id": "nng-empty",
+          "quote": "the user cannot know whether there truly are no details to display, whether an error has occurred"
+        }
+      ],
+      "beyond": "No connection, very long and very many."
+    },
+    {
+      "n": 4,
+      "rule": "An error message says what happened, what it means for the work of the user and what to do next.",
+      "stage": "build",
+      "tier": "base",
+      "why": "A message without a next step ends in a support request.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each message has the three parts."
+      },
+      "source": [
+        {
+          "id": "nielsen",
+          "quote": "precisely indicate the problem, and constructively suggest a solution"
+        }
+      ],
+      "beyond": "What the error means for the work of the user."
+    },
+    {
+      "n": 5,
+      "rule": "Look at the result as shown on the screens people use, and go through the main task from start to end.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "Correct code can give an unusable page.",
+      "check": {
+        "by": "reviewer",
+        "how": "Pictures of the main task are kept."
+      },
+      "judgement": true
+    },
+    {
+      "n": 6,
+      "rule": "Meet WCAG 2.2 level AA: keyboard, contrast, names, target size, zoom.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "People who cannot use the page are shut out, and in many places it is law.",
+      "check": {
+        "by": "program",
+        "how": "Run an accessibility checker, then try the keyboard by hand."
+      },
+      "source": [
+        {
+          "id": "wcag",
+          "quote": "All functionality of the content is operable through a keyboard interface"
+        }
+      ],
+      "beyond": "Nothing beyond the standard: the quote shows one of its criteria, the keyboard; the others named here are criteria of the same standard."
+    },
+    {
+      "n": 7,
+      "rule": "Use the components and patterns of the product. One action looks and is named the same everywhere.",
+      "stage": "design",
+      "tier": "scale",
+      "why": "A pattern learned once serves on every page.",
+      "check": {
+        "by": "reviewer",
+        "how": "New components have a reason."
+      },
+      "source": [
+        {
+          "id": "nielsen",
+          "quote": "Users should not have to wonder whether different words, situations, or actions mean the same thing."
+        }
+      ],
+      "beyond": "Using the components of the product."
+    },
+    {
+      "n": 8,
+      "rule": "Prevent a costly mistake: show the effect before it happens, offer undo, or ask to confirm.",
+      "stage": "build",
+      "tier": "risk",
+      "why": "Undoing is not always possible afterwards.",
+      "check": {
+        "by": "reviewer",
+        "how": "Try the costly action by mistake."
+      },
+      "source": [
+        {
+          "id": "nielsen",
+          "quote": "present users with a confirmation option before they commit to the action"
+        }
+      ],
+      "beyond": "Showing the effect before it happens, and undo."
+    }
+  ]
+}

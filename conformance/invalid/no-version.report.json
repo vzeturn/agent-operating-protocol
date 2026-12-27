@@ -1,0 +1,30 @@
+{
+  "aop": "0.2612.1",
+  "status": "done",
+  "result": "A missing discount counts as zero. The same fault in the credit note is repaired too.",
+  "evidence": [
+    {
+      "check": "A1",
+      "outcome": "pass",
+      "seen": "48 passed, 0 failed"
+    },
+    {
+      "check": "A2",
+      "outcome": "pass",
+      "seen": "1 failed: expected 125.00, got 0.00"
+    },
+    {
+      "check": "A3",
+      "outcome": "pass",
+      "seen": "total 125.00 for 5 x 25.00",
+      "ref": "evidence/invoice.png"
+    }
+  ],
+  "not_checked": [],
+  "assumptions": [
+    "An empty discount means none, as in the order form."
+  ],
+  "open": [
+    "Old invoices with a wrong total are not corrected; this needs a decision."
+  ]
+}

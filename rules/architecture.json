@@ -1,0 +1,114 @@
+{
+  "trigger": "new parts, boundaries",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Choose the simplest design that meets the checks. Add a part only for a need that exists now.",
+      "stage": "design",
+      "tier": "base",
+      "why": "Smaller systems are easier to understand and have fewer defects.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each new part names the check that fails without it."
+      },
+      "source": [
+        {
+          "id": "google-looking-for",
+          "quote": "not the problem that the developer speculates might need to be solved in the future"
+        },
+        {
+          "id": "anthropic-agents",
+          "quote": "we recommend finding the simplest solution possible, and only increasing complexity when needed."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "Look for something that already does the job, first in the project, then in maintained libraries.",
+      "stage": "design",
+      "tier": "base",
+      "why": "A second copy of the same thing drifts from the first.",
+      "check": {
+        "by": "reviewer",
+        "how": "The report names what was looked for and found."
+      },
+      "judgement": true
+    },
+    {
+      "n": 3,
+      "rule": "Draw boundaries so that each part can be built, tested and released alone. Fix the interface before the work on both sides starts.",
+      "stage": "design",
+      "tier": "scale",
+      "why": "Parts that must be released together make every team wait.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each part has its own tests and can be released without the others."
+      },
+      "source": [
+        {
+          "id": "dora-coupling",
+          "quote": "Teams deploy and release their product or service on demand, independently of the services it depends on"
+        },
+        {
+          "id": "dora-coupling",
+          "quote": "well-defined contracts between services"
+        }
+      ],
+      "beyond": "Fixing the interface before both sides start."
+    },
+    {
+      "n": 4,
+      "rule": "Record a decision that is hard to reverse in a short note: context, choice, options refused, consequences. When it changes, mark the old note as superseded.",
+      "stage": "design",
+      "tier": "scale",
+      "why": "The next person needs the reason, not only the result.",
+      "check": {
+        "by": "program",
+        "how": "A changed boundary comes with a new note."
+      },
+      "source": [
+        {
+          "id": "nygard-adr",
+          "quote": "we will keep the old one around, but mark it as superseded."
+        }
+      ],
+      "beyond": "The refused options."
+    },
+    {
+      "n": 5,
+      "rule": "State speed, load, availability and size as numbers, and test the riskiest one with an experiment before building on it.",
+      "stage": "design",
+      "tier": "risk",
+      "why": "A target without a number cannot be missed or met.",
+      "check": {
+        "by": "program",
+        "how": "Run the experiment again and compare with the number."
+      },
+      "source": [
+        {
+          "id": "sre-slo",
+          "quote": "carefully defined quantitative measure of some aspect of the level of service"
+        }
+      ],
+      "beyond": "The experiment on the riskiest number."
+    },
+    {
+      "n": 6,
+      "rule": "Decide how each remote call fails: a time limit, a limited number of retries with growing pauses, and an effect that is the same when the call arrives twice.",
+      "stage": "design",
+      "tier": "risk",
+      "why": "A call that timed out may still have had its effect.",
+      "check": {
+        "by": "program",
+        "how": "Cut the connection and send the request twice in a test."
+      },
+      "source": [
+        {
+          "id": "aws-retries",
+          "quote": "designing APIs to be idempotent, meaning they can be safely retried"
+        }
+      ],
+      "beyond": "The quote covers the call that arrives twice, not the time limit and the pauses."
+    }
+  ]
+}

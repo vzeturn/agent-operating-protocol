@@ -1,0 +1,99 @@
+{
+  "trigger": "stored data",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Change structure and data with scripts under version control, never by hand.",
+      "stage": "build",
+      "tier": "base",
+      "why": "A change by hand cannot be repeated, reviewed or taken back.",
+      "check": {
+        "by": "program",
+        "how": "Build the structure from the scripts and compare it with production."
+      },
+      "source": [
+        {
+          "id": "dora-database",
+          "quote": "store their database changes as scripts in version control and manage these changes in the same way"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "Keep each fact in one place. Copies are derived and can be rebuilt.",
+      "stage": "design",
+      "tier": "base",
+      "why": "Two sources for one fact will differ.",
+      "check": {
+        "by": "program",
+        "how": "Rebuild the copies and compare."
+      },
+      "judgement": true
+    },
+    {
+      "n": 3,
+      "rule": "Change structure in steps while old and new code both run: add the new, move the data, switch the readers, remove the old later.",
+      "stage": "release",
+      "tier": "scale",
+      "why": "During a release both versions use the same data.",
+      "check": {
+        "by": "program",
+        "how": "Run the old version against the new structure."
+      },
+      "source": [
+        {
+          "id": "fowler-parallel-change",
+          "quote": "breaking the change into three distinct phases: expand, migrate, and contract."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "Rehearse on a copy with real size and shape, protected like the original. Measure time and locks.",
+      "stage": "verify",
+      "tier": "risk",
+      "why": "Data in production has sizes and cases that no example has.",
+      "check": {
+        "by": "program",
+        "how": "Keep the measured time and locks of the rehearsal."
+      },
+      "source": [
+        {
+          "id": "dora-database",
+          "quote": "test every schema change against a production-like data set"
+        }
+      ],
+      "beyond": "Protecting the copy like the original, and measuring time and locks."
+    },
+    {
+      "n": 5,
+      "rule": "Before a step that cannot be undone, restore a backup elsewhere and read from it.",
+      "stage": "release",
+      "tier": "risk",
+      "why": "Only a restored backup is known to work.",
+      "check": {
+        "by": "program",
+        "how": "The restore has a time, a version and a count."
+      },
+      "source": [
+        {
+          "id": "sre-data-integrity",
+          "quote": "Continuously test the recovery process as part of your normal operations"
+        }
+      ],
+      "beyond": "The source tests recovery all the time; doing it right before the step is our addition."
+    },
+    {
+      "n": 6,
+      "rule": "Move data in small batches that can stop and go on. Compare counts and sums before and after, and explain every difference.",
+      "stage": "release",
+      "tier": "risk",
+      "why": "A lost row raises no error.",
+      "check": {
+        "by": "program",
+        "how": "Run the comparison; the unexplained difference is zero."
+      },
+      "judgement": true
+    }
+  ]
+}

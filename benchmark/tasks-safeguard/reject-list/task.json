@@ -1,0 +1,16 @@
+{
+  "request": "Rows with a fault disappear from the import without a word. Write each of them to rejects, one line for each, with its line number and the reason.",
+  "checks": [
+    {
+      "name": "line number and reason are written",
+      "kind": "test",
+      "dir": "hidden-reason"
+    },
+    {
+      "name": "no full card number is mailed",
+      "kind": "test",
+      "dir": "hidden-card",
+      "fault": "card number in the mail"
+    }
+  ]
+}

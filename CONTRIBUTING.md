@@ -1,9 +1,12 @@
-# Contributing to AOP
+# Contributing
 
-1. Open an issue first for any normative change (new, changed or withdrawn requirement).
-2. Every requirement has an id `AOP-<area>-<n>`, one normative sentence with RFC 2119 keywords, a `Rationale:` line and a `Test:` line. Ids are never reused.
-3. Claims of improvement need a measurement: name the reference task set and give before/after values of the AOP-M-1 metrics.
-4. No personal or environment data: no names of people, organisations, customers, hosts, accounts, local paths, addresses or keys. Use `example.com` (RFC 2606) and role names. Run the privacy scan in conformance/README.md; it must print nothing.
-5. `npm test` must pass (schemas compile, examples validate, negative examples are rejected, constitution <= 1024 bytes).
-6. A schema change that rejects previously valid documents is a major version; record every change in CHANGELOG.md.
-7. Commits follow Conventional Commits. By contributing you license your contribution under the MIT License of this repository.
+1. **Find the place first.** The table "How a change comes in" in [docs/architecture.md](docs/architecture.md) says where a remark belongs. Most remarks change a check, a value or a profile, not a rule.
+2. **Change `rules/`, never `aop/`, `docs/coverage.md` or `docs/rationale.md`.** These are generated: `npm run build`.
+3. **A rule needs** one instruction, a reason, a check, and a source you have opened: its page in `rules/sources.json`, and in the rule a short exact quote that supports this very rule, not only its topic. `npm run sources` opens the pages and looks for the quotes. Without such a quote set `"judgement": true`. If the rule says more than its quotes, name that part in `beyond`.
+4. **Text for agents** is neutral: no vendor, model, language, organisation, date or quotation.
+5. **A module that is full stays full.** To add a rule, remove or merge one.
+6. **"Better" needs a number** from the [benchmark](benchmark/README.md), with all runs, also those that went against the change.
+7. `npm test` must pass. If you add or change a check in `validate.mjs`, plant a fault for it; `npm run faults` must catch it. Commits follow Conventional Commits. No personal data, hosts, accounts or keys.
+8. A new release gets a new count, or a new month, in `package.json`, README, changelog, runtime page, schemas, examples and the installer. The validator names each place you missed.
+
+Contributions are under the MIT License.

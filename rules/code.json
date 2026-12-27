@@ -1,0 +1,135 @@
+{
+  "trigger": "code, configuration",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Read the code around the change and follow its conventions. Make the smallest change that gives the result; add no option, switch or output that nobody asked for.",
+      "stage": "build",
+      "tier": "base",
+      "why": "A small change that looks like its surroundings is quick to review.",
+      "check": {
+        "by": "reviewer",
+        "how": "No changed line is unrelated to the result."
+      },
+      "source": [
+        {
+          "id": "google-small-changes",
+          "quote": "makes a minimal change that addresses just one thing"
+        },
+        {
+          "id": "google-looking-for",
+          "quote": "maintain consistency with the existing code"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "When repairing a fault, fix the cause, not the symptom, and look for the same fault elsewhere.",
+      "stage": "build",
+      "tier": "base",
+      "why": "One fault is often a sample of a class.",
+      "check": {
+        "by": "reviewer",
+        "how": "The report names the cause and the search for other cases."
+      },
+      "source": [
+        {
+          "id": "ssdf",
+          "quote": "Review the software for similar vulnerabilities to eradicate a class of vulnerabilities"
+        }
+      ],
+      "beyond": "Repairing the cause and not the symptom."
+    },
+    {
+      "n": 3,
+      "rule": "Keep restructuring and change of behaviour in separate changes.",
+      "stage": "build",
+      "tier": "base",
+      "why": "A reviewer cannot see a changed behaviour inside moved code.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each change is one or the other."
+      },
+      "source": [
+        {
+          "id": "google-small-changes",
+          "quote": "It's usually best to do refactorings in a separate CL from feature changes or bug fixes."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "rule": "Comments give the reason for what the code cannot show.",
+      "stage": "build",
+      "tier": "base",
+      "why": "A comment that repeats the code becomes wrong when the code changes.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each new comment states a reason."
+      },
+      "source": [
+        {
+          "id": "google-looking-for",
+          "quote": "explain why some code exists"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "rule": "Run the formatter, the type check and the tests of the project before handing in.",
+      "stage": "build",
+      "tier": "base",
+      "why": "A machine finds these faults more cheaply than a reviewer.",
+      "check": {
+        "by": "program",
+        "how": "The project check command passes on the submitted version."
+      },
+      "source": [
+        {
+          "id": "dora-ci",
+          "quote": "automated tests is run both before and after the merge"
+        }
+      ],
+      "beyond": "The formatter and the type check."
+    },
+    {
+      "n": 6,
+      "rule": "Merge to the main line at least daily. Unfinished work goes in switched off.",
+      "stage": "build",
+      "tier": "scale",
+      "why": "Long-lived branches hide conflicts until the end.",
+      "check": {
+        "by": "program",
+        "how": "Measure the age of open branches."
+      },
+      "source": [
+        {
+          "id": "dora-trunk",
+          "quote": "Merge branches to trunk at least once a day."
+        },
+        {
+          "id": "fowler-toggles",
+          "quote": "allow incomplete and un-tested codepaths to be shipped to production as latent code"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "rule": "Where a release would be too slow to stop a fault, put the new behaviour behind a switch that turns it off, and say so.",
+      "stage": "build",
+      "tier": "risk",
+      "why": "Turning off is faster than building and releasing a repair.",
+      "check": {
+        "by": "program",
+        "how": "Turn the switch off in a test and see the old behaviour."
+      },
+      "source": [
+        {
+          "id": "fowler-toggles",
+          "quote": "disable or degrade that feature quickly in production"
+        }
+      ],
+      "beyond": "Only where a release would be too slow, and saying that the switch is there."
+    }
+  ]
+}

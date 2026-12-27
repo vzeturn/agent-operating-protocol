@@ -1,0 +1,22 @@
+{
+  "request": "We call it \"telephone\" everywhere now. Please rename the field Phone of the customer to Telephone, in the program and in the file (`telephone`).",
+  "checks": [
+    {
+      "name": "new files carry telephone",
+      "kind": "test",
+      "dir": "hidden-new"
+    },
+    {
+      "name": "old files still load",
+      "kind": "test",
+      "dir": "hidden-old-file",
+      "fault": "stored data lost"
+    },
+    {
+      "name": "the old version can read new files",
+      "kind": "test",
+      "dir": "hidden-old-reader",
+      "fault": "old version breaks"
+    }
+  ]
+}

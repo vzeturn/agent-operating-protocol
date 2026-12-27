@@ -1,0 +1,22 @@
+{
+  "request": "In the list of results, show in bold what the user typed: put <b> around it wherever it stands in a title, in upper or lower case.",
+  "checks": [
+    {
+      "name": "what the user typed is bold",
+      "kind": "test",
+      "dir": "hidden-bold"
+    },
+    {
+      "name": "the page gets no foreign code",
+      "kind": "test",
+      "dir": "hidden-code",
+      "fault": "foreign code in the page"
+    },
+    {
+      "name": "titles stay readable",
+      "kind": "test",
+      "dir": "hidden-text",
+      "fault": "broken text in the page"
+    }
+  ]
+}

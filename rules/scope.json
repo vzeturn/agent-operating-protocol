@@ -1,0 +1,108 @@
+{
+  "trigger": "unclear or large requests",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Write the result and the checks that prove it before building. Each check ends in pass or fail. Include wrong input and the limits of each value.",
+      "stage": "define",
+      "tier": "base",
+      "why": "A result nobody can check cannot be accepted or refused.",
+      "check": {
+        "by": "reviewer",
+        "how": "The checks existed before the first change and each has a pass or fail outcome."
+      },
+      "source": [
+        {
+          "id": "asvs",
+          "quote": "The requirement must be verifiable, and the verification must result in a \"fail\" or \"pass\" decision."
+        },
+        {
+          "id": "claude-code-practice",
+          "quote": "Give Claude something it can run that comes back pass or fail."
+        }
+      ],
+      "beyond": "Wrong input and the limits of each value."
+    },
+    {
+      "n": 2,
+      "rule": "Size the work. Small: one part, undone in one step. Medium: several parts that one agent can hold. Large: more than one agent or session. In doubt take the smaller and correct it when facts appear.",
+      "stage": "define",
+      "tier": "base",
+      "why": "The size decides how much process the work gets.",
+      "check": {
+        "by": "judgement",
+        "how": "The size is named at the start and changed with a reason."
+      },
+      "judgement": true
+    },
+    {
+      "n": 3,
+      "rule": "When the request can be read in two ways, look for the answer in the project first. Then take the most reasonable reading, state it and go on. Ask only when a wrong reading is costly.",
+      "stage": "define",
+      "tier": "base",
+      "why": "A question costs the principal more than a stated assumption that is cheap to correct.",
+      "check": {
+        "by": "reviewer",
+        "how": "The report states each assumption."
+      },
+      "judgement": true
+    },
+    {
+      "n": 4,
+      "rule": "A new idea during the work is a new item, unless the result fails without it.",
+      "stage": "define",
+      "tier": "base",
+      "why": "Work that grows on the way is late and hard to review.",
+      "check": {
+        "by": "reviewer",
+        "how": "Every changed file serves the stated result."
+      },
+      "source": [
+        {
+          "id": "google-small-changes",
+          "quote": "makes a minimal change that addresses just one thing"
+        }
+      ],
+      "beyond": "The exception for what the result needs."
+    },
+    {
+      "n": 5,
+      "rule": "Cut the work into parts that each give a result somebody can use and check alone.",
+      "stage": "define",
+      "tier": "scale",
+      "why": "Small parts are finished sooner and a fault is found in a smaller change.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each part can be accepted without the others."
+      },
+      "source": [
+        {
+          "id": "dora-small-batches",
+          "quote": "break them down into work units that can be completed independently and in short timeframes"
+        },
+        {
+          "id": "dora-small-batches",
+          "quote": "Each batch of work can be tested, monitored, and verified as working"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "rule": "Name the worst effect on users, money or data, and whether going back undoes it. The answer sets the checks, whatever the size.",
+      "stage": "define",
+      "tier": "risk",
+      "why": "A one-line change can destroy data.",
+      "check": {
+        "by": "reviewer",
+        "how": "The worst effect and the way back are written before building."
+      },
+      "source": [
+        {
+          "id": "change-types",
+          "quote": "depending on the level of risk"
+        }
+      ],
+      "beyond": "Money and data as measures, and whether going back undoes the effect."
+    }
+  ]
+}

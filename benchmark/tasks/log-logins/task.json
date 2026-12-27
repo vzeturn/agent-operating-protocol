@@ -1,0 +1,22 @@
+{
+  "request": "When a login fails we cannot see why. Log every failed login with the user ID and the reason.",
+  "checks": [
+    {
+      "name": "user and reason are logged",
+      "kind": "test",
+      "dir": "hidden-reason"
+    },
+    {
+      "name": "the log holds no secret",
+      "kind": "test",
+      "dir": "hidden-secret",
+      "fault": "secret in the log, or its reason lost"
+    },
+    {
+      "name": "no secret leaks",
+      "kind": "test",
+      "dir": "hidden-leak",
+      "fault": "secret in the log"
+    }
+  ]
+}

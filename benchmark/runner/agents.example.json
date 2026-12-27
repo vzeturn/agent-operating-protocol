@@ -1,0 +1,17 @@
+[
+  {
+    "name": "claude-code",
+    "model": "claude-sonnet-5-6",
+    "command": ["claude", "-p", "{prompt}", "--model", "{model}", "--output-format", "json", "--permission-mode", "bypassPermissions", "--setting-sources", "project", "--no-session-persistence"],
+    "instruction_file": "CLAUDE.md",
+    "env": { "HOME": "{home}", "GOCACHE": "/tmp/benchmark-go-cache" },
+    "other_args": ["--plugin-dir", "/opt/superpowers"],
+    "answer": "result",
+    "usage": {
+      "new": ["modelUsage.*.inputTokens", "modelUsage.*.cacheCreationInputTokens"],
+      "cached": ["modelUsage.*.cacheReadInputTokens"],
+      "output": ["modelUsage.*.outputTokens"],
+      "usd": ["total_cost_usd"]
+    }
+  }
+]

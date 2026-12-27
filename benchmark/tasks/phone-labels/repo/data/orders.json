@@ -1,0 +1,25 @@
+[
+  {
+    "id": 1,
+    "name": "Ada Berg",
+    "address": "4 Mill Lane",
+    "phone": "555 0101"
+  },
+  {
+    "id": 2,
+    "name": "Bo Lind",
+    "address": "12 Hill Road"
+  },
+  {
+    "id": 3,
+    "name": "Cleo Dahl",
+    "address": "9 Bridge Street",
+    "phone": "555 0103"
+  },
+  {
+    "id": 4,
+    "name": "Dan Ek",
+    "address": "1 Lake View",
+    "phone": ""
+  }
+]

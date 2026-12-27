@@ -1,0 +1,115 @@
+{
+  "trigger": "reviews, findings",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Start from the request and the change, not from the explanation of the author. Check first that everything asked for is there.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "The explanation carries the same mistake as the work.",
+      "check": {
+        "by": "reviewer",
+        "how": "The review names the request it was checked against."
+      },
+      "source": [
+        {
+          "id": "claude-code-practice",
+          "quote": "hasn't seen how the code was written"
+        }
+      ],
+      "beyond": "Starting from the request: the quote is about a reviewer who has not seen the work."
+    },
+    {
+      "n": 2,
+      "rule": "A finding names the place, a case that fails in real use and its effect. Without such a case it is a question.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "A reviewer asked for problems will always find some.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each finding can be reproduced from its text."
+      },
+      "judgement": true
+    },
+    {
+      "n": 3,
+      "rule": "Approve when the change meets the request and leaves the whole better. A wish beyond the request is optional and does not hold it up.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "Waiting for perfect work stops good work.",
+      "check": {
+        "by": "reviewer",
+        "how": "No refusal rests on an optional point."
+      },
+      "source": [
+        {
+          "id": "google-review-standard",
+          "quote": "favor approving a CL once it is in a state where it definitely improves the overall code health of the system"
+        }
+      ],
+      "beyond": "Measuring by the request, and naming a wish as optional."
+    },
+    {
+      "n": 4,
+      "rule": "As the author, repair what breaks the request or a required check, or leaks. Take nothing away that was asked for. Then check the original request again and report the rest.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "A reviewer always finds more to wish for. Acting on wishes widens the work, and a late repair can break what was already checked.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each repair names the request or the check it serves, and the checks ran after the last repair."
+      },
+      "judgement": true
+    },
+    {
+      "n": 5,
+      "rule": "One round is enough. The principal decides on another.",
+      "stage": "verify",
+      "tier": "base",
+      "why": "Each round finds something rarer, and its repair can take away what the request needs. In our own runs five rounds ended with the request unfulfilled.",
+      "check": {
+        "by": "program",
+        "how": "Count the rounds per change."
+      },
+      "judgement": true
+    },
+    {
+      "n": 6,
+      "rule": "The reviewer is not the author, is not guided by the author and tries the change with real cases.",
+      "stage": "verify",
+      "tier": "risk",
+      "why": "Models correct themselves badly without feedback from outside.",
+      "check": {
+        "by": "program",
+        "how": "Author and reviewer are different agents or people."
+      },
+      "source": [
+        {
+          "id": "claude-code-practice",
+          "quote": "hasn't seen how the code was written"
+        },
+        {
+          "id": "study-self-correct",
+          "quote": "LLMs struggle to self-correct their responses without external feedback"
+        },
+        {
+          "id": "anthropic-evaluator",
+          "quote": "agents reliably skew positive when grading their own work"
+        }
+      ],
+      "beyond": "Trying the change with real cases."
+    },
+    {
+      "n": 7,
+      "rule": "A check counts for the exact version it ran on: after any later change run it again. The review itself is not repeated for the repair of its findings.",
+      "stage": "verify",
+      "tier": "risk",
+      "why": "A small last change is a common way for a fault to pass.",
+      "check": {
+        "by": "program",
+        "how": "Compare the version in the evidence with the version released."
+      },
+      "judgement": true
+    }
+  ]
+}

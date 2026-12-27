@@ -1,0 +1,226 @@
+{
+  "dora-small-batches": {
+    "title": "DORA: working in small batches",
+    "url": "https://dora.dev/capabilities/working-in-small-batches/"
+  },
+  "dora-trunk": {
+    "title": "DORA: trunk-based development",
+    "url": "https://dora.dev/capabilities/trunk-based-development/"
+  },
+  "dora-test-automation": {
+    "title": "DORA: test automation",
+    "url": "https://dora.dev/capabilities/test-automation/"
+  },
+  "dora-approval": {
+    "title": "DORA: streamlining change approval",
+    "url": "https://dora.dev/capabilities/streamlining-change-approval/"
+  },
+  "dora-database": {
+    "title": "DORA: database change management",
+    "url": "https://dora.dev/capabilities/database-change-management/"
+  },
+  "dora-coupling": {
+    "title": "DORA: loosely coupled teams",
+    "url": "https://dora.dev/capabilities/loosely-coupled-teams/"
+  },
+  "dora-metrics": {
+    "title": "DORA: delivery metrics",
+    "url": "https://dora.dev/guides/dora-metrics/"
+  },
+  "dora-test-data": {
+    "title": "DORA: test data management",
+    "url": "https://dora.dev/capabilities/test-data-management/"
+  },
+  "google-review-standard": {
+    "title": "Google: the standard of code review",
+    "url": "https://google.github.io/eng-practices/review/reviewer/standard.html"
+  },
+  "google-small-changes": {
+    "title": "Google: small changes",
+    "url": "https://google.github.io/eng-practices/review/developer/small-cls.html"
+  },
+  "google-looking-for": {
+    "title": "Google: what to look for in a review",
+    "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html"
+  },
+  "sre-canary": {
+    "title": "SRE workbook: canarying releases",
+    "url": "https://sre.google/workbook/canarying-releases/"
+  },
+  "sre-error-budget": {
+    "title": "SRE workbook: error budget policy",
+    "url": "https://sre.google/workbook/error-budget-policy/"
+  },
+  "sre-postmortem": {
+    "title": "SRE book: postmortem culture",
+    "url": "https://sre.google/sre-book/postmortem-culture/"
+  },
+  "sre-incidents": {
+    "title": "SRE book: managing incidents",
+    "url": "https://sre.google/sre-book/managing-incidents/"
+  },
+  "sre-toil": {
+    "title": "SRE book: eliminating toil",
+    "url": "https://sre.google/sre-book/eliminating-toil/"
+  },
+  "sre-monitoring": {
+    "title": "SRE book: monitoring",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+  },
+  "sre-troubleshooting": {
+    "title": "SRE book: effective troubleshooting",
+    "url": "https://sre.google/sre-book/effective-troubleshooting/"
+  },
+  "sre-data-integrity": {
+    "title": "SRE book: data integrity",
+    "url": "https://sre.google/sre-book/data-integrity/"
+  },
+  "sre-testing": {
+    "title": "SRE book: testing for reliability",
+    "url": "https://sre.google/sre-book/testing-reliability/"
+  },
+  "sre-slo": {
+    "title": "SRE book: service level objectives",
+    "url": "https://sre.google/sre-book/service-level-objectives/"
+  },
+  "fowler-toggles": {
+    "title": "Fowler: feature toggles",
+    "url": "https://martinfowler.com/articles/feature-toggles.html"
+  },
+  "fowler-parallel-change": {
+    "title": "Fowler: parallel change",
+    "url": "https://martinfowler.com/bliki/ParallelChange.html"
+  },
+  "nygard-adr": {
+    "title": "Nygard: architecture decisions",
+    "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+  },
+  "aws-retries": {
+    "title": "AWS: timeouts, retries and backoff",
+    "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+  },
+  "ssdf": {
+    "title": "NIST SP 800-218",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"
+  },
+  "change-types": {
+    "title": "IT Process Maps: change types",
+    "url": "https://wiki.en.it-processmaps.com/index.php/Change_Management"
+  },
+  "owasp-access": {
+    "title": "OWASP Top 10 A01",
+    "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+  },
+  "owasp-injection": {
+    "title": "OWASP Top 10 A05",
+    "url": "https://top10.owasp.org/2025/A05_2025-Injection/"
+  },
+  "owasp-supply": {
+    "title": "OWASP Top 10 A03",
+    "url": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/"
+  },
+  "owasp-secrets": {
+    "title": "OWASP: secrets management",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+  },
+  "owasp-llm01": {
+    "title": "OWASP: prompt injection",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+  },
+  "owasp-llm06": {
+    "title": "OWASP: excessive agency",
+    "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+  },
+  "owasp-agentic": {
+    "title": "OWASP: agentic applications",
+    "url": "https://genai.owasp.org/download/52117/?tmstv=1765059207"
+  },
+  "asvs": {
+    "title": "OWASP ASVS 5.0",
+    "url": "https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/en/0x03-What-is-the-ASVS.md"
+  },
+  "nielsen": {
+    "title": "Nielsen: usability heuristics",
+    "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+  },
+  "nng-empty": {
+    "title": "Nielsen Norman Group: empty states",
+    "url": "https://www.nngroup.com/articles/empty-state-interface-design/"
+  },
+  "wcag": {
+    "title": "WCAG 2.2",
+    "url": "https://www.w3.org/TR/WCAG22/"
+  },
+  "plain": {
+    "title": "Digital.gov: plain language",
+    "url": "https://digital.gov/topics/plain-language/"
+  },
+  "anthropic-agents": {
+    "title": "Anthropic: building effective agents",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  "anthropic-subagents": {
+    "title": "Anthropic: multi-agent research system",
+    "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+  },
+  "anthropic-harness": {
+    "title": "Anthropic: long-running agents",
+    "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+  },
+  "anthropic-evaluator": {
+    "title": "Anthropic: harness design",
+    "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+  },
+  "anthropic-context": {
+    "title": "Anthropic: context engineering",
+    "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  },
+  "claude-code-practice": {
+    "title": "Claude Code: best practices",
+    "url": "https://code.claude.com/docs/en/best-practices.md"
+  },
+  "claude-code-memory": {
+    "title": "Claude Code: memory",
+    "url": "https://code.claude.com/docs/en/memory.md"
+  },
+  "prompt-caching": {
+    "title": "Claude: prompt caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
+  },
+  "openai-agents": {
+    "title": "OpenAI: guide to building agents",
+    "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
+  },
+  "study-single-agent": {
+    "title": "Study: single and multi-agent systems",
+    "url": "https://arxiv.org/abs/2612.28759"
+  },
+  "study-reports": {
+    "title": "Study: unfaithful agent reports",
+    "url": "https://arxiv.org/abs/2611.25760"
+  },
+  "study-self-correct": {
+    "title": "Study: self-correction",
+    "url": "https://arxiv.org/abs/2310.01798"
+  },
+  "study-context-files": {
+    "title": "Study: repository context files",
+    "url": "https://arxiv.org/abs/2602.11988"
+  },
+  "study-stale": {
+    "title": "Study: stale instruction files",
+    "url": "https://arxiv.org/abs/2610.30571"
+  },
+  "dora-ci": {
+    "title": "DORA: Continuous integration",
+    "url": "https://dora.dev/capabilities/continuous-integration/"
+  },
+  "owasp-threat": {
+    "title": "OWASP Threat Modeling",
+    "url": "https://owasp.org/www-community/Threat_Modeling"
+  },
+  "owasp-logging": {
+    "title": "OWASP Logging Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+  }
+}

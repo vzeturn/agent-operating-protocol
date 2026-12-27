@@ -1,26 +1,108 @@
-# Agent Operating Protocol (AOP) v0.3
+# Agent Operating Protocol (AOP) 0.2612.1
 
-A vendor-neutral operating standard for systems of LLM agents: how instructions, policy, delegated work and context are layered so that agents are correct by construction and spend the fewest tokens and round trips per accepted task.
+Working rules for AI agents that build and run software. For any model, any tool and any team.
 
-**Why.** Measured on a real multi-agent deployment (7 days, 271,575 round trips): 67.8% of weighted cost was the always-loaded prefix replayed on every round trip, 18.6% output, 6.5% tool results carried in context, 3.3% rejected calls and retries. Rules written as prose and enforced after the call, whole records returned for one field, prose briefs and reports, and polling waits are the causes. AOP removes each by design.
+An agent loads one short text, the core (fewer than 600 tokens). It holds nine rules and a list of thirteen modules. The agent reads a module only when the work calls for it: `test` before testing, `data` before touching stored data, and so on.
 
-**Layers.**
+Each rule has a reason, a way to check it, and a link to its source, or the honest note "judgement". See [why each rule is here](docs/rationale.md).
 
-| | What | Rule of thumb |
+**Status.** The rules come from published practice. We have not yet shown that agents work better with them; the [benchmark](benchmark/README.md) for that is open. So far it says where they are not needed: on twelve small, clear tasks one current model passed 48 of 48 runs without any rules. With these rules it passed 48 of 48 too, for 27% more money. Two earlier texts did worse on one task and were not released. Until a gain is shown, the version starts with 0.
+
+## Start in five minutes
+
+In your project, with git and a shell:
+
+```sh
+git clone -q --depth 1 --branch v0.2612.1 https://github.com/vzeturn/agent-operating-protocol aop-source &&
+cp -r aop-source/aop . &&
+{ echo; cat aop/AOP.md; } >> AGENTS.md &&
+rm -rf aop-source
+```
+
+Has your project already a directory `aop/` of its own? Then use the [program](#update-remove-or-do-it-with-one-command) instead: it stops before it overwrites a file that is not from AOP.
+
+Tools that read [AGENTS.md](https://agents.md) pick it up in the next session. If your tool reads another file, such as `CLAUDE.md` for Claude Code, use that name instead, or put the line `@AGENTS.md` into that file.
+
+**Then add your profile**: what is true for your team only. Copy this below the line `<!-- aop:end -->`, change the values, and write "none, ask" where you have no command:
+
+```markdown
+## Our profile
+
+- Principal: Product lead; ask in the task tracker.
+- Agents may do alone: branches, commits, merges after review; release of small changes; test environments.
+- Ask first: new costs; deleting customer data; messages to customers; changes of access rights.
+- Commands: check `make check`, test `make test`, release `make release`, undo `make rollback`.
+- Always review independently, one round: money, customer data, permissions, keys, migrations, irreversible work.
+- Limits: 400,000 tokens per task, an update every 30 minutes.
+- Write to people in: English, short sentences.
+- Stricter here: No release on Friday after 15:00.
+```
+
+**Keep the line about the review.** The core does not call for a second agent on its own; this line does, for work where a fault does lasting harm. What your profile asks for counts as asked for by the project.
+
+Without a profile agents follow the core, get no independent review unless you ask for one, and ask before anything that cannot be undone, costs money or reaches outsiders. Programs can read the same profile [as JSON](examples/small-team.profile.json).
+
+**Last, commit** `aop/` and `AGENTS.md`, so that everybody on the team works with the same version.
+
+**See that it works.** Ask in a new session: "Which file do you read before you change stored data?" The answer is `aop/data.md`.
+
+**Try it on a small project first**, with a planted fault and a check for the result: [the shop](examples/README.md).
+
+### Update, remove, or do it with one command
+
+| | By hand | With the program |
 |---|---|---|
-| L0 | Constitution, <= 1024 bytes, always loaded | only what no guard can decide |
-| L1 | Policy as code: guards before every tool call | a rule a guard can decide never appears in a prompt |
-| L2 | TaskContract in, Report out (JSON Schema) | acceptance is runnable; budget and authority are data |
-| L3 | Context on demand: `fields`, `since`, handles, lazy typed tool APIs | nothing enters context before it is referenced |
+| Install | as above | `aop install --dry-run`, then `aop install` |
+| Update | Replace `aop/` and everything from `<!-- aop:begin -->` to `<!-- aop:end -->` | the same command from the new version |
+| Remove | Delete `aop/` and the lines from `<!-- aop:begin -->` to `<!-- aop:end -->`. Your profile is yours: delete it too if nothing else uses it | `aop remove` |
+| Take back the last step | your version control | `aop undo` |
 
-Plus: prefix and round-trip budgets, an admission-control scheduler (queue, never reject), single-source content-addressed facts with expiry, and four mandatory metrics with a ratchet.
+The program needs [Rust](https://www.rust-lang.org/tools/install) once, to be built. It works without network, shows with `--dry-run` what would change, and leaves your own text as it is:
 
-**Compatible with** AGENTS.md (the constitution can be the first section of AGENTS.md; nearest-file precedence is kept), MCP (guards in client or gateway, denials as `isError` tool results, projection as tool inputs, handles as resource links) and code-execution tool use ("code mode": generated typed APIs, results kept in the sandbox).
+```sh
+cargo install --git https://github.com/vzeturn/agent-operating-protocol --tag v0.2612.1 aop
+```
 
-**Files.** spec/spec-v0.md (normative, 56 numbered requirements, each with rationale and test) · spec/constitution.md (L0 text) · spec/tool-projection.md (L3 conventions) · conformance/ (levels, checklist, measurement, privacy scan, negative examples) · schemas/ (TaskContract, Report, Fact; JSON Schema 2020-12) · examples/ · validate.mjs.
+For all your projects at once, install into the directory your tool reads everywhere, and then not in the single projects too, or the text is loaded twice. For Claude Code: `aop install ~/.claude --file CLAUDE.md --everywhere`. The directory must exist. Give `aop status`, `aop undo` and `aop remove` the same directory and options.
 
-**Check.** `npm install && npm test` (runs `node validate.mjs` with ajv; zod >= 4 also works).
+Install and remove keep a copy of what they replaced in `.aop-backup/`. `undo` uses it and deletes it. After `remove` it stays, so that you can still undo; delete it when you no longer need that.
 
-**Adopt in four steps.** 1) Put spec/constitution.md at the top of your AGENTS.md (or system prompt) and delete every prompt rule a guard can decide. 2) Move those rules into pre-call guards with allow/deny fixtures. 3) Delegate with TaskContracts and accept only Reports. 4) Add `fields`/`since`/handles to your read tools and publish the four metrics with a ratchet.
+To hear of a new version, choose Watch, Custom, Releases on the GitHub page. The [changelog](CHANGELOG.md) says what changed.
+
+## Four words the rules use
+
+- **Principal**: the person or system the agent works for, often you.
+- **Brief**: the task as given to an agent: goal, checks, limits. Your message is one.
+- **Profile**: the values of your team, as above.
+- **Independent review**: a second agent in a fresh session, or a person, who did not write the change. It costs the tokens of that second session. If there is nobody, the agent should name the review as not done, and you decide. If your tool cannot start a second agent, open a new session in the same project and write:
+
+  > Read `aop/AOP.md` and `aop/review.md`. Review the change on this branch against the request below. You did not write it. Try it with real cases, change nothing, and say accept or refuse with the evidence. Request: (paste your own first message)
+
+## What changes: one example
+
+You write: "The invoice total is wrong when there is no discount."
+
+1. The agent reads `aop/scope.md`. It writes down the result and the checks that prove it, and sizes the work as small. A wrong total charges customers a wrong amount, and the profile asks for an independent review where money is concerned. For a new label on the same invoice it would not.
+2. It reads `aop/code.md` and `aop/test.md`. It finds the cause, looks for the same fault elsewhere and finds it in the credit note. It adds a test that fails without the repair.
+3. A second agent that did not write the change reads `aop/review.md` and tries it with real cases, once. The first agent repairs what breaks the request and checks the request again.
+4. You get a short report: what is true now, what was seen for each check, and one open question about old invoices.
+
+You can repeat this with [the shop](examples/README.md). A [brief](examples/invoice.brief.json) and a [report](examples/invoice.report.json) of such a task show the forms for programs.
+
+## Which part is for whom
+
+| You want to | Read |
+|---|---|
+| use the rules | `aop/AOP.md`, nothing else |
+| know why a rule exists | [docs/rationale.md](docs/rationale.md) |
+| see what is covered, by stage and risk | [docs/coverage.md](docs/coverage.md) |
+| build tools around agents | [docs/runtime.md](docs/runtime.md) |
+| compare with other rule sets | [docs/alternatives.md](docs/alternatives.md) |
+| understand or change the structure | [docs/architecture.md](docs/architecture.md), [CONTRIBUTING.md](CONTRIBUTING.md) |
+| come from 0.1 or 0.3 | [docs/migration.md](docs/migration.md) |
+
+## Check this repository
+
+`npm install && npm test` needs Node 20 or later. `npm run sources` opens the sources and looks for each quote. The tests check the form of each rule, the size of the texts, the coverage, the examples and that one version stands everywhere.
 
 License: MIT.

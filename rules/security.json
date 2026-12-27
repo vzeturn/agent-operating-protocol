@@ -1,0 +1,154 @@
+{
+  "trigger": "access rights, keys, new dependencies, threats",
+  "rules": [
+    {
+      "n": 1,
+      "rule": "Check input where it enters the system. Keep data apart from commands: parametrised queries, encoded output.",
+      "stage": "build",
+      "tier": "base",
+      "why": "Most injection faults come from data that is read as a command.",
+      "check": {
+        "by": "program",
+        "how": "Send hostile input in a test and scan for joined queries."
+      },
+      "source": [
+        {
+          "id": "owasp-injection",
+          "quote": "The best means to prevent injection requires keeping data separate from commands and queries"
+        },
+        {
+          "id": "owasp-injection",
+          "quote": "Use positive server-side input validation"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "rule": "Keep secrets in a secret store and out of code, logs, prompts and messages. Replace a secret that leaked; deleting the text is not enough.",
+      "stage": "build",
+      "tier": "base",
+      "why": "A copy may already exist.",
+      "check": {
+        "by": "program",
+        "how": "Run a secret scanner on every change."
+      },
+      "source": [
+        {
+          "id": "owasp-secrets",
+          "quote": "prevent them from leaking and compromising the organization"
+        },
+        {
+          "id": "owasp-secrets",
+          "quote": "to limit the validity window of compromised secrets"
+        }
+      ],
+      "beyond": "The secret store, and prompts and messages as places where secrets leak."
+    },
+    {
+      "n": 3,
+      "rule": "Use made-up data in tests and examples. Use masked real data only where made-up data cannot show the fault.",
+      "stage": "build",
+      "tier": "base",
+      "why": "A copy of real data carries its risk to places with weaker protection.",
+      "check": {
+        "by": "program",
+        "how": "Scan test data for real records."
+      },
+      "source": [
+        {
+          "id": "dora-test-data",
+          "quote": "Copying production data introduces risk because it might contain sensitive information."
+        }
+      ],
+      "beyond": "The source also accepts masked data; preferring made-up data is stricter."
+    },
+    {
+      "n": 4,
+      "rule": "Before adding a dependency or an agent tool, check its source, its maintenance and what it may reach. Pin the version and scan it.",
+      "stage": "build",
+      "tier": "scale",
+      "why": "It runs with your rights.",
+      "check": {
+        "by": "program",
+        "how": "The lock file is complete and the scan is clean."
+      },
+      "source": [
+        {
+          "id": "owasp-supply",
+          "quote": "Only obtain components from official (trusted) sources over secure links."
+        },
+        {
+          "id": "owasp-supply",
+          "quote": "Monitor for libraries and components that are unmaintained"
+        }
+      ],
+      "beyond": "The same care for agent tools, and pinning the version."
+    },
+    {
+      "n": 5,
+      "rule": "Before building, ask who could misuse this, how, and what stops them. Test each answer.",
+      "stage": "design",
+      "tier": "risk",
+      "why": "A missing control is cheaper to add in the design.",
+      "check": {
+        "by": "reviewer",
+        "how": "Each threat has a control and a test."
+      },
+      "source": [
+        {
+          "id": "owasp-threat",
+          "quote": "What can go wrong? What are we going to do about it?"
+        },
+        {
+          "id": "ssdf",
+          "quote": "Use forms of risk modeling – such as threat modeling, attack modeling, or attack surface mapping"
+        }
+      ],
+      "beyond": "Testing each answer."
+    },
+    {
+      "n": 6,
+      "rule": "Refuse by default and give each part the least access it needs, for the shortest time. The system enforces this, not the prompt.",
+      "stage": "build",
+      "tier": "risk",
+      "why": "A prompt can be talked round; a missing permission cannot.",
+      "check": {
+        "by": "program",
+        "how": "Try a forbidden action as each role."
+      },
+      "source": [
+        {
+          "id": "owasp-access",
+          "quote": "Except for public resources, deny by default."
+        },
+        {
+          "id": "owasp-llm06",
+          "quote": "Implement authorization in downstream systems rather than relying on an LLM to decide if an action is allowed or not."
+        }
+      ],
+      "beyond": "The shortest time."
+    },
+    {
+      "n": 7,
+      "rule": "Never let one agent have private data, untrusted content and a way to send data out at the same time. Remove one, or put an approval before sending.",
+      "stage": "build",
+      "tier": "risk",
+      "why": "With all three one planted sentence can carry the data away.",
+      "check": {
+        "by": "program",
+        "how": "List the tools per agent and look for the three together."
+      },
+      "source": [
+        {
+          "id": "owasp-agentic",
+          "quote": "redirect an agent to exfiltrate sensitive data"
+        },
+        {
+          "id": "owasp-agentic",
+          "quote": "Enforce outbound allowlists"
+        }
+      ],
+      "beyond": "An approval before sending as the other way out."
+    }
+  ]
+}
