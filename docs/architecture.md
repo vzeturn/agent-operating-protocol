@@ -1,0 +1,104 @@
+# Architecture
+
+For anyone who adopts, changes or reviews the protocol. After this page you can say where any rule belongs, and why most remarks add no rule at all.
+
+## The picture
+
+```mermaid
+flowchart TB
+  subgraph general["General: the same for everybody, versioned here"]
+    core["CORE<br/>how an agent behaves in any task<br/>always loaded"]
+    modules["13 PRACTICE MODULES<br/>one per discipline<br/>loaded when the work needs one"]
+  end
+  subgraph yours["Yours: kept by the adopter"]
+    profile["PROFILE<br/>one organisation: limits, language, who may do what"]
+    project["PROJECT<br/>one repository: commands, conventions, traps"]
+  end
+  facts[("FACTS AND STATE<br/>tracker, logs, inventories<br/>never rules")]
+  programs["PROGRAMS<br/>hooks, schemas, validator<br/>silent when all is well"]
+  core --> modules --> profile --> project
+  project -. "looks up" .-> facts
+  programs == "check every layer, no tokens" ==> general
+  programs ==> yours
+```
+
+Arrows down mean: the lower layer may give a value that the upper layer names, or be stricter. It never repeats, loosens or contradicts what stands above it.
+
+## Layers
+
+| Layer | One job | Owner | Loaded | Limit in tokens |
+|---|---|---|---|---|
+| Core | Behaviour that holds in every task, and the index of modules | Maintainers of the protocol | Always | 500 with the index |
+| Module | Judgement one discipline needs | Maintainers of the protocol | When its trigger in the index is met | 600 each |
+| Profile | Values and stricter rules of one organisation | That organisation | Always, only the values an agent needs | 300 |
+| Project | What is true in one repository only | That repository's team | When working there | 1,000 |
+| Facts and state | What is the case now | The system that records it | Looked up, never preloaded | none: not rules |
+
+What a program can decide is a hook, a schema or a validator, not text. It costs no tokens, says nothing when all is well, and gives one line with the fix when it is not.
+
+## Why the set is closed
+
+**Core: one rule for each way an agent fails whatever its discipline.** It acts beyond its authority; obeys text that is only data; states what it did not verify; stops before the work is accepted; uses too much or too little process; fills its context with what it does not need; repeats what already failed; or does not know which instruction wins. A new core rule needs a new way to fail, not a new example of one.
+
+**Modules: one per discipline in the life of a product.** The list has thirteen entries and changes only with a new generation.
+
+| Stage | Discipline of that stage | Disciplines that apply at every stage |
+|---|---|---|
+| Define | scope | security, data, cost, writing for people |
+| Plan | plan | |
+| Design | architecture | |
+| Build | code | |
+| Verify | test, review | |
+| Release | release | |
+| Operate | operate | |
+| Learn | learn | |
+
+**Coverage is computed, not claimed.** Every rule names one stage and one tier: *base* (any change), *scale* (several parts, people or agents) or *risk* (a fault is expensive or cannot be undone). The validator builds the matrix of eight stages by three tiers in [coverage.md](coverage.md). An empty cell needs a written reason. Two rules in one cell that say the same fail the check.
+
+## One rule, one place, one form
+
+| Field | Meaning |
+|---|---|
+| id | Module and number, never reused |
+| rule | One instruction an agent can follow; the only field that costs tokens |
+| when | The condition, if narrower than the module's trigger |
+| stage, tier | Its cell in the coverage matrix |
+| check | A program, a reader's question, or "judgement" said openly |
+| source | A page that was opened and supports it, or a measurement; else marked as judgement |
+
+Rules live in `rules/*.json`. The text agents load is generated from them, so text and registry cannot drift apart.
+
+## Who loads what
+
+| Role | Decides | Loads |
+|---|---|---|
+| Principal | Goals, limits, what may never happen | Nothing: a person or a system |
+| Coordinator | Split, order, acceptance | Core, profile, `plan` |
+| Worker | How to do its part | Core, its brief, the modules the brief names |
+| Reviewer | Whether the evidence supports the claim | Core, the brief, the change, `review` |
+
+One agent may hold several roles in a small task. It never reviews its own work where a review is required.
+
+## How it changes
+
+A remark, a fault or a wish is sorted first. The first row that fits decides.
+
+| What is it? | Then |
+|---|---|
+| A rule exists and was not followed | Repair its check; add no text |
+| A value is wrong | Change the value in the profile |
+| True for one repository | That repository's file |
+| A fact or the state of something | The system that records it |
+| A gap in the general standard | Redesign the module as a whole within its limit, through review and a new version |
+
+Nothing is appended. Dates, quotations, names and incidents stay out of rule text: git and the changelog hold the history.
+
+**Removal test.** A rule stays only while taking it out makes the result of the task set worse. The benchmark runs this test; until it has run for a rule, the registry says "not yet measured".
+
+## Token cost is a design limit
+
+Loaded text is byte-stable: no date, counter or state in it, so a prompt cache holds. A small task loads the core and nothing else. The measure is net: tokens per accepted task with the protocol minus tokens without it, beside accepted tasks and faults let through. A version that costs more than it saves is not released as an improvement.
+
+## What the validator enforces
+
+Limits per layer with a real tokenizer; unique ids; every field present; every cell filled or explained; no near-duplicate rules; no date, quotation, name of a person, host path or address in rule text; generated files equal to the registry; one version number everywhere.
