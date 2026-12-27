@@ -6,7 +6,8 @@ From 0.202612.1 on, a version is generation.year-and-month.count. The generation
 
 - The rules are rewritten for any team, model and tool. Names, stack lists and targets of a single organisation are gone.
 - New structure: a core with an index, thirteen modules read on demand, a profile for what is local. The set of layers and modules is closed.
-- Each rule has a reason, a check and a source, or is marked as judgement. Text for agents is generated from `rules/`.
+- Each rule has a reason, a check and a source with the words that support it, or is marked as judgement. `npm run sources` opens the sources and looks for those words. Text for agents is generated from `rules/`.
+- A benchmark with eight tasks and a runner is ready in `benchmark/`. It has not been run on a model yet.
 - Of the 56 requirements of 0.3, 20 are kept, 19 rewritten and 17 removed: [docs/migration.md](docs/migration.md).
 - Schemas: brief, report and profile replace task-contract, report and fact. Documents valid under 0.3 are not valid now.
 - The validator checks token limits, coverage, duplicates, neutral wording, links and one version everywhere.
