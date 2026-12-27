@@ -260,6 +260,9 @@ func (h Hard) run(task, arm string) (HardResult, error) {
 		}
 	}
 
+	if res.End == "error_during_execution" && res.Seconds >= float64(h.Minutes*60) {
+		res.End, res.Invalid = "time", "" // stopped by the time limit: what is there is graded
+	}
 	if res.Invalid != "" {
 		return res, nil
 	}
